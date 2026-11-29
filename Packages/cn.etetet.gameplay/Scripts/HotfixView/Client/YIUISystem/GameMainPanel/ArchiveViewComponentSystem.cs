@@ -14,11 +14,12 @@ namespace ET.Client
     [FriendOf(typeof(ArchiveItemComponent))]
     public static partial class ArchiveViewComponentSystem
     {
-        /// <summary>初始化图鉴列表并将滚动限制在竖直方向</summary>
+        /// <summary>绑定返回按钮并初始化图鉴列表及竖直滚动</summary>
         [EntitySystem]
         private static void YIUIInitialize(this ArchiveViewComponent self)
         {
             self.Contents = new List<EntityRef<ArchiveItemContentComponent>>();
+            GameMainPanelPanelComponentSystem.BindNavigationButton(self, self.u_ComU_BackButton, self.ReturnToMainMenu);
             self.ScrollRect = self.UIBase.OwnerGameObject.GetComponentInChildren<ScrollRect>(true);
             self.ScrollRect.horizontal = false;
             self.SelectItem(null);
@@ -34,7 +35,7 @@ namespace ET.Client
             self.SelectedItem = default;
         }
 
-        /// <summary>打开图鉴时读取当前存档并按解锁顺序加载条目数据</summary>
+        /// <summary>按配置顺序加载全部拼图，并从当前存档读取解锁状态</summary>
         /// <returns>存档与拼图数据就绪时返回 true</returns>
         [EntitySystem]
         private static async ETTask<bool> YIUIOpen(this ArchiveViewComponent self)
@@ -47,12 +48,14 @@ namespace ET.Client
                 return false;
             }
 
-            int[] unlockIds = saveData.GetComponent<PuzzleArchiveSaveDataComponent>().UnlockedPuzzleIds.ToArray();
+            HashSet<int> unlockedIds = new HashSet<int>(saveData.GetComponent<PuzzleArchiveSaveDataComponent>().UnlockedPuzzleIds);
+            List<PuzzleConfig> configs = PuzzleConfigCategory.Instance.DataList;
             ResourcesLoaderComponent loader = self.Root().GetComponent<ResourcesLoaderComponent>();
-            var puzzles = new (PuzzleConfig Config, Sprite Sprite)[unlockIds.Length];
-            for (int i = 0; i < unlockIds.Length; ++i)
+            var puzzles = new (PuzzleConfig Config, Sprite Sprite, bool IsUnlocked)[configs.Count];
+            int unlockedCount = 0;
+            for (int i = 0; i < configs.Count; ++i)
             {
-                PuzzleConfig config = PuzzleCoreHelper.GetPuzzleConfig(unlockIds[i]);
+                PuzzleConfig config = configs[i];
                 Sprite sprite = await LoadPuzzleSpriteAsync(loader, config);
                 self = selfRef;
                 if (self == null)
@@ -60,10 +63,12 @@ namespace ET.Client
                     return false;
                 }
 
-                puzzles[i] = (config, sprite);
+                bool isUnlocked = unlockedIds.Contains(config.Id);
+                puzzles[i] = (config, sprite, isUnlocked);
+                unlockedCount += isUnlocked ? 1 : 0;
             }
 
-            self.RefreshArchive(puzzles);
+            self.RefreshArchive(puzzles, unlockedCount);
             return true;
         }
 
@@ -90,7 +95,10 @@ namespace ET.Client
         }
 
         /// <summary>先创建需要的图鉴行，再填充拼图并更新选中详情</summary>
-        private static void RefreshArchive(this ArchiveViewComponent self, IReadOnlyList<(PuzzleConfig Config, Sprite Sprite)> puzzles)
+        /// <param name="puzzles">图鉴中展示的全部拼图数据</param>
+        /// <param name="unlockedCount">当前存档已解锁的图鉴条目数</param>
+        private static void RefreshArchive(this ArchiveViewComponent self, IReadOnlyList<(PuzzleConfig Config, Sprite Sprite, bool IsUnlocked)> puzzles,
+                int unlockedCount)
         {
             const int capacity = ArchiveItemContentComponent.Capacity;
             int rowCount = (puzzles.Count + capacity - 1) / capacity;
@@ -110,7 +118,7 @@ namespace ET.Client
                 }
             }
 
-            self.u_ComU_UnlockCount.SetText($"已经解锁{puzzles.Count}个");
+            self.u_ComU_UnlockCount.SetText($"已经解锁{unlockedCount}个");
             ArchiveItemContentComponent firstContent = rowCount > 0 ? self.Contents[0].Entity : null;
             self.SelectItem(firstContent?.Items[0].Entity);
             self.ScrollRect.StopMovement();
@@ -131,7 +139,7 @@ namespace ET.Client
             await ETTask.CompletedTask;
         }
 
-        /// <summary>切换选中条目并同步主图、名称与占用格数，空列表时隐藏详情</summary>
+        /// <summary>切换选中条目并将详情主图恢复原始尺寸后应用配置缩放</summary>
         private static void SelectItem(this ArchiveViewComponent self, ArchiveItemComponent item)
         {
             self.SelectedItem.Entity?.SetSelected(false);
@@ -143,16 +151,18 @@ namespace ET.Client
             }
 
             item.SetSelected(true);
-            PuzzleConfig config = item.PuzzleConfig;
-            self.u_ComU_SelectPuzzleImage.sprite = item.u_ComU_PuzzleImage.sprite;
-            self.u_ComU_SelectPuzzleImage.preserveAspect = true;
-            self.u_ComU_SelectPuzzleNameText.SetText(config.Name);
-            self.u_ComU_SelectPuzzleDescText.SetText($"占用 {config.SlotOffset.Count} 格");
+            Image previewImage = self.u_ComU_SelectPuzzleImage;
+            previewImage.sprite = item.u_ComU_PuzzleImage.sprite;
+            previewImage.SetNativeSize();
+            previewImage.rectTransform.localScale = Vector3.one * item.PuzzleConfig.ArchivePreviewScale;
+            previewImage.color = item.u_ComU_PuzzleImage.color;
+            previewImage.preserveAspect = true;
+            self.u_ComU_SelectPuzzleNameText.SetText(item.GetDisplayName());
+            self.u_ComU_SelectPuzzleDescText.SetText(item.IsUnlocked ? $"占用 {item.PuzzleConfig.SlotOffset.Count} 格" : "还未解锁");
         }
 
         /// <summary>在当前主面板内从图鉴返回主菜单</summary>
-        [YIUIInvoke(ArchiveViewComponent.OnEventU_BackButtonClickInvoke)]
-        private static async ETTask OnEventU_BackButtonClickInvoke(this ArchiveViewComponent self)
+        private static async ETTask ReturnToMainMenu(this ArchiveViewComponent self)
         {
             GameMainPanelPanelComponent panel = self.UIBase.GetParent<GameMainPanelPanelComponent>();
             await panel.UIPanel.OpenViewAsync<Main1ViewComponent>();

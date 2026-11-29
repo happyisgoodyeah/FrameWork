@@ -146,6 +146,7 @@ MonoBehaviour:
   configName: "\u5355\u683C\u62FC\u56FE"
   prefabPathOverride: Puzzle/Puzzle1001
   cellSize: 3
+  archivePreviewScale: 0.8
   includeLubanMarkerColumn: 1
 --- !u!60 &3698687982912843071
 PolygonCollider2D:

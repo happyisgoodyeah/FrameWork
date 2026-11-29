@@ -180,16 +180,16 @@ RectTransform:
   m_GameObject: {fileID: 2362171350101763491}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 0.7, y: 0.7, z: 0.7}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 4199902690459079035}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 1}
-  m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: -0.000022411346, y: 0}
-  m_SizeDelta: {x: 400, y: 400}
-  m_Pivot: {x: 0.5, y: 1}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0.00003862381, y: 150}
+  m_SizeDelta: {x: 900, y: 300}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5869258115571333656
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -218,7 +218,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 21300000, guid: e3d4ae2e556b424890315482001657ce, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -989,8 +989,7 @@ MonoBehaviour:
   serializationData:
     SerializedFormat: 2
     SerializedBytes: 
-    ReferencedUnityObjects:
-    - {fileID: 3721641131580590780}
+    ReferencedUnityObjects: []
     SerializedBytesString: 
     Prefab: {fileID: 0}
     PrefabModificationsReferencedUnityObjects: []
@@ -1009,102 +1008,7 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 12
-      Data: 1
-    - Name: 
-      Entry: 7
-      Data: 
-    - Name: $k
-      Entry: 1
-      Data: u_EventU_BackButtonClick
-    - Name: $v
-      Entry: 7
-      Data: 2|YIUIFramework.UITaskEventP0, ET.YIUIFramework
-    - Name: m_EventName
-      Entry: 1
-      Data: u_EventU_BackButtonClick
-    - Name: AllEventParamType
-      Entry: 7
-      Data: 3|System.Collections.Generic.List`1[[YIUIFramework.EUIEventParamType,
-        ET.YIUIFramework]], mscorlib
-    - Name: 
-      Entry: 12
       Data: 0
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: OnRemoveAction
-      Entry: 7
-      Data: 4|System.Action`1[[YIUIFramework.UIEventBase, ET.YIUIFramework]], mscorlib
-    - Name: target
-      Entry: 10
-      Data: 0
-    - Name: declaringType
-      Entry: 7
-      Data: 5|System.RuntimeType, mscorlib
-    - Name: 
-      Entry: 1
-      Data: YIUIFramework.UIBindEventTable, ET.YIUIFramework
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: methodName
-      Entry: 1
-      Data: OnRemoveUIEvent
-    - Name: delegateType
-      Entry: 7
-      Data: 6|System.RuntimeType, mscorlib
-    - Name: 
-      Entry: 1
-      Data: System.Action`1[[YIUIFramework.UIEventBase, ET.YIUIFramework]], mscorlib
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: signature
-      Entry: 7
-      Data: 7|System.Type[], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 1
-    - Name: 
-      Entry: 7
-      Data: 8|System.RuntimeType, mscorlib
-    - Name: 
-      Entry: 1
-      Data: YIUIFramework.UIEventBase, ET.YIUIFramework
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: m_Binds
-      Entry: 7
-      Data: 9|System.Collections.Generic.List`1[[YIUIFramework.UIEventBind, ET.YIUIFramework]],
-        mscorlib
-    - Name: 
-      Entry: 12
-      Data: 0
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
     - Name: 
       Entry: 13
       Data: 
@@ -1113,7 +1017,7 @@ MonoBehaviour:
       Data: 
     - Name: AllEventParamType
       Entry: 7
-      Data: 10|System.Collections.Generic.List`1[[YIUIFramework.EUIEventParamType,
+      Data: 2|System.Collections.Generic.List`1[[YIUIFramework.EUIEventParamType,
         ET.YIUIFramework]], mscorlib
     - Name: 
       Entry: 12
@@ -1471,353 +1375,6 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
         type: 3}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.SerializationNodes.Array.size
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.PrefabModifications.Array.size
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.PrefabModifications.Array.data[0]
-      value: '"path":"m_EventName","value":{"$id":0,"$type":"System.String, mscorlib","u_EventU_BackButtonClick"}'
-      objectReference: {fileID: 0}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.PrefabModifications.Array.data[1]
-      value: '"path":"m_EventTable","value":$eref:0'
-      objectReference: {fileID: 0}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.ReferencedUnityObjects.Array.size
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.ReferencedUnityObjects.Array.data[0]
-      value: 
-      objectReference: {fileID: 3721641131580590780}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.ReferencedUnityObjects.Array.data[1]
-      value: 
-      objectReference: {fileID: 5850903194282729677}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.SerializationNodes.Array.data[0].Data
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.SerializationNodes.Array.data[1].Data
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.SerializationNodes.Array.data[2].Data
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.SerializationNodes.Array.data[3].Data
-      value: u_EventU_BackButtonClick
-      objectReference: {fileID: 0}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.SerializationNodes.Array.data[3].Name
-      value: m_EventName
-      objectReference: {fileID: 0}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.SerializationNodes.Array.data[4].Data
-      value: 1|System.Collections.Generic.List`1[[YIUIFramework.EUIEventParamType,
-        ET.YIUIFramework]], mscorlib
-      objectReference: {fileID: 0}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.SerializationNodes.Array.data[4].Name
-      value: AllEventParamType
-      objectReference: {fileID: 0}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.SerializationNodes.Array.data[5].Data
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.SerializationNodes.Array.data[8].Data
-      value: 2|System.Action`1[[YIUIFramework.UIEventBase, ET.YIUIFramework]], mscorlib
-      objectReference: {fileID: 0}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.SerializationNodes.Array.data[8].Name
-      value: OnRemoveAction
-      objectReference: {fileID: 0}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.SerializationNodes.Array.data[9].Data
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.SerializationNodes.Array.data[9].Name
-      value: target
-      objectReference: {fileID: 0}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.SerializationNodes.Array.data[0].Entry
-      value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.SerializationNodes.Array.data[10].Data
-      value: 3|System.RuntimeType, mscorlib
-      objectReference: {fileID: 0}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.SerializationNodes.Array.data[10].Name
-      value: declaringType
-      objectReference: {fileID: 0}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.SerializationNodes.Array.data[11].Data
-      value: YIUIFramework.UIBindEventTable, ET.YIUIFramework
-      objectReference: {fileID: 0}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.SerializationNodes.Array.data[13].Data
-      value: OnRemoveUIEvent
-      objectReference: {fileID: 0}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.SerializationNodes.Array.data[13].Name
-      value: methodName
-      objectReference: {fileID: 0}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.SerializationNodes.Array.data[14].Data
-      value: 4|System.RuntimeType, mscorlib
-      objectReference: {fileID: 0}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.SerializationNodes.Array.data[14].Name
-      value: delegateType
-      objectReference: {fileID: 0}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.SerializationNodes.Array.data[15].Data
-      value: System.Action`1[[YIUIFramework.UIEventBase, ET.YIUIFramework]], mscorlib
-      objectReference: {fileID: 0}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.SerializationNodes.Array.data[17].Data
-      value: 5|System.Type[], mscorlib
-      objectReference: {fileID: 0}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.SerializationNodes.Array.data[17].Name
-      value: signature
-      objectReference: {fileID: 0}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.SerializationNodes.Array.data[18].Data
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.SerializationNodes.Array.data[19].Data
-      value: 6|System.RuntimeType, mscorlib
-      objectReference: {fileID: 0}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.SerializationNodes.Array.data[1].Entry
-      value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.SerializationNodes.Array.data[20].Data
-      value: YIUIFramework.UIEventBase, ET.YIUIFramework
-      objectReference: {fileID: 0}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.SerializationNodes.Array.data[25].Data
-      value: 7|System.Collections.Generic.List`1[[YIUIFramework.UIEventBind, ET.YIUIFramework]],
-        mscorlib
-      objectReference: {fileID: 0}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.SerializationNodes.Array.data[25].Name
-      value: m_Binds
-      objectReference: {fileID: 0}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.SerializationNodes.Array.data[26].Data
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.SerializationNodes.Array.data[27].Data
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.SerializationNodes.Array.data[2].Entry
-      value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.SerializationNodes.Array.data[3].Entry
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.SerializationNodes.Array.data[4].Entry
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.SerializationNodes.Array.data[5].Entry
-      value: 12
-      objectReference: {fileID: 0}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.SerializationNodes.Array.data[6].Entry
-      value: 13
-      objectReference: {fileID: 0}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.SerializationNodes.Array.data[7].Entry
-      value: 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.SerializationNodes.Array.data[8].Entry
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.SerializationNodes.Array.data[9].Entry
-      value: 10
-      objectReference: {fileID: 0}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.SerializationNodes.Array.data[10].Entry
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.SerializationNodes.Array.data[11].Entry
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.SerializationNodes.Array.data[12].Entry
-      value: 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.SerializationNodes.Array.data[13].Entry
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.SerializationNodes.Array.data[14].Entry
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.SerializationNodes.Array.data[15].Entry
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.SerializationNodes.Array.data[16].Entry
-      value: 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.SerializationNodes.Array.data[17].Entry
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.SerializationNodes.Array.data[18].Entry
-      value: 12
-      objectReference: {fileID: 0}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.SerializationNodes.Array.data[19].Entry
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.SerializationNodes.Array.data[20].Entry
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.SerializationNodes.Array.data[21].Entry
-      value: 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.SerializationNodes.Array.data[22].Entry
-      value: 13
-      objectReference: {fileID: 0}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.SerializationNodes.Array.data[23].Entry
-      value: 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.SerializationNodes.Array.data[24].Entry
-      value: 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.SerializationNodes.Array.data[25].Entry
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.SerializationNodes.Array.data[26].Entry
-      value: 12
-      objectReference: {fileID: 0}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.SerializationNodes.Array.data[27].Entry
-      value: 10
-      objectReference: {fileID: 0}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.SerializationNodes.Array.data[28].Entry
-      value: 13
-      objectReference: {fileID: 0}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.SerializationNodes.Array.data[29].Entry
-      value: 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.SerializationNodes.Array.data[30].Entry
-      value: 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.PrefabModificationsReferencedUnityObjects.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-        type: 3}
-      propertyPath: serializationData.PrefabModificationsReferencedUnityObjects.Array.data[0]
-      value: 
-      objectReference: {fileID: 3721641131580590780}
     - target: {fileID: 6050311495909344287, guid: daa46dd70caa3e24185aa830d077965b,
         type: 3}
       propertyPath: m_Pivot.x
@@ -1943,18 +1500,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: daa46dd70caa3e24185aa830d077965b, type: 3}
---- !u!114 &5850903194282729677 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6033538838749251609, guid: daa46dd70caa3e24185aa830d077965b,
-    type: 3}
-  m_PrefabInstance: {fileID: 182953168454789332}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 543b9965e22a4bb882ba1493143e19f2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!224 &5872408934930984139 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 6050311495909344287, guid: daa46dd70caa3e24185aa830d077965b,

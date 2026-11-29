@@ -28,6 +28,10 @@ namespace ET.Client
         private float cellSize = 3f;
 
         [SerializeField]
+        [Tooltip("图鉴详情主图相对于原始尺寸的缩放倍率")]
+        private float archivePreviewScale = 1f;
+
+        [SerializeField]
         private bool includeLubanMarkerColumn = true;
 
         /// <summary>
@@ -48,6 +52,7 @@ namespace ET.Client
                             NormalizeCell(configName),
                             NormalizeCell(resolvedPrefabPath),
                             NormalizeCell(resolvedSlotOffset),
+                            archivePreviewScale.ToString(CultureInfo.InvariantCulture),
                     }
                     : new[]
                     {
@@ -55,6 +60,7 @@ namespace ET.Client
                             NormalizeCell(configName),
                             NormalizeCell(resolvedPrefabPath),
                             NormalizeCell(resolvedSlotOffset),
+                            archivePreviewScale.ToString(CultureInfo.InvariantCulture),
                     };
 
             return string.Join("\t", columns);
@@ -129,6 +135,7 @@ namespace ET.Client
             configId = ParseTrailingNumber(this.gameObject.name);
             configName = this.gameObject.name;
             cellSize = 3f;
+            archivePreviewScale = 1f;
             includeLubanMarkerColumn = true;
         }
 
@@ -204,6 +211,11 @@ namespace ET.Client
             if (string.IsNullOrWhiteSpace(resolvedPrefabPath))
             {
                 throw new InvalidOperationException($"{nameof(PuzzleConfigAuthoring)} prefab path is empty");
+            }
+
+            if (!(archivePreviewScale > 0f) || float.IsInfinity(archivePreviewScale))
+            {
+                throw new InvalidOperationException($"{nameof(PuzzleConfigAuthoring)} archive preview scale is invalid: {archivePreviewScale}");
             }
 
             ValidateSlotOffsetText(resolvedSlotOffset);

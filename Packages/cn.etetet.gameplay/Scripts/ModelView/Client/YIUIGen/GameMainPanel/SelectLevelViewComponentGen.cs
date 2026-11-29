@@ -5,6 +5,7 @@ using System.Collections.Generic;
 
 namespace ET.Client
 {
+
     /// <summary>
     /// 由YIUI工具自动创建 请勿修改
     /// </summary>
@@ -32,8 +33,6 @@ namespace ET.Client
         public UIEventP0 u_EventU_RightBtnClick;
         public UIEventHandleP0 u_EventU_RightBtnClickHandle;
         public const string OnEventU_RightBtnClickInvoke = "SelectLevelViewComponent.OnEventU_RightBtnClickInvoke";
-        public UITaskEventP0 u_EventBackMenuBtnClick;
-        public UITaskEventHandleP0 u_EventBackMenuBtnClickHandle;
-        public const string OnEventBackMenuBtnClickInvoke = "SelectLevelViewComponent.OnEventBackMenuBtnClickInvoke";
+
     }
 }

@@ -27,9 +27,6 @@ namespace ET.Client
         public TMPro.TextMeshProUGUI u_ComU_SelectPuzzleDescText;
         public TMPro.TextMeshProUGUI u_ComU_UnlockCount;
         public UnityEngine.UI.Button u_ComU_BackButton;
-        public UITaskEventP0 u_EventU_BackButtonClick;
-        public UITaskEventHandleP0 u_EventU_BackButtonClickHandle;
-        public const string OnEventU_BackButtonClickInvoke = "ArchiveViewComponent.OnEventU_BackButtonClickInvoke";
 
     }
 }

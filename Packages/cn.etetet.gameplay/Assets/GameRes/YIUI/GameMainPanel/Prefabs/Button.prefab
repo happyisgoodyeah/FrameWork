@@ -147,7 +147,6 @@ GameObject:
   - component: {fileID: 9170246942775479439}
   - component: {fileID: 871399243662901901}
   - component: {fileID: 5739825081089767371}
-  - component: {fileID: 6553552364792630246}
   m_Layer: 5
   m_Name: Button
   m_TagString: Untagged
@@ -258,36 +257,3 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &6553552364792630246
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 951444756465710639}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 543b9965e22a4bb882ba1493143e19f2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  serializationData:
-    SerializedFormat: 2
-    SerializedBytes: 
-    ReferencedUnityObjects: []
-    SerializedBytesString: 
-    Prefab: {fileID: 0}
-    PrefabModificationsReferencedUnityObjects: []
-    PrefabModifications: []
-    SerializationNodes:
-    - Name: m_EventTable
-      Entry: 6
-      Data: 
-    - Name: m_EventName
-      Entry: 6
-      Data: 
-    - Name: m_UIEvent
-      Entry: 6
-      Data: 
-  m_SkipWhenDrag: 0
-  m_Selectable: {fileID: 5739825081089767371}
-  m_BanLayerOption: 1

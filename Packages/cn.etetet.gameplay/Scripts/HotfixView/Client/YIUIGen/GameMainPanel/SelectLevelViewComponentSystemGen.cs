@@ -30,7 +30,7 @@ namespace ET.Client
             self.u_UIBase = self.GetParent<YIUIChild>();
             self.u_UIWindow = self.UIBase.GetComponent<YIUIWindowComponent>();
             self.u_UIView = self.UIBase.GetComponent<YIUIViewComponent>();
-            self.UIWindow.WindowOption = EWindowOption.BanOpenTween | EWindowOption.BanCloseTween;
+            self.UIWindow.WindowOption = EWindowOption.BanOpenTween|EWindowOption.BanCloseTween;
             self.UIView.ViewWindowType = EViewWindowType.View;
             self.UIView.StackOption = EViewStackOption.VisibleTween;
 
@@ -40,11 +40,10 @@ namespace ET.Client
             self.u_ComU_TitleText = self.UIBase.ComponentTable.FindComponent<TMPro.TextMeshProUGUI>("u_ComU_TitleText");
             self.u_ComU_BackMenuBtn = self.UIBase.ComponentTable.FindComponent<UnityEngine.UI.Button>("u_ComU_BackMenuBtn");
             self.u_EventU_LeftBtnClick = self.UIBase.EventTable.FindEvent<UIEventP0>("u_EventU_LeftBtnClick");
-            self.u_EventU_LeftBtnClickHandle = self.u_EventU_LeftBtnClick.Add(self, SelectLevelViewComponent.OnEventU_LeftBtnClickInvoke);
+            self.u_EventU_LeftBtnClickHandle = self.u_EventU_LeftBtnClick.Add(self,SelectLevelViewComponent.OnEventU_LeftBtnClickInvoke);
             self.u_EventU_RightBtnClick = self.UIBase.EventTable.FindEvent<UIEventP0>("u_EventU_RightBtnClick");
-            self.u_EventU_RightBtnClickHandle = self.u_EventU_RightBtnClick.Add(self, SelectLevelViewComponent.OnEventU_RightBtnClickInvoke);
-            self.u_EventBackMenuBtnClick = self.UIBase.EventTable.FindEvent<UITaskEventP0>("u_EventBackMenuBtnClick");
-            self.u_EventBackMenuBtnClickHandle = self.u_EventBackMenuBtnClick.Add(self, SelectLevelViewComponent.OnEventBackMenuBtnClickInvoke);
+            self.u_EventU_RightBtnClickHandle = self.u_EventU_RightBtnClick.Add(self,SelectLevelViewComponent.OnEventU_RightBtnClickInvoke);
+
         }
     }
 }

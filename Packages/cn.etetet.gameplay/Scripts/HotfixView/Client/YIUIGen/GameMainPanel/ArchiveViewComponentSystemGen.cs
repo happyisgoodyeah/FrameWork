@@ -39,8 +39,6 @@ namespace ET.Client
             self.u_ComU_SelectPuzzleDescText = self.UIBase.ComponentTable.FindComponent<TMPro.TextMeshProUGUI>("u_ComU_SelectPuzzleDescText");
             self.u_ComU_UnlockCount = self.UIBase.ComponentTable.FindComponent<TMPro.TextMeshProUGUI>("u_ComU_UnlockCount");
             self.u_ComU_BackButton = self.UIBase.ComponentTable.FindComponent<UnityEngine.UI.Button>("u_ComU_BackButton");
-            self.u_EventU_BackButtonClick = self.UIBase.EventTable.FindEvent<UITaskEventP0>("u_EventU_BackButtonClick");
-            self.u_EventU_BackButtonClickHandle = self.u_EventU_BackButtonClick.Add(self,ArchiveViewComponent.OnEventU_BackButtonClickInvoke);
 
         }
     }

@@ -28,16 +28,17 @@ namespace ET.Client
 
         /// <summary>用列表的连续一段填充当前行，每侧最多放三个拼图</summary>
         /// <param name="self">图鉴行</param>
-        /// <param name="puzzles">按解锁顺序排列的拼图配置与主图</param>
+        /// <param name="puzzles">按配置顺序排列的拼图配置、主图和解锁状态</param>
         /// <param name="startIndex">当前行在拼图列表中的起始索引</param>
-        public static void Fill(this ArchiveItemContentComponent self, IReadOnlyList<(PuzzleConfig Config, Sprite Sprite)> puzzles, int startIndex)
+        public static void Fill(this ArchiveItemContentComponent self, IReadOnlyList<(PuzzleConfig Config, Sprite Sprite, bool IsUnlocked)> puzzles,
+                int startIndex)
         {
             int count = Math.Min(puzzles.Count - startIndex, ArchiveItemContentComponent.Capacity);
             for (int i = 0; i < count; ++i)
             {
                 ArchiveItemComponent item = self.GetOrCreateItem(i);
                 var puzzle = puzzles[startIndex + i];
-                item.BindPuzzle(puzzle.Config, puzzle.Sprite);
+                item.BindPuzzle(puzzle.Config, puzzle.Sprite, puzzle.IsUnlocked);
                 item.UIBase.SetActive(true);
             }
 

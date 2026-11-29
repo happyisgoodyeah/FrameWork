@@ -236,12 +236,7 @@ MonoBehaviour:
   serializationData:
     SerializedFormat: 2
     SerializedBytes: 
-    ReferencedUnityObjects:
-    - {fileID: 4391759127350186691}
-    - {fileID: 515577952879894814}
-    - {fileID: 5313697681904797017}
-    - {fileID: 2177352833580294362}
-    - {fileID: 6966857717399253}
+    ReferencedUnityObjects: []
     SerializedBytesString: 
     Prefab: {fileID: 0}
     PrefabModificationsReferencedUnityObjects: []
@@ -260,345 +255,7 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 12
-      Data: 4
-    - Name: 
-      Entry: 7
-      Data: 
-    - Name: $k
-      Entry: 1
-      Data: u_EventArchiveEnter
-    - Name: $v
-      Entry: 7
-      Data: 2|YIUIFramework.UITaskEventP0, ET.YIUIFramework
-    - Name: m_EventName
-      Entry: 1
-      Data: u_EventArchiveEnter
-    - Name: AllEventParamType
-      Entry: 7
-      Data: 3|System.Collections.Generic.List`1[[YIUIFramework.EUIEventParamType,
-        ET.YIUIFramework]], mscorlib
-    - Name: 
-      Entry: 12
       Data: 0
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: OnRemoveAction
-      Entry: 7
-      Data: 4|System.Action`1[[YIUIFramework.UIEventBase, ET.YIUIFramework]], mscorlib
-    - Name: target
-      Entry: 10
-      Data: 0
-    - Name: declaringType
-      Entry: 7
-      Data: 5|System.RuntimeType, mscorlib
-    - Name: 
-      Entry: 1
-      Data: YIUIFramework.UIBindEventTable, ET.YIUIFramework
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: methodName
-      Entry: 1
-      Data: OnRemoveUIEvent
-    - Name: delegateType
-      Entry: 7
-      Data: 6|System.RuntimeType, mscorlib
-    - Name: 
-      Entry: 1
-      Data: System.Action`1[[YIUIFramework.UIEventBase, ET.YIUIFramework]], mscorlib
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: signature
-      Entry: 7
-      Data: 7|System.Type[], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 1
-    - Name: 
-      Entry: 7
-      Data: 8|System.RuntimeType, mscorlib
-    - Name: 
-      Entry: 1
-      Data: YIUIFramework.UIEventBase, ET.YIUIFramework
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: m_Binds
-      Entry: 7
-      Data: 9|System.Collections.Generic.List`1[[YIUIFramework.UIEventBind, ET.YIUIFramework]],
-        mscorlib
-    - Name: 
-      Entry: 12
-      Data: 1
-    - Name: 
-      Entry: 10
-      Data: 1
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 7
-      Data: 
-    - Name: $k
-      Entry: 1
-      Data: u_EventExitGame
-    - Name: $v
-      Entry: 7
-      Data: 10|YIUIFramework.UITaskEventP0, ET.YIUIFramework
-    - Name: m_EventName
-      Entry: 1
-      Data: u_EventExitGame
-    - Name: AllEventParamType
-      Entry: 7
-      Data: 11|System.Collections.Generic.List`1[[YIUIFramework.EUIEventParamType,
-        ET.YIUIFramework]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 0
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: OnRemoveAction
-      Entry: 7
-      Data: 12|System.Action`1[[YIUIFramework.UIEventBase, ET.YIUIFramework]], mscorlib
-    - Name: target
-      Entry: 10
-      Data: 0
-    - Name: declaringType
-      Entry: 9
-      Data: 5
-    - Name: methodName
-      Entry: 1
-      Data: OnRemoveUIEvent
-    - Name: delegateType
-      Entry: 9
-      Data: 6
-    - Name: signature
-      Entry: 7
-      Data: 13|System.Type[], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 1
-    - Name: 
-      Entry: 9
-      Data: 8
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: m_Binds
-      Entry: 7
-      Data: 14|System.Collections.Generic.List`1[[YIUIFramework.UIEventBind, ET.YIUIFramework]],
-        mscorlib
-    - Name: 
-      Entry: 12
-      Data: 1
-    - Name: 
-      Entry: 10
-      Data: 2
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 7
-      Data: 
-    - Name: $k
-      Entry: 1
-      Data: u_EventSettingsEnter
-    - Name: $v
-      Entry: 7
-      Data: 15|YIUIFramework.UITaskEventP0, ET.YIUIFramework
-    - Name: m_EventName
-      Entry: 1
-      Data: u_EventSettingsEnter
-    - Name: AllEventParamType
-      Entry: 7
-      Data: 16|System.Collections.Generic.List`1[[YIUIFramework.EUIEventParamType,
-        ET.YIUIFramework]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 0
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: OnRemoveAction
-      Entry: 7
-      Data: 17|System.Action`1[[YIUIFramework.UIEventBase, ET.YIUIFramework]], mscorlib
-    - Name: target
-      Entry: 10
-      Data: 0
-    - Name: declaringType
-      Entry: 9
-      Data: 5
-    - Name: methodName
-      Entry: 1
-      Data: OnRemoveUIEvent
-    - Name: delegateType
-      Entry: 9
-      Data: 6
-    - Name: signature
-      Entry: 7
-      Data: 18|System.Type[], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 1
-    - Name: 
-      Entry: 9
-      Data: 8
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: m_Binds
-      Entry: 7
-      Data: 19|System.Collections.Generic.List`1[[YIUIFramework.UIEventBind, ET.YIUIFramework]],
-        mscorlib
-    - Name: 
-      Entry: 12
-      Data: 1
-    - Name: 
-      Entry: 10
-      Data: 3
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 7
-      Data: 
-    - Name: $k
-      Entry: 1
-      Data: u_EventStartGame
-    - Name: $v
-      Entry: 7
-      Data: 20|YIUIFramework.UITaskEventP0, ET.YIUIFramework
-    - Name: m_EventName
-      Entry: 1
-      Data: u_EventStartGame
-    - Name: AllEventParamType
-      Entry: 7
-      Data: 21|System.Collections.Generic.List`1[[YIUIFramework.EUIEventParamType,
-        ET.YIUIFramework]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 0
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: OnRemoveAction
-      Entry: 7
-      Data: 22|System.Action`1[[YIUIFramework.UIEventBase, ET.YIUIFramework]], mscorlib
-    - Name: target
-      Entry: 10
-      Data: 0
-    - Name: declaringType
-      Entry: 9
-      Data: 5
-    - Name: methodName
-      Entry: 1
-      Data: OnRemoveUIEvent
-    - Name: delegateType
-      Entry: 9
-      Data: 6
-    - Name: signature
-      Entry: 7
-      Data: 23|System.Type[], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 1
-    - Name: 
-      Entry: 9
-      Data: 8
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: m_Binds
-      Entry: 7
-      Data: 24|System.Collections.Generic.List`1[[YIUIFramework.UIEventBind, ET.YIUIFramework]],
-        mscorlib
-    - Name: 
-      Entry: 12
-      Data: 1
-    - Name: 
-      Entry: 10
-      Data: 4
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
     - Name: 
       Entry: 13
       Data: 
@@ -607,7 +264,7 @@ MonoBehaviour:
       Data: 
     - Name: AllEventParamType
       Entry: 7
-      Data: 25|System.Collections.Generic.List`1[[YIUIFramework.EUIEventParamType,
+      Data: 2|System.Collections.Generic.List`1[[YIUIFramework.EUIEventParamType,
         ET.YIUIFramework]], mscorlib
     - Name: 
       Entry: 12
@@ -975,31 +632,6 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 6553552364792630246, guid: e83bcbc5e4824f0428d6da28154677b1,
         type: 3}
-    - target: {fileID: 6553552364792630246, guid: e83bcbc5e4824f0428d6da28154677b1,
-        type: 3}
-      propertyPath: serializationData.PrefabModifications.Array.size
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 6553552364792630246, guid: e83bcbc5e4824f0428d6da28154677b1,
-        type: 3}
-      propertyPath: serializationData.PrefabModifications.Array.data[0]
-      value: '"path":"m_EventName","value":{"$id":0,"$type":"System.String, mscorlib","u_EventExitGame"}'
-      objectReference: {fileID: 0}
-    - target: {fileID: 6553552364792630246, guid: e83bcbc5e4824f0428d6da28154677b1,
-        type: 3}
-      propertyPath: serializationData.PrefabModifications.Array.data[1]
-      value: '"path":"m_EventTable","value":$eref:0'
-      objectReference: {fileID: 0}
-    - target: {fileID: 6553552364792630246, guid: e83bcbc5e4824f0428d6da28154677b1,
-        type: 3}
-      propertyPath: serializationData.PrefabModificationsReferencedUnityObjects.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6553552364792630246, guid: e83bcbc5e4824f0428d6da28154677b1,
-        type: 3}
-      propertyPath: serializationData.PrefabModificationsReferencedUnityObjects.Array.data[0]
-      value: 
-      objectReference: {fileID: 4391759127350186691}
     - target: {fileID: 7072157650103821337, guid: e83bcbc5e4824f0428d6da28154677b1,
         type: 3}
       propertyPath: m_Pivot.x
@@ -1150,18 +782,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e83bcbc5e4824f0428d6da28154677b1, type: 3}
---- !u!114 &5313697681904797017 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6553552364792630246, guid: e83bcbc5e4824f0428d6da28154677b1,
-    type: 3}
-  m_PrefabInstance: {fileID: 1390748911163035327}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 543b9965e22a4bb882ba1493143e19f2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &6695474151225424244 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5739825081089767371, guid: e83bcbc5e4824f0428d6da28154677b1,
@@ -1199,31 +819,6 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 6553552364792630246, guid: e83bcbc5e4824f0428d6da28154677b1,
         type: 3}
-    - target: {fileID: 6553552364792630246, guid: e83bcbc5e4824f0428d6da28154677b1,
-        type: 3}
-      propertyPath: serializationData.PrefabModifications.Array.size
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 6553552364792630246, guid: e83bcbc5e4824f0428d6da28154677b1,
-        type: 3}
-      propertyPath: serializationData.PrefabModifications.Array.data[0]
-      value: '"path":"m_EventName","value":{"$id":0,"$type":"System.String, mscorlib","u_EventSettingsEnter"}'
-      objectReference: {fileID: 0}
-    - target: {fileID: 6553552364792630246, guid: e83bcbc5e4824f0428d6da28154677b1,
-        type: 3}
-      propertyPath: serializationData.PrefabModifications.Array.data[1]
-      value: '"path":"m_EventTable","value":$eref:0'
-      objectReference: {fileID: 0}
-    - target: {fileID: 6553552364792630246, guid: e83bcbc5e4824f0428d6da28154677b1,
-        type: 3}
-      propertyPath: serializationData.PrefabModificationsReferencedUnityObjects.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6553552364792630246, guid: e83bcbc5e4824f0428d6da28154677b1,
-        type: 3}
-      propertyPath: serializationData.PrefabModificationsReferencedUnityObjects.Array.data[0]
-      value: 
-      objectReference: {fileID: 4391759127350186691}
     - target: {fileID: 7072157650103821337, guid: e83bcbc5e4824f0428d6da28154677b1,
         type: 3}
       propertyPath: m_Pivot.x
@@ -1386,18 +981,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &2177352833580294362 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6553552364792630246, guid: e83bcbc5e4824f0428d6da28154677b1,
-    type: 3}
-  m_PrefabInstance: {fileID: 4955481292261862204}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 543b9965e22a4bb882ba1493143e19f2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!224 &2801307220986515237 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 7072157650103821337, guid: e83bcbc5e4824f0428d6da28154677b1,
@@ -1419,40 +1002,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6553552364792630246, guid: e83bcbc5e4824f0428d6da28154677b1,
         type: 3}
-      propertyPath: m_SkipWhenDrag
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6553552364792630246, guid: e83bcbc5e4824f0428d6da28154677b1,
-        type: 3}
       propertyPath: serializationData.Prefab
       value: 
       objectReference: {fileID: 6553552364792630246, guid: e83bcbc5e4824f0428d6da28154677b1,
         type: 3}
-    - target: {fileID: 6553552364792630246, guid: e83bcbc5e4824f0428d6da28154677b1,
-        type: 3}
-      propertyPath: serializationData.PrefabModifications.Array.size
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 6553552364792630246, guid: e83bcbc5e4824f0428d6da28154677b1,
-        type: 3}
-      propertyPath: serializationData.PrefabModifications.Array.data[0]
-      value: '"path":"m_EventName","value":{"$id":0,"$type":"System.String, mscorlib","u_EventStartGame"}'
-      objectReference: {fileID: 0}
-    - target: {fileID: 6553552364792630246, guid: e83bcbc5e4824f0428d6da28154677b1,
-        type: 3}
-      propertyPath: serializationData.PrefabModifications.Array.data[1]
-      value: '"path":"m_EventTable","value":$eref:0'
-      objectReference: {fileID: 0}
-    - target: {fileID: 6553552364792630246, guid: e83bcbc5e4824f0428d6da28154677b1,
-        type: 3}
-      propertyPath: serializationData.PrefabModificationsReferencedUnityObjects.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6553552364792630246, guid: e83bcbc5e4824f0428d6da28154677b1,
-        type: 3}
-      propertyPath: serializationData.PrefabModificationsReferencedUnityObjects.Array.data[0]
-      value: 
-      objectReference: {fileID: 4391759127350186691}
     - target: {fileID: 7072157650103821337, guid: e83bcbc5e4824f0428d6da28154677b1,
         type: 3}
       propertyPath: m_Pivot.x
@@ -1598,18 +1151,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e83bcbc5e4824f0428d6da28154677b1, type: 3}
---- !u!114 &6966857717399253 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6553552364792630246, guid: e83bcbc5e4824f0428d6da28154677b1,
-    type: 3}
-  m_PrefabInstance: {fileID: 6551089799503082803}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 543b9965e22a4bb882ba1493143e19f2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &1535113905450992376 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5739825081089767371, guid: e83bcbc5e4824f0428d6da28154677b1,
@@ -1647,31 +1188,6 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 6553552364792630246, guid: e83bcbc5e4824f0428d6da28154677b1,
         type: 3}
-    - target: {fileID: 6553552364792630246, guid: e83bcbc5e4824f0428d6da28154677b1,
-        type: 3}
-      propertyPath: serializationData.PrefabModifications.Array.size
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 6553552364792630246, guid: e83bcbc5e4824f0428d6da28154677b1,
-        type: 3}
-      propertyPath: serializationData.PrefabModifications.Array.data[0]
-      value: '"path":"m_EventName","value":{"$id":0,"$type":"System.String, mscorlib","u_EventArchiveEnter"}'
-      objectReference: {fileID: 0}
-    - target: {fileID: 6553552364792630246, guid: e83bcbc5e4824f0428d6da28154677b1,
-        type: 3}
-      propertyPath: serializationData.PrefabModifications.Array.data[1]
-      value: '"path":"m_EventTable","value":$eref:0'
-      objectReference: {fileID: 0}
-    - target: {fileID: 6553552364792630246, guid: e83bcbc5e4824f0428d6da28154677b1,
-        type: 3}
-      propertyPath: serializationData.PrefabModificationsReferencedUnityObjects.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6553552364792630246, guid: e83bcbc5e4824f0428d6da28154677b1,
-        type: 3}
-      propertyPath: serializationData.PrefabModificationsReferencedUnityObjects.Array.data[0]
-      value: 
-      objectReference: {fileID: 4391759127350186691}
     - target: {fileID: 7072157650103821337, guid: e83bcbc5e4824f0428d6da28154677b1,
         type: 3}
       propertyPath: m_Pivot.x
@@ -1822,18 +1338,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e83bcbc5e4824f0428d6da28154677b1, type: 3}
---- !u!114 &515577952879894814 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6553552364792630246, guid: e83bcbc5e4824f0428d6da28154677b1,
-    type: 3}
-  m_PrefabInstance: {fileID: 6761405307753016056}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 543b9965e22a4bb882ba1493143e19f2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &1329303845007039795 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5739825081089767371, guid: e83bcbc5e4824f0428d6da28154677b1,

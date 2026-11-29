@@ -8,7 +8,8 @@
         0,
         0
       ]
-    ]
+    ],
+    "ArchivePreviewScale": 0.8
   },
   {
     "Id": 1002,
@@ -27,7 +28,8 @@
         -1,
         0
       ]
-    ]
+    ],
+    "ArchivePreviewScale": 0.65
   },
   {
     "Id": 1003,
@@ -58,6 +60,7 @@
         1,
         1
       ]
-    ]
+    ],
+    "ArchivePreviewScale": 0.8
   }
 ]
