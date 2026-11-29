@@ -9,7 +9,7 @@ namespace ET.Client
         private static void Awake(this Puzzle self, int puzzleConfigId)
         {
             self.PuzzleConfigId = puzzleConfigId;
-            self.Tray = PuzzleLayoutConst.TrayLeft;
+            self.Tray = PuzzleTrayId.Left;
             self.TraySlotIndex = 0;
             self.TraySlotCount = 0;
             self.Rotation = PuzzleRotation.Rotate0;

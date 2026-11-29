@@ -1,3 +1,4 @@
+using DG.Tweening;
 using UnityEngine;
 
 namespace ET.Client
@@ -6,6 +7,8 @@ namespace ET.Client
     [ComponentOf(typeof(PuzzleRevealComponent))]
     public class PuzzleRevealView : Entity, IAwake<GameObject>, IDestroy
     {
+        public Transform[] PunchTargets { get; set; }
+        public Tween[] PunchTweens { get; set; }
         public Collider2D[] HitAreas { get; set; }
     }
 }

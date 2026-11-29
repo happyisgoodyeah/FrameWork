@@ -15,14 +15,19 @@ namespace ET.Client
         private const float BlockedRotationAngle = 30f;
         private const float BlockedRotationTweenDuration = 0.1f;
 
-        /// <summary>为当前拼图切换按下与待机动画</summary>
+        /// <summary>按交互状态切换动态拼图的待机与拎起动画</summary>
+        /// <param name="self">当前拼图表现</param>
+        /// <param name="pickedUp">是否处于拎起状态</param>
         public static void SetPickedUp(this PuzzleView self, bool pickedUp)
         {
-            self.SpriteRenderer.GetComponent<PuzzleGame.PuzzleIdleAnimation>()?.SetPickedUp(pickedUp);
+            if (self.SpriteAnimator != null)
+            {
+                self.SpriteAnimator.SetBool("PickedUp", pickedUp);
+            }
         }
 
         /// <summary>
-        /// 创建拼图表现并按主图外框放入当前托盘
+        /// 绑定拼图主图、动画与碰撞组件并放入当前托盘
         /// </summary>
         /// <param name="self">拼图表现组件</param>
         /// <param name="prefab">当前拼图预制体</param>
@@ -44,6 +49,7 @@ namespace ET.Client
             self.Transform = instance.transform;
             Transform visualRoot = instance.transform.Find("VisualRoot");
             self.SpriteRenderer = ResolveSpriteRenderer(instance.transform, visualRoot);
+            self.SpriteAnimator = self.SpriteRenderer.GetComponent<Animator>();
             self.PolygonCollider2D = ResolvePolygonCollider2D(instance.transform, visualRoot);
             if (self.PolygonCollider2D == null)
             {
@@ -110,13 +116,14 @@ namespace ET.Client
         }
 
         /// <summary>
-        /// 结束动画并释放 Puzzle 对应的场景对象
+        /// 清除动画引用并释放拼图场景对象
         /// </summary>
         [EntitySystem]
         private static void Destroy(this PuzzleView self)
         {
             self.IsInitialized = false;
             self.KillRotationTween();
+            self.SpriteAnimator = null;
             self.PlacementEffectObject = null;
             if (self.GameObject == null)
             {
@@ -127,26 +134,33 @@ namespace ET.Client
             UnityEngine.Object.Destroy(self.GameObject);
         }
 
-        /// <summary>仅在本次成功落位的拼图上生成关卡配置指定的特效</summary>
+        /// <summary>替换当前拼图的落位特效并按动画片段时长回收实例</summary>
         /// <param name="self">本次落位的拼图表现</param>
         public static void PlayPlacementEffect(this PuzzleView self)
         {
             LevelView levelView = self.GetParent<Puzzle>().GetParent<Grid>().GetComponent<LevelView>();
             if (levelView.PlacementEffectPrefab == null) return;
-            if (self.PlacementEffectObject != null) UnityEngine.Object.Destroy(self.PlacementEffectObject);
-            self.PlacementEffectObject = UnityEngine.Object.Instantiate(levelView.PlacementEffectPrefab, self.Transform, false);
-            self.PlacementEffectObject.transform.position = self.SpriteRenderer.bounds.center;
+            if (self.PlacementEffectObject != null)
+            {
+                self.PlacementEffectObject.SetActive(false);
+                UnityEngine.Object.Destroy(self.PlacementEffectObject);
+            }
+
+            GameObject effect = UnityEngine.Object.Instantiate(levelView.PlacementEffectPrefab, self.Transform, false);
+            effect.transform.position = self.SpriteRenderer.bounds.center;
+            UnityEngine.Object.Destroy(effect, levelView.PlacementEffectDuration);
+            self.PlacementEffectObject = effect;
             levelView.LastPlacementView = self;
         }
 
-        /// <summary>等待当前拼图的落位特效结束，拼图释放时停止等待</summary>
+        /// <summary>等待本次落位特效释放，实例被替换或拼图销毁时结束等待</summary>
         /// <param name="self">最后一块落位的拼图表现</param>
         public static async ETTask WaitForPlacementEffectAsync(this PuzzleView self)
         {
             EntityRef<PuzzleView> selfRef = self;
             TimerComponent timer = self.Root().GetComponent<TimerComponent>();
             GameObject effect = self.PlacementEffectObject;
-            while (effect != null && effect.GetComponent<PuzzleGame.PlacementEffectPlayer>().IsPlaying)
+            while (effect != null && effect.activeInHierarchy && self.PlacementEffectObject == effect)
             {
                 await timer.WaitFrameAsync();
                 self = selfRef;

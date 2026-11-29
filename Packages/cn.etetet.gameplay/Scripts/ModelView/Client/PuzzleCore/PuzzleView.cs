@@ -28,6 +28,9 @@ namespace ET.Client
         /// </summary>
         public SpriteRenderer SpriteRenderer { get; set; }
 
+        /// <summary>主图上播放待机和拎起动画的 Animator，静态拼图为空</summary>
+        public Animator SpriteAnimator { get; set; }
+
         /// <summary>
         /// 用于和 Grid Slot 接触检测的多边形碰撞体。
         /// </summary>

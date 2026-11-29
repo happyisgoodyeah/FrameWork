@@ -9,16 +9,16 @@ namespace ET.Client
     public static partial class SlotViewSystem
     {
         /// <summary>
-        /// 根据 Slot 的父对象类型绑定场景节点，完整成功后标记初始化状态
+        /// 绑定棋盘格或拼图格的场景节点，并为障碍格应用配置图片
         /// </summary>
         [EntitySystem]
-        private static void Awake(this SlotView self, GameObject prefab)
+        private static void Awake(this SlotView self, GameObject prefab, Sprite obstacleSprite)
         {
             self.IsInitialized = false;
             Slot slot = self.GetParent<Slot>();
             if (slot.IsGridSlot())
             {
-                self.BindGridSlotView(slot, prefab);
+                self.BindGridSlotView(slot, prefab, obstacleSprite);
                 self.IsInitialized = true;
                 return;
             }
@@ -46,9 +46,9 @@ namespace ET.Client
         }
 
         /// <summary>
-        /// 按槽位预制体创建外观和独立碰撞体，由槽位生命周期释放实例
+        /// 实例化棋盘格并将障碍图片绑定到根节点的渲染器
         /// </summary>
-        private static void BindGridSlotView(this SlotView self, Slot slot, GameObject prefab)
+        private static void BindGridSlotView(this SlotView self, Slot slot, GameObject prefab, Sprite obstacleSprite)
         {
             Grid grid = slot.GetParent<Grid>();
             GridView gridView = grid.GetComponent<GridView>();
@@ -69,6 +69,16 @@ namespace ET.Client
             self.GameObject = instance;
             self.OwnsGameObject = true;
             self.Transform = instance.transform;
+            if (obstacleSprite != null)
+            {
+                if (!instance.TryGetComponent(out SpriteRenderer renderer))
+                {
+                    throw new UnityException($"障碍格预制体根节点缺少 SpriteRenderer: {prefab.name}");
+                }
+
+                renderer.sprite = obstacleSprite;
+            }
+
             BoxCollider2D boxCollider2D = instance.GetComponent<BoxCollider2D>();
             if (boxCollider2D == null)
             {

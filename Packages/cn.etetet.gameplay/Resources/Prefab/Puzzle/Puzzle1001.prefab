@@ -224,39 +224,27 @@ PolygonCollider2D:
       - {x: 0.48999998, y: 0.56}
       - {x: 0.68, y: 0.72999996}
   m_UseDelaunayMesh: 0
---- !u!114 &1924443935280152565
-MonoBehaviour:
+--- !u!95 &1924443935280152565
+Animator:
+  serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8262746699629335855}
   m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 496c1eab090a54f3adf1bb13cb0ace79, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  frames:
-  - {fileID: 21300000, guid: 5384fe31ece75391a43dbe9e68fdd696, type: 3}
-  - {fileID: 21300000, guid: 21a9f21469e258e5a5095872a653c9f0, type: 3}
-  - {fileID: 21300000, guid: e64a62bd5e8c54c7836eb36cc279e8cf, type: 3}
-  - {fileID: 21300000, guid: 0aa625c1268256738523c95600a22c42, type: 3}
-  - {fileID: 21300000, guid: 79201d1b5454501b9c47e6e9ec0a8719, type: 3}
-  - {fileID: 21300000, guid: 540f5b6703a25ecbb7b90a41a2d7617a, type: 3}
-  - {fileID: 21300000, guid: 831aee7460d657d2941e67ca1c828d3d, type: 3}
-  - {fileID: 21300000, guid: d9d367597d645adea2eba844cff2d6e4, type: 3}
-  framesPerSecond: 5
-  pickedUpFrames:
-  - {fileID: 21300000, guid: 2c3a373269524dadbe8fbe24c5d1c541, type: 3}
-  - {fileID: 21300000, guid: 90514ac1488242da91791a140744eb08, type: 3}
-  - {fileID: 21300000, guid: 44778a3ba56f44369b42d4c22a5dfc41, type: 3}
-  - {fileID: 21300000, guid: 452b2e3f43534c20b64a4c9952e447a3, type: 3}
-  - {fileID: 21300000, guid: 904a37d325c24fcf9a73d3ee037e3003, type: 3}
-  - {fileID: 21300000, guid: 3c31625295df49a6b89c24164f15bea7, type: 3}
-  - {fileID: 21300000, guid: 8aca2f6dd6f246498941eca37274b9b4, type: 3}
-  - {fileID: 21300000, guid: 677bbe6695d7449a96a583dc7f03f7f1, type: 3}
-  pickedUpFramesPerSecond: 8
-  heldLoopStart: 2
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 0c8cdfaea5bdbb0409d223e1991e688f, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 2
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage:
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1001 &2010155797151760908
 PrefabInstance:
   m_ObjectHideFlags: 0

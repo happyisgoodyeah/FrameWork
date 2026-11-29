@@ -214,6 +214,14 @@ MonoBehaviour:
         FilterRuleName: CollectPrefab
         AssetTags: 
         UserData: 
+      - CollectPath: Packages/cn.etetet.gameplay/Resources/Sprite/Slot
+        CollectorGUID: 1460b74855e552142aacd0a81e792df4
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackDirectory
+        FilterRuleName: CollectSprite
+        AssetTags:
+        UserData:
     - GroupName: UI
       GroupDesc: 
       AssetTags: 

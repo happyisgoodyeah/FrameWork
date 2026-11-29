@@ -8,7 +8,6 @@
         "ET.Model",
         "ET.SourceGeneratorAttribute",
         "GameBase",
-        "GamePlay",
         "Unity.Mathematics",
         "StartBase"
     ],

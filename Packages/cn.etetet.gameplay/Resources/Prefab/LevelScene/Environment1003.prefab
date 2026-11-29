@@ -181,11 +181,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 2662705423056719189}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4dea4e13f2b6014974a6cdc16f0abccc, type: 3}
+  m_Script: {fileID: 11500000, guid: 502d8cafd6a5a0447ab1db9a24cdcb10, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  background: {fileID: 9301003}
-  contentRoot: {fileID: 4647422160002298657}
+  data:
+  - key: Background
+    gameObject: {fileID: 9301003}
+  - key: BackgroundRoot
+    gameObject: {fileID: 4647422160002298657}
 --- !u!1 &3498486575949924890
 GameObject:
   m_ObjectHideFlags: 0

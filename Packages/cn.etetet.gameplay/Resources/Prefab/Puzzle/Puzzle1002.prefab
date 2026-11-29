@@ -32,8 +32,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 15, y: 7.5, z: 0}
-  m_LocalScale: {x: 1.171875, y: 1.171875, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 0.8533333, y: 0.8533333, z: 1}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 2084598722340668421}
   - {fileID: 7332752574398380929}
@@ -125,7 +125,7 @@ SpriteRenderer:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
-  m_DrawMode: 0
+  m_DrawMode: 1
   m_Size: {x: 9, y: 3}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
@@ -171,7 +171,7 @@ PolygonCollider2D:
     oldSize: {x: 7.68, y: 2.56}
     newSize: {x: 9, y: 3}
     adaptiveTilingThreshold: 0.5
-    drawMode: 0
+    drawMode: 1
     adaptiveTiling: 0
   m_AutoTiling: 1
   m_Points:
@@ -272,39 +272,27 @@ MonoBehaviour:
   cellSize: 3
   archivePreviewScale: 0.65
   includeLubanMarkerColumn: 1
---- !u!114 &3736850229564415027
-MonoBehaviour:
+--- !u!95 &3736850229564415027
+Animator:
+  serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8262746699629335855}
   m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 496c1eab090a54f3adf1bb13cb0ace79, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  frames:
-  - {fileID: 21300000, guid: 88c3f64bec385b06956cf34ad3bd9c5d, type: 3}
-  - {fileID: 21300000, guid: 7c4ae895fde05a52a7d9260f609caf06, type: 3}
-  - {fileID: 21300000, guid: ece6c01f1d4852a59f41d3ba0925e09f, type: 3}
-  - {fileID: 21300000, guid: 9b1e460c5836528e845e01f8bf0ce36f, type: 3}
-  - {fileID: 21300000, guid: 933997c16a3d554ea81bfde9529e9e80, type: 3}
-  - {fileID: 21300000, guid: 59b636cfdbeb5dc09a618d0c7d41fe82, type: 3}
-  - {fileID: 21300000, guid: 4049881c3b3d56dea93b23bec2e53de5, type: 3}
-  - {fileID: 21300000, guid: 63761579c1485be0889c82991480a6f1, type: 3}
-  framesPerSecond: 5
-  pickedUpFrames:
-  - {fileID: 21300000, guid: e3d4ae2e556b424890315482001657ce, type: 3}
-  - {fileID: 21300000, guid: ed535d80367e4dbd979ac674bf93c6e7, type: 3}
-  - {fileID: 21300000, guid: 7b211f3e1b484a4596f04bf59b2b9c62, type: 3}
-  - {fileID: 21300000, guid: 6a0657c6f58d4ffc99365a91afd6533c, type: 3}
-  - {fileID: 21300000, guid: 5f6ef9e83ac042378f87c4caa6f76da9, type: 3}
-  - {fileID: 21300000, guid: 01096ccc10f3426cba46b06672d654a8, type: 3}
-  - {fileID: 21300000, guid: fc1b1d78086d49e0a74bcb9c4d665571, type: 3}
-  - {fileID: 21300000, guid: 8b9c935475f948e1bf676150714a1a50, type: 3}
-  pickedUpFramesPerSecond: 8
-  heldLoopStart: 2
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 22100000, guid: ef3e92a3e0091984191e30f7ab8bcefe, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 2
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage:
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1001 &2010155797151760908
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 700000000000100301}
   - component: {fileID: 1623902725907746934}
   - component: {fileID: 6664280405240514763}
+  - component: {fileID: 1554291571535634940}
   m_Layer: 0
   m_Name: VisualRoot
   m_TagString: Untagged
@@ -1153,3 +1154,24 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 8862504241001947632}
   m_PrefabAsset: {fileID: 0}
+--- !u!95 &1554291571535634940
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 700000000000100300}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 22100000, guid: f6be870614565262bf4ffc75e8410c0d, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 2
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage:
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

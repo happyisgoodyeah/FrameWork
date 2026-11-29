@@ -5,7 +5,8 @@
     "X": 1,
     "Y": 1,
     "PrefabPath": "Slot/Slot1000",
-    "AllowPlace": false
+    "AllowPlace": false,
+    "SpritePath": ""
   },
   {
     "Id": 1001,
@@ -13,7 +14,8 @@
     "X": 1,
     "Y": 1,
     "PrefabPath": "Slot/Slot1001",
-    "AllowPlace": true
+    "AllowPlace": true,
+    "SpritePath": ""
   },
   {
     "Id": 1002,
@@ -21,6 +23,7 @@
     "X": 1,
     "Y": 1,
     "PrefabPath": "Slot/Slot1002",
-    "AllowPlace": false
+    "AllowPlace": false,
+    "SpritePath": "Packages/cn.etetet.gameplay/Resources/Sprite/Slot/caomeizhongzhidai_1x2/caomeizhongzhidai_1x2.png"
   }
 ]
