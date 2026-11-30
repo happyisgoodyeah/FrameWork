@@ -246,54 +246,5 @@
         0
       ]
     ]
-  },
-  {
-    "Id": 1013,
-    "Name": "贵宾犬作揖",
-    "PrefabPath": "Puzzle/Puzzle1013",
-    "SlotOffset": [
-      [
-        0,
-        0
-      ],
-      [
-        0,
-        -1
-      ]
-    ]
-  },
-  {
-    "Id": 1014,
-    "Name": "金丝熊捧爪",
-    "PrefabPath": "Puzzle/Puzzle1014",
-    "SlotOffset": [
-      [
-        0,
-        0
-      ]
-    ]
-  },
-  {
-    "Id": 1015,
-    "Name": "雪貂扭身",
-    "PrefabPath": "Puzzle/Puzzle1015",
-    "SlotOffset": [
-      [
-        0,
-        0
-      ],
-      [
-        0,
-        -1
-      ],
-      [
-        -1,
-        0
-      ],
-      [
-        1,
-        -1
-      ]
-    ]
   }
 ]

@@ -24,6 +24,15 @@
     "Y": 1,
     "PrefabPath": "Slot/Slot1002",
     "AllowPlace": false,
-    "SpritePath": "Packages/cn.etetet.gameplay/Resources/Sprite/Slot/caomeizhongzhidai_1x2/caomeizhongzhidai_1x2.png"
+    "SpritePath": "Packages/cn.etetet.gameplay/Resources/Sprite/Slot/wanshoujuhuapen_1x1/wanshoujuhuapen_1x1.png"
+  },
+  {
+    "Id": 1003,
+    "Name": "万寿菊花盆",
+    "X": 1,
+    "Y": 1,
+    "PrefabPath": "Slot/Slot1002",
+    "AllowPlace": false,
+    "SpritePath": "Packages/cn.etetet.gameplay/Resources/Sprite/Slot/wanshoujuhuapen_1x1/wanshoujuhuapen_1x1.png"
   }
 ]

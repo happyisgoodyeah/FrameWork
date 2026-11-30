@@ -139,7 +139,9 @@ namespace ET.Client
             await ETTask.CompletedTask;
         }
 
-        /// <summary>切换选中条目并将详情主图恢复原始尺寸后应用配置缩放</summary>
+        /// <summary>切换图鉴详情，按配置比例显示拼图，并将大图限制在中央预览区域内。</summary>
+        /// <param name="self">图鉴视图。</param>
+        /// <param name="item">选中的图鉴条目，传入 null 时隐藏详情。</param>
         private static void SelectItem(this ArchiveViewComponent self, ArchiveItemComponent item)
         {
             self.SelectedItem.Entity?.SetSelected(false);
@@ -153,10 +155,15 @@ namespace ET.Client
             item.SetSelected(true);
             Image previewImage = self.u_ComU_SelectPuzzleImage;
             previewImage.sprite = item.u_ComU_PuzzleImage.sprite;
-            previewImage.SetNativeSize();
-            previewImage.rectTransform.localScale = Vector3.one * item.PuzzleConfig.ArchivePreviewScale;
             previewImage.color = item.u_ComU_PuzzleImage.color;
-            previewImage.preserveAspect = true;
+
+            // Image 已在预览框内等比适配，配置尺寸较小时再缩小到目标大小。
+            Rect previewArea = previewImage.rectTransform.rect;
+            Vector2 nativeSize = previewImage.sprite.rect.size / previewImage.pixelsPerUnit;
+            float fitScale = Mathf.Min(previewArea.width / nativeSize.x, previewArea.height / nativeSize.y);
+            float scale = Mathf.Clamp01(item.PuzzleConfig.ArchivePreviewScale / fitScale);
+            previewImage.rectTransform.localScale = Vector3.one * scale;
+
             self.u_ComU_SelectPuzzleNameText.SetText(item.GetDisplayName());
             self.u_ComU_SelectPuzzleDescText.SetText(item.IsUnlocked ? $"占用 {item.PuzzleConfig.SlotOffset.Count} 格" : "还未解锁");
         }
