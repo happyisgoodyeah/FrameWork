@@ -3,7 +3,7 @@ using UnityEngine;
 namespace PuzzleGame
 {
     /// <summary>
-    /// 用同一时钟驱动关卡装饰动画、风摆网格和固定数量的环境粒子。
+    /// 用同一时钟驱动关卡装饰动画和天气粒子
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class LevelEnvironmentAnimation : MonoBehaviour
@@ -19,7 +19,6 @@ namespace PuzzleGame
         [SerializeField, Range(3f, 7f), Tooltip("每片落叶飘过画面的持续秒数。")] private float gustDuration = 6f;
         [SerializeField] private bool automaticPlayback = true;
 
-        private EnvironmentSwayLayer[] swayingLayers;
         private SpriteRenderer[] particles;
         private double elapsed;
 
@@ -41,7 +40,7 @@ namespace PuzzleGame
             Sample(elapsed);
         }
 
-        /// <summary>按绝对时间循环采样装饰图层，同时更新风摆与天气粒子。</summary>
+        /// <summary>按绝对时间循环采样装饰动画并更新天气粒子</summary>
         /// <param name="seconds">累计播放秒数</param>
         public void Sample(double seconds)
         {
@@ -50,9 +49,6 @@ namespace PuzzleGame
             {
                 decorAnimation.SampleAnimation(gameObject, (float)(seconds % decorAnimation.length));
             }
-            if (swayingLayers == null) swayingLayers = GetComponentsInChildren<EnvironmentSwayLayer>(true);
-            foreach (EnvironmentSwayLayer layer in swayingLayers)
-                if (layer != null && layer.isActiveAndEnabled) layer.Sample(seconds);
 
             if (effect == WeatherEffect.None) return;
             if (particleSprite == null)
@@ -136,13 +132,10 @@ namespace PuzzleGame
             return Mathf.Repeat(Mathf.Sin(index * 127.1f + salt * 311.7f) * 43758.5453f, 1f);
         }
 
-        /// <summary>保存预览前恢复装饰首帧、释放网格副本并移除临时粒子。</summary>
+        /// <summary>保存预览前恢复装饰首帧并移除临时粒子</summary>
         public void ClearPreview()
         {
             if (decorAnimation != null) decorAnimation.SampleAnimation(gameObject, 0f);
-            if (swayingLayers != null)
-                foreach (EnvironmentSwayLayer layer in swayingLayers)
-                    if (layer != null) layer.ReleaseMesh();
             if (particles == null) return;
             foreach (SpriteRenderer particle in particles)
             {

@@ -24,7 +24,7 @@ namespace ET.Client
         }
 
         /// <summary>
-        /// 初始化关卡选择分页状态
+        /// 初始化关卡选择分页状态并绑定返回按钮
         /// </summary>
         /// <param name="self">关卡选择视图</param>
         [EntitySystem]
@@ -33,6 +33,7 @@ namespace ET.Client
             self.NowPage = 1;
             self.MaxPage = GetMaxPage();
             self.LevelSlotComponents = new List<EntityRef<LevelSlotComponent>>();
+            GameMainPanelPanelComponentSystem.BindNavigationButton(self, self.u_ComU_BackMenuBtn, self.ReturnToMainMenu);
         }
 
         /// <summary>
@@ -140,6 +141,16 @@ namespace ET.Client
             return Math.Max(1, (count + SelectLevelViewComponent.PageSize - 1) / SelectLevelViewComponent.PageSize);
         }
 
+        /// <summary>
+        /// 取消当前关卡加载并返回主菜单视图
+        /// </summary>
+        /// <param name="self">关卡选择视图</param>
+        private static async ETTask ReturnToMainMenu(this SelectLevelViewComponent self)
+        {
+            PuzzleLevelRuntimeHelper.ClearCurrentLevel(self.Root().CurrentScene());
+            await self.YIUIRoot().OpenPanelAsync<GameMainPanelPanelComponent, EGameMainPanelPanelViewEnum>(EGameMainPanelPanelViewEnum.Main1View);
+        }
+
         #region YIUIEvent开始
 
         /// <summary>
@@ -151,17 +162,6 @@ namespace ET.Client
         {
             self.NowPage = Math.Max(1, self.NowPage - 1);
             self.Refresh();
-        }
-
-        /// <summary>
-        /// 取消当前关卡加载并返回主菜单视图
-        /// </summary>
-        /// <param name="self">关卡选择视图</param>
-        [YIUIInvoke(SelectLevelViewComponent.OnEventBackMenuBtnClickInvoke)]
-        private static async ETTask OnEventBackMenuBtnClickInvoke(this SelectLevelViewComponent self)
-        {
-            PuzzleLevelRuntimeHelper.ClearCurrentLevel(self.Root().CurrentScene());
-            await self.YIUIRoot().OpenPanelAsync<GameMainPanelPanelComponent, EGameMainPanelPanelViewEnum>(EGameMainPanelPanelViewEnum.Main1View);
         }
 
         /// <summary>

@@ -12,7 +12,7 @@ namespace ET.Client
         public int PuzzleConfigId { get; set; }
 
         /// <summary>
-        /// 当前拼图待放置时所在的托盘编号，取值见 PuzzleLayoutConst.TrayLeft / TrayRight。
+        /// 当前拼图待放置时所在的托盘编号，取值见 PuzzleTrayId.Left / Right
         /// </summary>
         public int Tray { get; set; }
 

@@ -21,6 +21,7 @@ namespace ET
             Name = _buf.ReadString();
             PrefabPath = _buf.ReadString();
             {int n0 = _buf.ReadSize(); SlotOffset = new System.Collections.Generic.List<System.Collections.Generic.List<int>>(n0);for(var i0 = 0 ; i0 < n0 ; i0++) { System.Collections.Generic.List<int> _e0;  {int n1 = _buf.ReadSize(); _e0 = new System.Collections.Generic.List<int>(n1);for(var i1 = 0 ; i1 < n1 ; i1++) { int _e1;  _e1 = _buf.ReadInt(); _e0.Add(_e1);}} SlotOffset.Add(_e0);}}
+            ArchivePreviewScale = _buf.ReadFloat();
 
             EndInit();
         }
@@ -46,6 +47,10 @@ namespace ET
         /// 偏移量数组
         /// </summary>
         public readonly System.Collections.Generic.List<System.Collections.Generic.List<int>> SlotOffset;
+        /// <summary>
+        /// 图鉴详情缩放
+        /// </summary>
+        public readonly float ArchivePreviewScale;
     
         public const int __ID__ = -1306596032;
         public override int GetTypeId() => __ID__;
@@ -62,6 +67,7 @@ namespace ET
             + "Name:" + Name + ","
             + "PrefabPath:" + PrefabPath + ","
             + "SlotOffset:" + Luban.StringUtil.CollectionToString(SlotOffset) + ","
+            + "ArchivePreviewScale:" + ArchivePreviewScale + ","
             + "}";
         }
 

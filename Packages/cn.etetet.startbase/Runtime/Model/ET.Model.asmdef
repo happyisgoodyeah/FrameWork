@@ -7,7 +7,6 @@
         "ET.SourceGeneratorAttribute",
         "ET.YooAssets",
         "GameBase",
-        "GamePlay",
         "Unity.Mathematics",
         "StartBase"
     ],

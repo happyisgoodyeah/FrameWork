@@ -537,11 +537,18 @@ MonoBehaviour:
   m_GameObject: {fileID: 3849614016303619248}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4dea4e13f2b6014974a6cdc16f0abccc, type: 3}
+  m_Script: {fileID: 11500000, guid: 502d8cafd6a5a0447ab1db9a24cdcb10, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  background: {fileID: 9301001}
-  contentRoot: {fileID: 1252847582934000328}
+  data:
+  - key: Background
+    gameObject: {fileID: 9301001}
+  - key: BackgroundRoot
+    gameObject: {fileID: 1252847582934000328}
+  - key: Punch/AnimatedDecor/HedgeLeft/Foliage
+    gameObject: {fileID: 6611002217414554588}
+  - key: Punch/AnimatedDecor/BackHedgeLeft/Foliage
+    gameObject: {fileID: 2369347664732911628}
 --- !u!1 &4022132988738203330
 GameObject:
   m_ObjectHideFlags: 0
@@ -1134,7 +1141,6 @@ GameObject:
   - component: {fileID: 6611002217414554588}
   - component: {fileID: 7432406616104046111}
   - component: {fileID: 9501002}
-  - component: {fileID: 9601002}
   m_Layer: 0
   m_Name: Foliage
   m_TagString: Untagged
@@ -1304,7 +1310,6 @@ GameObject:
   - component: {fileID: 2369347664732911628}
   - component: {fileID: 1033991478348422316}
   - component: {fileID: 9501003}
-  - component: {fileID: 9601003}
   m_Layer: 0
   m_Name: Foliage
   m_TagString: Untagged
@@ -1578,35 +1583,3 @@ PolygonCollider2D:
       - {x: 4.0263, y: 4.9768}
       - {x: 4.5526, y: 4.5032}
   m_UseDelaunayMesh: 0
---- !u!114 &9601002
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7889746641105737867}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a7eb8c3c9f1442cc92296bef22684ead, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
-  strength: {x: 0.045, y: -0.09}
-  duration: 0.28
-  vibrato: 4
-  elasticity: 0.4
---- !u!114 &9601003
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8436732640908802371}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a7eb8c3c9f1442cc92296bef22684ead, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
-  strength: {x: 0.045, y: -0.09}
-  duration: 0.28
-  vibrato: 4
-  elasticity: 0.4

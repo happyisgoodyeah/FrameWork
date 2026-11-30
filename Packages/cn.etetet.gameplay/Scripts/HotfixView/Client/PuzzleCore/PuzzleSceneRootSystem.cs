@@ -10,6 +10,11 @@ namespace ET.Client
     [EntitySystemOf(typeof(PuzzleSceneRoot))]
     public static partial class PuzzleSceneRootSystem
     {
+        private const float TrayWorldY = 7.5f;
+        private const float PuzzleHalfExtent = PuzzleLayoutConst.GridCellSize * 0.5f;
+        private const float RequiredHalfWidth = PuzzleLayoutConst.TrayWorldX + PuzzleHalfExtent;
+        private const float RequiredHalfHeight = TrayWorldY + PuzzleHalfExtent;
+
         private const string SceneRootName = "SceneRoot";
         private const string GridRootName = "GridRoot";
 
@@ -56,8 +61,8 @@ namespace ET.Client
 
             // orthographicSize 即可见半高，可见半宽为 orthographicSize * aspect
             // 两个方向都取满足条件的下限，再取较大者，等价于 contain 语义
-            float sizeByHeight = PuzzleLayoutConst.RequiredHalfHeight;
-            float sizeByWidth = PuzzleLayoutConst.RequiredHalfWidth / aspect;
+            float sizeByHeight = RequiredHalfHeight;
+            float sizeByWidth = RequiredHalfWidth / aspect;
             gameCamera.orthographicSize = Mathf.Max(sizeByHeight, sizeByWidth);
         }
 

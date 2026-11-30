@@ -17,10 +17,11 @@ namespace ET.Client
             self.UIPrefab = null;
             self.UIObject = null;
             self.PlacementEffectPrefab = null;
+            self.PlacementEffectDuration = 0f;
             self.LastPlacementView = default;
         }
 
-        /// <summary>按配置创建场景主题并预加载 UI 主题和落位特效。</summary>
+        /// <summary>加载关卡主题并绑定视口背景和落位动画</summary>
         /// <param name="self">当前关卡的表现组件</param>
         /// <param name="config">当前关卡配置</param>
         public static async ETTask LoadAsync(this LevelView self, GridConfig config)
@@ -36,9 +37,17 @@ namespace ET.Client
                 if (self == null) return;
                 self.SceneObject = UnityEngine.Object.Instantiate(prefab, sceneRoot.SceneRoot, false);
                 self.SceneObject.name = "ThemeScene";
-                if (self.SceneObject.TryGetComponent(out PuzzleGame.EnvironmentBackdrop backdrop))
+                if (self.SceneObject.TryGetComponent(out ReferenceCollector bindings))
                 {
-                    backdrop.Configure(sceneRoot.GameCamera);
+                    self.Background = bindings.Get<SpriteRenderer>("Background");
+                    self.BackgroundRoot = bindings.Get<Transform>("BackgroundRoot");
+                    self.BackgroundCamera = sceneRoot.GameCamera;
+                    if (self.Background == null || self.Background.sprite == null || self.BackgroundRoot == null ||
+                        self.BackgroundCamera == null || !self.BackgroundCamera.orthographic)
+                    {
+                        throw new UnityException($"主题缺少有效的背景绑定或正交相机: {config.ThemeScenePrefabPath}");
+                    }
+                    self.FitBackground();
                 }
             }
 
@@ -59,14 +68,37 @@ namespace ET.Client
                 GameObject prefab = await loader.LoadAssetAsync<GameObject>(ResourceLocationHelper.ToAssetLocation(config.PlacementEffectPrefabPath));
                 self = selfRef;
                 if (self == null) return;
-                if (!prefab.TryGetComponent(out PuzzleGame.PlacementEffectPlayer player))
+                Animator animator = prefab.GetComponent<Animator>();
+                AnimationClip[] clips = animator != null && animator.runtimeAnimatorController != null
+                        ? animator.runtimeAnimatorController.animationClips : null;
+                if (clips == null || clips.Length != 1 || clips[0].isLooping || clips[0].length <= 0f)
                 {
-                    throw new UnityException($"落位特效缺少播放器: {config.PlacementEffectPrefabPath}");
+                    throw new UnityException($"落位特效需要一个非循环的动画片段: {config.PlacementEffectPrefabPath}");
                 }
-                player.Validate();
+                self.PlacementEffectDuration = clips[0].length;
                 self.PlacementEffectPrefab = prefab;
             }
             self.IsInitialized = true;
+        }
+
+        /// <summary>相机移动或视口变化时保持背景覆盖画面</summary>
+        [EntitySystem]
+        private static void LateUpdate(this LevelView self)
+        {
+            if (self.BackgroundCamera != null) self.FitBackground();
+        }
+
+        /// <summary>按相机视口等比缩放主题并对齐背景中心</summary>
+        private static void FitBackground(this LevelView self)
+        {
+            Camera camera = self.BackgroundCamera;
+            Vector2 size = self.Background.sprite.bounds.size;
+            float height = 2f * camera.orthographicSize;
+            Vector3 scale = Vector3.one * Mathf.Max(height * camera.aspect / size.x, height / size.y);
+            if (self.BackgroundRoot.localScale != scale) self.BackgroundRoot.localScale = scale;
+
+            Vector3 offset = Vector3.ProjectOnPlane(camera.transform.position - self.Background.bounds.center, camera.transform.forward);
+            if (offset != Vector3.zero) self.BackgroundRoot.position += offset;
         }
 
         /// <summary>在关卡 UI 打开时挂载主题装饰，复用本关已有的实例</summary>
@@ -97,7 +129,7 @@ namespace ET.Client
             self.UIObject = null;
         }
 
-        /// <summary>关卡释放时停止并销毁场景和 UI 主题实例</summary>
+        /// <summary>释放关卡主题、背景绑定和特效资源引用</summary>
         [EntitySystem]
         private static void Destroy(this LevelView self)
         {
@@ -107,11 +139,15 @@ namespace ET.Client
                 self.SceneObject.SetActive(false);
                 UnityEngine.Object.Destroy(self.SceneObject);
             }
+            self.Background = null;
+            self.BackgroundRoot = null;
+            self.BackgroundCamera = null;
             self.ReleaseUI();
             self.SceneObject = null;
             self.UIObject = null;
             self.UIPrefab = null;
             self.PlacementEffectPrefab = null;
+            self.PlacementEffectDuration = 0f;
             self.LastPlacementView = default;
         }
     }

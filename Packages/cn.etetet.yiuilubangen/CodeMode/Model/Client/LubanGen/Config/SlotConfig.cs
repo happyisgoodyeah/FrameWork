@@ -23,6 +23,7 @@ namespace ET
             Y = _buf.ReadInt();
             PrefabPath = _buf.ReadString();
             AllowPlace = _buf.ReadBool();
+            SpritePath = _buf.ReadString();
 
             EndInit();
         }
@@ -56,6 +57,10 @@ namespace ET
         /// 是否允许放置
         /// </summary>
         public readonly bool AllowPlace;
+        /// <summary>
+        /// 障碍图片资源路径
+        /// </summary>
+        public readonly string SpritePath;
     
         public const int __ID__ = 1011367680;
         public override int GetTypeId() => __ID__;
@@ -74,6 +79,7 @@ namespace ET
             + "Y:" + Y + ","
             + "PrefabPath:" + PrefabPath + ","
             + "AllowPlace:" + AllowPlace + ","
+            + "SpritePath:" + SpritePath + ","
             + "}";
         }
 

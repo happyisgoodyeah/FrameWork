@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Puzzle1007
+  m_Controller: {fileID: 9100000, guid: 0c8cdfaea5bdbb0409d223e1991e688f, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: fcdeaa0ed64c33c44b83df58314e2802, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: a054db9770605d7d861368027f878d8f, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 5e1686ae47674e84aba974e924bfee28, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: b448546eb4525b01b44ffca1ec049dcf, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 252b8b52b9f9a0d43b21dcad40f276c1, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: bd0d135eede0553299605a6c1544a863, type: 2}

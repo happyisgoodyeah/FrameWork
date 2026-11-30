@@ -17,7 +17,7 @@ namespace ET.Client
             Puzzle puzzle = view.GetParent<Puzzle>();
             Grid grid = puzzle.GetParent<Grid>();
             GridView gridView = grid.GetComponent<GridView>();
-            bool isLeft = puzzle.Tray == PuzzleLayoutConst.TrayLeft;
+            bool isLeft = puzzle.Tray == PuzzleTrayId.Left;
             float direction = isLeft ? -1f : 1f;
 
             int slotCount = puzzle.TraySlotCount > 0 ? puzzle.TraySlotCount : 1;
