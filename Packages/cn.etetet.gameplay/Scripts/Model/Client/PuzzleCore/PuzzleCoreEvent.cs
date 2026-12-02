@@ -9,6 +9,12 @@ namespace ET.Client
         public Entity Entity;
     }
 
+    /// <summary>棋盘和所有拼图表现就绪后通知布局工具</summary>
+    public struct PuzzleLayoutCreated
+    {
+        public Grid Grid;
+    }
+
     /// <summary>
     /// Grid 数据实体创建完成事件。
     /// </summary>

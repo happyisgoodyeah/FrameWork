@@ -25,6 +25,13 @@
 - 中间输出目录: `Temp/Bin/Debug`
 - AOT metadata 目录: `Packages/cn.etetet.loader/Bundles/AotDlls`
 
+### 配表与 Unity 自动化
+
+- 改 Luban 配表时，默认用文件工具直接编辑 `.xlsx` 源表并回读核对，保留原有格式和公式。文本配置直接编辑对应源文件
+- Unity 编辑器操作默认从工程根目录调用 `Packages/cn.etetet.yiuimcp/Config/` 下的 PowerShell 脚本，避免占用桌面点击 Excel 或 Unity 窗口
+- 导表通过 `invoke-uto-tool.ps1` 调用 `ExecuteMenu` 执行 `ET/Excel/ExcelExporter`；ET 热更编译走 `ET/Loader/Compile`（F6），播放中热重载走 `ET/Loader/Reload`（F7）。按操作检查日志和对应产物
+- Unity 自身的脚本编译使用 `compile-unity-flow.ps1`，读取控制台使用 `get_console_log.ps1`。连接失败时先检查目标工程的编辑器和 MCP 端口
+
 ## 主要目录
 
 - `Packages/cn.etetet.core`: ET 核心实体、事件、Fiber、网络、序列化

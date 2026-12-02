@@ -48,8 +48,6 @@ namespace ET.Client
         {
             self.IsDragging = false;
             self.DragStartWorldPosition = Vector3.zero;
-            self.InitialWorldPosition = Vector3.zero;
-            self.HasInitialWorldPosition = false;
             self.DragStartState = PuzzleState.Tray;
             self.DragStartAnchorX = 0;
             self.DragStartAnchorY = 0;
@@ -73,8 +71,6 @@ namespace ET.Client
             self.KillMoveTween();
             self.IsDragging = false;
             self.DragStartWorldPosition = Vector3.zero;
-            self.InitialWorldPosition = Vector3.zero;
-            self.HasInitialWorldPosition = false;
             self.DragStartState = PuzzleState.Tray;
             self.DragStartAnchorX = 0;
             self.DragStartAnchorY = 0;
@@ -103,7 +99,6 @@ namespace ET.Client
                 return;
             }
 
-            self.CacheInitialWorldPosition(puzzleView);
             self.IsDragging = true;
             self.IsGridSnapActive = false;
             self.IsWaitingGridContactRelease = false;
@@ -286,9 +281,9 @@ namespace ET.Client
         }
 
         /// <summary>
-        /// 将当前拼图恢复到初始生成时的位置，并重置为默认朝向。
+        /// 清除预览占格，让拼图以当前朝向回到配表起点
         /// </summary>
-        /// <param name="self">当前拼图的拖拽组件。</param>
+        /// <param name="self">当前拼图的拖拽组件</param>
         public static void RestoreInitialPosition(this PuzzleDragComponent self)
         {
             Puzzle puzzle = self.GetParent<Puzzle>();
@@ -296,17 +291,14 @@ namespace ET.Client
             puzzle.State = PuzzleState.Tray;
             puzzle.AnchorX = 0;
             puzzle.AnchorY = 0;
-            puzzle.SetRotation(PuzzleRotation.Rotate0);
 
             PuzzleView puzzleView = puzzle.GetComponent<PuzzleView>();
             if (puzzleView != null && puzzleView.Transform != null)
             {
                 puzzleView.RestoreVisualPriority();
+                // 结束仍在固定原点格的旋转动画，避免它覆盖回位坐标
                 puzzleView.RefreshRotation();
-                if (self.HasInitialWorldPosition)
-                {
-                    self.PlayMoveTween(puzzleView, self.InitialWorldPosition, SettleTweenDuration, Ease.OutCubic);
-                }
+                self.PlayMoveTween(puzzleView, PuzzleTrayHelper.ResolveTrayWorldPosition(puzzleView), SettleTweenDuration, Ease.OutCubic);
             }
 
             self.ClearDragState();
@@ -625,22 +617,6 @@ namespace ET.Client
         {
             puzzle.ApplyPlacement(grid, anchorX, anchorY, matchedGridSlots);
             puzzle.State = PuzzleState.Dragging;
-        }
-
-        /// <summary>
-        /// 在第一次参与拖拽时缓存 Puzzle 的初始生成位置。
-        /// </summary>
-        /// <param name="self">当前拼图的拖拽组件。</param>
-        /// <param name="puzzleView">当前拼图的表现层。</param>
-        private static void CacheInitialWorldPosition(this PuzzleDragComponent self, PuzzleView puzzleView)
-        {
-            if (self.HasInitialWorldPosition || puzzleView == null || puzzleView.Transform == null)
-            {
-                return;
-            }
-
-            self.InitialWorldPosition = puzzleView.Transform.position;
-            self.HasInitialWorldPosition = true;
         }
 
         /// <summary>

@@ -8,6 +8,12 @@ namespace ET.Client
     [DisallowMultipleComponent]
     public sealed class PuzzleConfigAuthoring : PuzzlePrefabAuthoring
     {
+        [Tooltip("该布局实例用于解谜绑定的托盘编号")]
+        public int tray;
+
+        [Tooltip("该布局实例在托盘内的解谜槽位编号，-1 表示首次导出时分配")]
+        public int traySlotIndex = -1;
+
         public float cellSize = PuzzleLayoutConst.GridCellSize;
 
         [Tooltip("图鉴详情主图相对于原始尺寸的缩放倍率")]

@@ -2,9 +2,9 @@
   {
     "groupId": "A2D_Login_Bgm_2D",
     "AudioNames": [
-      "Audio_Login_BGM"
+      "Audio_MainMenu_BGM"
     ],
-    "Volume": 1,
+    "Volume": 0.62,
     "PlayNumMin": 1,
     "PlayNumMax": 1,
     "SpatialBlend": 0,
@@ -34,7 +34,7 @@
   {
     "groupId": "bg1",
     "AudioNames": [
-      "Audio_Wordless_Bgm"
+      "Audio_Level_BGM"
     ],
     "Volume": 0.65,
     "PlayNumMin": 1,
@@ -50,7 +50,7 @@
   {
     "groupId": "bg2",
     "AudioNames": [
-      "Audio_Wordless_Landing"
+      "Audio_PuzzlePlace"
     ],
     "Volume": 0.8,
     "PlayNumMin": 1,
@@ -238,5 +238,53 @@
     "IntervalTimeMax": 0,
     "NextTimeMin": 0,
     "NextTimeMax": 1
+  },
+  {
+    "groupId": "ButtonClick",
+    "AudioNames": [
+      "Audio_Click"
+    ],
+    "Volume": 1,
+    "PlayNumMin": 1,
+    "PlayNumMax": 1,
+    "SpatialBlend": 0,
+    "DistanceMin": 0,
+    "DistanceMax": 0,
+    "IntervalTimeMin": 0,
+    "IntervalTimeMax": 0,
+    "NextTimeMin": 0,
+    "NextTimeMax": 0
+  },
+  {
+    "groupId": "PuzzleRotate",
+    "AudioNames": [
+      "Audio_PuzzleRotate"
+    ],
+    "Volume": 0.9,
+    "PlayNumMin": 1,
+    "PlayNumMax": 1,
+    "SpatialBlend": 0,
+    "DistanceMin": 0,
+    "DistanceMax": 0,
+    "IntervalTimeMin": 0,
+    "IntervalTimeMax": 0,
+    "NextTimeMin": 0,
+    "NextTimeMax": 0
+  },
+  {
+    "groupId": "LevelComplete",
+    "AudioNames": [
+      "Audio_LevelComplete"
+    ],
+    "Volume": 1,
+    "PlayNumMin": 1,
+    "PlayNumMax": 1,
+    "SpatialBlend": 0,
+    "DistanceMin": 0,
+    "DistanceMax": 0,
+    "IntervalTimeMin": 0,
+    "IntervalTimeMax": 0,
+    "NextTimeMin": 0,
+    "NextTimeMax": 0
   }
 ]

@@ -1,77 +1,36 @@
 namespace ET.Client
 {
     /// <summary>
-    /// PuzzleCore 配置访问和运行时映射辅助方法。
+    /// 根据玩法配置解析章节主题和棋盘格类型
     /// </summary>
     public static class PuzzleCoreHelper
     {
-        /// <summary>
-        /// 获取默认调试关卡使用的 Grid 配置。
-        /// </summary>
-        /// <returns>当前默认关卡对应的 Grid 配置。</returns>
-        public static GridConfig GetDefaultGridConfig()
+        /// <summary>按关卡在选关列表中的顺序获取所属章节的主题</summary>
+        /// <param name="gridConfig">当前关卡配置</param>
+        /// <returns>当前章节的场景和 UI 主题配置</returns>
+        public static ChapterThemeConfig GetChapterTheme(GridConfig gridConfig)
         {
-            return GetGridConfig(PuzzleCoreConst.DefaultGridConfigId);
-        }
-
-        /// <summary>
-        /// 按 id 获取 Grid 配置。
-        /// </summary>
-        /// <param name="gridConfigId">目标 Grid 配置 id。</param>
-        /// <returns>目标 Grid 配置。</returns>
-        public static GridConfig GetGridConfig(int gridConfigId)
-        {
-            GridConfig gridConfig = GridConfigCategory.Instance.Get(gridConfigId);
-            if (gridConfig == null)
+            int levelIndex = GridConfigCategory.Instance.DataList.IndexOf(gridConfig);
+            if (levelIndex < 0)
             {
-                throw new System.Exception($"grid config not found: {gridConfigId}");
+                throw new System.InvalidOperationException($"关卡 {gridConfig.Id} 未列入选关列表");
             }
 
-            return gridConfig;
+            int chapter = levelIndex / PuzzleCoreConst.LevelsPerChapter + 1;
+            return ChapterThemeConfigCategory.Instance.GetOrDefault(chapter)
+                    ?? throw new System.InvalidOperationException($"第 {chapter} 章缺少主题配置，关卡 {gridConfig.Id}");
         }
 
         /// <summary>
-        /// 按 id 获取 Puzzle 配置。
+        /// 根据格子配置的放置规则确定棋盘格类型
         /// </summary>
-        /// <param name="puzzleConfigId">目标 Puzzle 配置 id。</param>
-        /// <returns>目标 Puzzle 配置。</returns>
-        public static PuzzleConfig GetPuzzleConfig(int puzzleConfigId)
-        {
-            PuzzleConfig puzzleConfig = PuzzleConfigCategory.Instance.Get(puzzleConfigId);
-            if (puzzleConfig == null)
-            {
-                throw new System.Exception($"puzzle config not found: {puzzleConfigId}");
-            }
-
-            return puzzleConfig;
-        }
-
-        /// <summary>
-        /// 按 id 获取 Slot 配置。
-        /// </summary>
-        /// <param name="slotConfigId">目标 Slot 配置 id。</param>
-        /// <returns>目标 Slot 配置。</returns>
-        public static SlotConfig GetSlotConfig(int slotConfigId)
-        {
-            SlotConfig slotConfig = SlotConfigCategory.Instance.Get(slotConfigId);
-            if (slotConfig == null)
-            {
-                throw new System.Exception($"slot config not found: {slotConfigId}");
-            }
-
-            return slotConfig;
-        }
-
-        /// <summary>
-        /// 将 Slot 配置映射为运行时 Grid Slot 类型。
-        /// </summary>
-        /// <param name="slotConfigId">目标 Slot 配置 id。</param>
-        /// <returns>当前 Slot 在运行时使用的类型。</returns>
+        /// <param name="slotConfigId">格子配置 ID</param>
+        /// <returns>棋盘格的运行时类型</returns>
         public static SlotType ResolveGridSlotType(int slotConfigId)
         {
-            SlotConfig slotConfig = GetSlotConfig(slotConfigId);
+            SlotConfig slotConfig = SlotConfigCategory.Instance.GetOrDefault(slotConfigId)
+                    ?? throw new System.InvalidOperationException($"slot config not found: {slotConfigId}");
             return slotConfig.AllowPlace ? SlotType.GridPlaceable : SlotType.GridBlocked;
         }
-
     }
 }

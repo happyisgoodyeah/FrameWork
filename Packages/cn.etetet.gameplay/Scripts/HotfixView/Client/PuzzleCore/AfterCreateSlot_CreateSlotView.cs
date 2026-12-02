@@ -23,7 +23,7 @@ namespace ET.Client
             GameObject prefab = null;
             if (slot.IsGridSlot())
             {
-                SlotConfig slotConfig = PuzzleCoreHelper.GetSlotConfig(slot.SlotConfigId);
+                SlotConfig slotConfig = SlotConfigCategory.Instance.Get(slot.SlotConfigId);
                 string assetLocation = ResourceLocationHelper.ToAssetLocation(slotConfig.PrefabPath);
                 prefab = await scene.GetComponent<ResourcesLoaderComponent>().LoadAssetAsync<GameObject>(assetLocation);
             }

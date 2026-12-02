@@ -51,7 +51,7 @@ namespace ET.Client
             self.u_ComU_Select.gameObject.SetActive(selected);
         }
 
-        /// <summary>通知图鉴视图选择当前条目</summary>
+        /// <summary>响应有效条目的点击并通知图鉴视图</summary>
         [YIUIInvoke(ArchiveItemComponent.OnEventU_ButtonClickInvoke)]
         private static ETTask OnEventU_ButtonClickInvoke(this ArchiveItemComponent self)
         {

@@ -10,11 +10,6 @@ namespace ET.Client
     [EntitySystemOf(typeof(PuzzleSceneRoot))]
     public static partial class PuzzleSceneRootSystem
     {
-        private const float TrayWorldY = 7.5f;
-        private const float PuzzleHalfExtent = PuzzleLayoutConst.GridCellSize * 0.5f;
-        private const float RequiredHalfWidth = PuzzleLayoutConst.TrayWorldX + PuzzleHalfExtent;
-        private const float RequiredHalfHeight = TrayWorldY + PuzzleHalfExtent;
-
         private const string SceneRootName = "SceneRoot";
         private const string GridRootName = "GridRoot";
 
@@ -40,58 +35,6 @@ namespace ET.Client
             self.GridRoot = null;
             self.GameCamera = null;
             self.IsInitialized = false;
-        }
-
-        /// <summary>
-        /// 重置关卡视野或扩展视野以容纳新建托盘拼图
-        /// </summary>
-        public static void FitGameCamera(this PuzzleSceneRoot self, Bounds? pieceBounds = null)
-        {
-            if (!self.TryGetGameCamera(out Camera gameCamera) || !gameCamera.orthographic)
-            {
-                return;
-            }
-
-            float aspect = gameCamera.aspect;
-            if (aspect <= 0f)
-            {
-                return;
-            }
-
-            // orthographicSize 即可见半高，可见半宽为 orthographicSize * aspect
-            // 两个方向都取满足条件的下限，再取较大者，等价于 contain 语义
-            float sizeByHeight = RequiredHalfHeight;
-            float sizeByWidth = RequiredHalfWidth / aspect;
-            if (pieceBounds.HasValue)
-            {
-                Bounds bounds = pieceBounds.Value;
-                Vector3 offset = bounds.center - gameCamera.transform.position;
-                float halfWidth = Mathf.Abs(offset.x) + bounds.extents.x + PuzzleHalfExtent;
-                float halfHeight = Mathf.Abs(offset.y) + bounds.extents.y + PuzzleHalfExtent;
-                gameCamera.orthographicSize = Mathf.Max(gameCamera.orthographicSize, Mathf.Max(halfWidth / aspect, halfHeight));
-                return;
-            }
-            gameCamera.orthographicSize = Mathf.Max(sizeByHeight, sizeByWidth);
-        }
-
-        /// <summary>
-        /// 获取当前用于渲染玩法内容的相机，缓存失效时重新解析
-        /// </summary>
-        /// <param name="self">PuzzleSceneRoot 自身</param>
-        /// <param name="gameCamera">返回找到的相机</param>
-        /// <returns>是否成功找到可用相机</returns>
-        private static bool TryGetGameCamera(this PuzzleSceneRoot self, out Camera gameCamera)
-        {
-            gameCamera = self.GameCamera;
-            if (gameCamera != null && gameCamera.isActiveAndEnabled)
-            {
-                return true;
-            }
-
-            // 玩法相机由 Init 场景的 MainCamera 通过 DontDestroyOnLoad 跨场景保留
-            gameCamera = Camera.main;
-            self.GameCamera = gameCamera;
-            return gameCamera != null;
         }
 
         /// <summary>
@@ -164,6 +107,7 @@ namespace ET.Client
 
             puzzleSceneRoot.SceneRoot = sceneRoot;
             puzzleSceneRoot.GridRoot = gridRoot;
+            puzzleSceneRoot.GameCamera = Camera.main;
             puzzleSceneRoot.IsInitialized = true;
 
             return puzzleSceneRoot;

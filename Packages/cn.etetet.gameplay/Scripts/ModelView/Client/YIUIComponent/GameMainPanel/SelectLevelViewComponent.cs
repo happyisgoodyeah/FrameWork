@@ -13,7 +13,7 @@ namespace ET.Client
         /// <summary>
         /// 每页显示关卡数量
         /// </summary>
-        public const int PageSize = 12;
+        public const int PageSize = PuzzleCoreConst.LevelsPerChapter;
 
         /// <summary>
         /// 当前页码

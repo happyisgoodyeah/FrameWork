@@ -8,6 +8,9 @@ namespace ET.Client
     [DisallowMultipleComponent]
     public sealed class GridConfigAuthoring : PuzzlePrefabAuthoring
     {
+        /// <summary>当前关卡按配表顺序排列的运行时拼图根节点</summary>
+        [System.NonSerialized] public Transform[] runtimePuzzles;
+
         public int width = 3;
 
         public int height = 3;

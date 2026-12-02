@@ -15,7 +15,6 @@ GameObject:
   - component: {fileID: 8033998988820001001}
   - component: {fileID: 3698687982912843071}
   - component: {fileID: 1924443935280152565}
-  - component: {fileID: 2679122467905166920}
   m_Layer: 0
   m_Name: Puzzle1001
   m_TagString: Untagged
@@ -246,32 +245,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &2679122467905166920
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8262746699629335855}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ebfc712d2b254e08ba4e4d6dd4db9ae2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  serializationData:
-    SerializedFormat: 2
-    SerializedBytes: 
-    ReferencedUnityObjects: []
-    SerializedBytesString: 
-    Prefab: {fileID: 0}
-    PrefabModificationsReferencedUnityObjects: []
-    PrefabModifications: []
-    SerializationNodes: []
-  m_IsConfig: 1
-  m_MusicName: Audio_PuzzleClick_1001
-  m_Volume: 1
-  m_ConfigKey: PuzzleClick_1001
-  m_LastMusicName: 
 --- !u!1001 &2010155797151760908
 PrefabInstance:
   m_ObjectHideFlags: 0

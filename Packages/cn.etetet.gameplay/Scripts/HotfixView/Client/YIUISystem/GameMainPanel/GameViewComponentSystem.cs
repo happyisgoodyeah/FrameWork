@@ -70,7 +70,7 @@ namespace ET.Client
         #region YIUIEvent开始
 
         /// <summary>
-        /// 放弃当前关卡并返回关卡选择
+        /// 响应返回按钮并退出当前关卡
         /// </summary>
         /// <param name="self">关卡内视图</param>
         [YIUIInvoke(GameViewComponent.OnEventBackBtnClickInvoke)]

@@ -69,7 +69,7 @@ namespace ET.Client
             button.onClick.AddListener(() => OnClick().NoContext());
 
             /// <summary>
-            /// 执行一次导航并在结束后恢复界面操作
+            /// 响应有效点击，在导航结束后恢复操作
             /// </summary>
             async ETTask OnClick()
             {

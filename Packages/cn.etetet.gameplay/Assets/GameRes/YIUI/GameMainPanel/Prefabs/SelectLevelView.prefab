@@ -226,6 +226,7 @@ GameObject:
   - component: {fileID: 657711174944525551}
   - component: {fileID: 5225139122810283296}
   - component: {fileID: 1551936040398416867}
+  - component: {fileID: 3584993338344746416}
   - component: {fileID: 8091440616951203539}
   m_Layer: 5
   m_Name: LeftBtn
@@ -335,6 +336,32 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &3584993338344746416
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 797632229277125427}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 307991699fe24936b7072eba36dc2698, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  serializationData:
+    SerializedFormat: 2
+    SerializedBytes:
+    ReferencedUnityObjects: []
+    SerializedBytesString:
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes: []
+  m_IsConfig: 1
+  m_MusicName: Audio_Click
+  m_Volume: 1
+  m_ConfigKey: ButtonClick
+  m_LastMusicName:
 --- !u!114 &8091440616951203539
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1045,6 +1072,7 @@ GameObject:
   - component: {fileID: 1945003345602556724}
   - component: {fileID: 7688283835322560859}
   - component: {fileID: 1333676360733930850}
+  - component: {fileID: 4255605453843852305}
   - component: {fileID: 4300781579205226394}
   m_Layer: 5
   m_Name: RightBtn
@@ -1154,6 +1182,32 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &4255605453843852305
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1969322721439483330}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 307991699fe24936b7072eba36dc2698, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  serializationData:
+    SerializedFormat: 2
+    SerializedBytes:
+    ReferencedUnityObjects: []
+    SerializedBytesString:
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes: []
+  m_IsConfig: 1
+  m_MusicName: Audio_Click
+  m_Volume: 1
+  m_ConfigKey: ButtonClick
+  m_LastMusicName:
 --- !u!114 &4300781579205226394
 MonoBehaviour:
   m_ObjectHideFlags: 0

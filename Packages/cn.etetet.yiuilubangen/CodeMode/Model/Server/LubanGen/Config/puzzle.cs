@@ -21,6 +21,8 @@ namespace ET
             Tray = _buf.ReadInt();
             SlotIndex = _buf.ReadInt();
             InitialRotation = _buf.ReadInt();
+            StartX = _buf.ReadFloat();
+            StartY = _buf.ReadFloat();
 
             EndInit();
         }
@@ -46,6 +48,14 @@ namespace ET
         /// 初始顺时针旋转的四分之一圈数（0 至 3）
         /// </summary>
         public readonly int InitialRotation;
+        /// <summary>
+        /// 拼图根节点的初始世界坐标 X
+        /// </summary>
+        public readonly float StartX;
+        /// <summary>
+        /// 拼图根节点的初始世界坐标 Y
+        /// </summary>
+        public readonly float StartY;
     
         public const int __ID__ = -976695234;
         public override int GetTypeId() => __ID__;
@@ -62,6 +72,8 @@ namespace ET
             + "Tray:" + Tray + ","
             + "SlotIndex:" + SlotIndex + ","
             + "InitialRotation:" + InitialRotation + ","
+            + "StartX:" + StartX + ","
+            + "StartY:" + StartY + ","
             + "}";
         }
 

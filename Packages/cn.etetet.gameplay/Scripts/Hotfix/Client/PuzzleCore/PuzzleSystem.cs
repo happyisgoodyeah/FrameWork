@@ -5,13 +5,14 @@ namespace ET.Client
     [EntitySystemOf(typeof(Puzzle))]
     public static partial class PuzzleSystem
     {
+        /// <summary>初始化拼图的配置标识、布局索引和摆放状态</summary>
         [EntitySystem]
         private static void Awake(this Puzzle self, int puzzleConfigId)
         {
             self.PuzzleConfigId = puzzleConfigId;
             self.Tray = PuzzleTrayId.Left;
             self.TraySlotIndex = 0;
-            self.TraySlotCount = 0;
+            self.LayoutIndex = 0;
             self.Rotation = PuzzleRotation.Rotate0;
             self.State = PuzzleState.Tray;
             self.AnchorX = 0;

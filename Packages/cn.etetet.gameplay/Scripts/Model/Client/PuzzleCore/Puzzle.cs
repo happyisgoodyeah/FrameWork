@@ -17,14 +17,14 @@ namespace ET.Client
         public int Tray { get; set; }
 
         /// <summary>
-        /// 当前拼图在所属托盘内的槽位序号，0 为最上方。
+        /// 当前拼图在所属托盘内用于解谜绑定的槽位序号
         /// </summary>
         public int TraySlotIndex { get; set; }
 
         /// <summary>
-        /// 所属托盘内的槽位总数，用于把整列槽位垂直居中。
+        /// 拼图在本关 PuzzleList 中的零基索引
         /// </summary>
-        public int TraySlotCount { get; set; }
+        public int LayoutIndex { get; set; }
 
         /// <summary>
         /// 当前拼图采用的离散旋转状态。

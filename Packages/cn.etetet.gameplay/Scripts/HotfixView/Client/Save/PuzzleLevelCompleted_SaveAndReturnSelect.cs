@@ -7,7 +7,7 @@ namespace ET.Client
     public class PuzzleLevelCompleted_SaveAndReturnSelect : AEvent<Scene, PuzzleLevelCompleted>
     {
         /// <summary>
-        /// 保存失败时记录错误并保留当前关卡，成功后等待落位反馈再返回选关
+        /// 保存失败时记录错误并保留当前关卡，成功后依次等待落位与通关庆祝再返回选关
         /// </summary>
         /// <param name="scene">当前关卡逻辑场景</param>
         /// <param name="args">关卡完成事件</param>
@@ -53,6 +53,11 @@ namespace ET.Client
             {
                 return;
             }
+
+            await grid.GetComponent<LevelView>().PlayCompletionEffectAsync();
+            scene = sceneRef;
+            grid = completedGrid;
+            if (scene == null || grid == null) return;
 
             grid.Dispose();
             await scene.YIUIRoot().OpenPanelAsync<GameMainPanelPanelComponent, EGameMainPanelPanelViewEnum>(EGameMainPanelPanelViewEnum.SelectLevelView);

@@ -42,33 +42,25 @@
   {
     "Id": 1005,
     "Name": "雏菊花坛",
-    "X": 1,
-    "Y": 1,
+    "X": 2,
+    "Y": 2,
     "PrefabPath": "Slot/Slot1005",
     "AllowPlace": false
   },
   {
     "Id": 1006,
-    "Name": "空白禁放格",
-    "X": 1,
+    "Name": "雏菊长花盆",
+    "X": 2,
     "Y": 1,
     "PrefabPath": "Slot/Slot1006",
     "AllowPlace": false
   },
   {
-    "Id": 1007,
-    "Name": "雏菊花坛（左上锚格）",
+    "Id": 999,
+    "Name": "空白禁放格",
     "X": 1,
     "Y": 1,
-    "PrefabPath": "Slot/Slot1007",
-    "AllowPlace": false
-  },
-  {
-    "Id": 1008,
-    "Name": "横向种植袋（左锚格）",
-    "X": 1,
-    "Y": 1,
-    "PrefabPath": "Slot/Slot1008",
+    "PrefabPath": "Slot/Slot999",
     "AllowPlace": false
   }
 ]

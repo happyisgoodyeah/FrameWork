@@ -22,9 +22,9 @@ namespace ET
 	    [LabelText("无")]
         None = 0,
         /// <summary>
-        /// 登录2DBGM
+        /// 主界面音乐
         /// </summary>
-	    [LabelText("登录2DBGM")]
+	    [LabelText("主界面音乐")]
         A2D_Login_Bgm_2D = 1,
         /// <summary>
         /// 拼图1001点击
@@ -96,6 +96,21 @@ namespace ET
         /// </summary>
 	    [LabelText("拼图1012点击")]
         PuzzleClick_1012 = 15,
+        /// <summary>
+        /// 按钮点击
+        /// </summary>
+	    [LabelText("按钮点击")]
+        ButtonClick = 16,
+        /// <summary>
+        /// 拼图旋转
+        /// </summary>
+	    [LabelText("拼图旋转")]
+        PuzzleRotate = 17,
+        /// <summary>
+        /// 关卡完成
+        /// </summary>
+	    [LabelText("关卡完成")]
+        LevelComplete = 18,
     }
 } 
 
