@@ -5,6 +5,7 @@ using System.Collections.Generic;
 
 namespace ET.Client
 {
+
     /// <summary>
     /// 由YIUI工具自动创建 请勿修改
     /// </summary>
@@ -22,8 +23,10 @@ namespace ET.Client
         public EntityRef<YIUIViewComponent> u_UIView;
         public YIUIViewComponent UIView => u_UIView;
         public UnityEngine.UI.Button u_ComU_BackBtn;
+        public UnityEngine.UI.Button u_ComU_RestartBtn;
         public UITaskEventP0 u_EventBackBtnClick;
         public UITaskEventHandleP0 u_EventBackBtnClickHandle;
         public const string OnEventBackBtnClickInvoke = "GameViewComponent.OnEventBackBtnClickInvoke";
+
     }
 }

@@ -12,12 +12,13 @@ namespace ET.Client
     public static partial class GameViewComponentSystem
     {
         /// <summary>
-        /// 创建关卡主题 UI 挂点并关闭装饰的输入拦截
+        /// 绑定重开操作并创建不拦截输入的关卡主题挂点
         /// </summary>
         /// <param name="self">关卡内视图</param>
         [EntitySystem]
         private static void YIUIInitialize(this GameViewComponent self)
         {
+            GameMainPanelPanelComponentSystem.BindNavigationButton(self, self.u_ComU_RestartBtn, self.RestartCurrentLevel);
             GameObject themeRoot = new GameObject("ThemeUIRoot", typeof(RectTransform), typeof(CanvasGroup));
             themeRoot.layer = self.UIBase.OwnerGameObject.layer;
             self.ThemeUIRoot = themeRoot.GetComponent<RectTransform>();
@@ -48,7 +49,7 @@ namespace ET.Client
         }
 
         /// <summary>
-        /// 在关卡就绪后打开视图并挂载本关的 UI 主题
+        /// 在关卡就绪后显示本关的主题
         /// </summary>
         /// <param name="self">关卡内视图</param>
         /// <returns>是否打开成功</returns>
@@ -60,11 +61,48 @@ namespace ET.Client
             {
                 throw new InvalidOperationException("打开关卡 UI 前必须完成关卡创建");
             }
+            self.ShowLevelTheme(grid);
+            await ETTask.CompletedTask;
+            return true;
+        }
+
+        /// <summary>
+        /// 将当前棋盘的主题挂到关卡视图，供初次进入和重开时复用。
+        /// </summary>
+        private static void ShowLevelTheme(this GameViewComponent self, Grid grid)
+        {
             LevelView levelView = grid.GetComponent<LevelView>();
             levelView.ShowUI(self.ThemeUIRoot);
             self.ThemeLevelView = levelView;
-            await ETTask.CompletedTask;
-            return true;
+        }
+
+        /// <summary>
+        /// 用当前关卡配置重建棋盘，创建成功后在原视图继续游戏。加载失败时回到选关页。
+        /// </summary>
+        private static async ETTask RestartCurrentLevel(this GameViewComponent self)
+        {
+            Scene scene = self.Root().CurrentScene();
+            Grid grid = scene?.GetGrid();
+            if (grid == null) return;
+
+            EntityRef<GameViewComponent> selfRef = self;
+            try
+            {
+                grid = await PuzzleLevelRuntimeHelper.StartLevelAsync(scene, grid.GridConfigId);
+            }
+            catch (Exception exception)
+            {
+                Log.Error(exception);
+                self = selfRef;
+                if (self != null)
+                {
+                    await self.YIUIRoot().OpenPanelAsync<GameMainPanelPanelComponent, EGameMainPanelPanelViewEnum>(EGameMainPanelPanelViewEnum.SelectLevelView);
+                }
+                return;
+            }
+
+            self = selfRef;
+            if (self != null && grid != null) self.ShowLevelTheme(grid);
         }
 
         #region YIUIEvent开始
