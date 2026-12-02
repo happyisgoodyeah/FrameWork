@@ -26,6 +26,76 @@ namespace ET
         /// </summary>
 	    [LabelText("登录2DBGM")]
         A2D_Login_Bgm_2D = 1,
+        /// <summary>
+        /// 拼图1001点击
+        /// </summary>
+	    [LabelText("拼图1001点击")]
+        PuzzleClick_1001 = 2,
+        /// <summary>
+        /// 主题关卡音乐
+        /// </summary>
+	    [LabelText("主题关卡音乐")]
+        bg1 = 3,
+        /// <summary>
+        /// 主题关卡落位音效
+        /// </summary>
+	    [LabelText("主题关卡落位音效")]
+        bg2 = 4,
+        /// <summary>
+        /// 拼图1002点击
+        /// </summary>
+	    [LabelText("拼图1002点击")]
+        PuzzleClick_1002 = 5,
+        /// <summary>
+        /// 拼图1003点击
+        /// </summary>
+	    [LabelText("拼图1003点击")]
+        PuzzleClick_1003 = 6,
+        /// <summary>
+        /// 拼图1004点击
+        /// </summary>
+	    [LabelText("拼图1004点击")]
+        PuzzleClick_1004 = 7,
+        /// <summary>
+        /// 拼图1005点击
+        /// </summary>
+	    [LabelText("拼图1005点击")]
+        PuzzleClick_1005 = 8,
+        /// <summary>
+        /// 拼图1006点击
+        /// </summary>
+	    [LabelText("拼图1006点击")]
+        PuzzleClick_1006 = 9,
+        /// <summary>
+        /// 拼图1007点击
+        /// </summary>
+	    [LabelText("拼图1007点击")]
+        PuzzleClick_1007 = 10,
+        /// <summary>
+        /// 拼图1008点击
+        /// </summary>
+	    [LabelText("拼图1008点击")]
+        PuzzleClick_1008 = 11,
+        /// <summary>
+        /// 拼图1009点击
+        /// </summary>
+	    [LabelText("拼图1009点击")]
+        PuzzleClick_1009 = 12,
+        /// <summary>
+        /// 拼图1010点击
+        /// </summary>
+	    [LabelText("拼图1010点击")]
+        PuzzleClick_1010 = 13,
+        /// <summary>
+        /// 拼图1011点击
+        /// </summary>
+	    [LabelText("拼图1011点击")]
+        PuzzleClick_1011 = 14,
+        /// <summary>
+        /// 拼图1012点击
+        /// </summary>
+	    [LabelText("拼图1012点击")]
+        PuzzleClick_1012 = 15,
     }
 } 
 

@@ -5,8 +5,7 @@
     "X": 1,
     "Y": 1,
     "PrefabPath": "Slot/Slot1000",
-    "AllowPlace": false,
-    "SpritePath": ""
+    "AllowPlace": false
   },
   {
     "Id": 1001,
@@ -14,25 +13,62 @@
     "X": 1,
     "Y": 1,
     "PrefabPath": "Slot/Slot1001",
-    "AllowPlace": true,
-    "SpritePath": ""
+    "AllowPlace": true
   },
   {
     "Id": 1002,
-    "Name": "障碍格",
-    "X": 1,
-    "Y": 1,
-    "PrefabPath": "Slot/Slot1002",
-    "AllowPlace": false,
-    "SpritePath": "Packages/cn.etetet.gameplay/Resources/Sprite/Slot/wanshoujuhuapen_1x1/wanshoujuhuapen_1x1.png"
-  },
-  {
-    "Id": 1003,
     "Name": "万寿菊花盆",
     "X": 1,
     "Y": 1,
     "PrefabPath": "Slot/Slot1002",
-    "AllowPlace": false,
-    "SpritePath": "Packages/cn.etetet.gameplay/Resources/Sprite/Slot/wanshoujuhuapen_1x1/wanshoujuhuapen_1x1.png"
+    "AllowPlace": false
+  },
+  {
+    "Id": 1003,
+    "Name": "草莓种植袋",
+    "X": 1,
+    "Y": 1,
+    "PrefabPath": "Slot/Slot1003",
+    "AllowPlace": false
+  },
+  {
+    "Id": 1004,
+    "Name": "牵牛花架",
+    "X": 1,
+    "Y": 1,
+    "PrefabPath": "Slot/Slot1004",
+    "AllowPlace": false
+  },
+  {
+    "Id": 1005,
+    "Name": "雏菊花坛",
+    "X": 1,
+    "Y": 1,
+    "PrefabPath": "Slot/Slot1005",
+    "AllowPlace": false
+  },
+  {
+    "Id": 1006,
+    "Name": "空白禁放格",
+    "X": 1,
+    "Y": 1,
+    "PrefabPath": "Slot/Slot1006",
+    "AllowPlace": false
+  },
+  {
+    "Id": 1007,
+    "Name": "雏菊花坛（左上锚格）",
+    "X": 1,
+    "Y": 1,
+    "PrefabPath": "Slot/Slot1007",
+    "AllowPlace": false
+  },
+  {
+    "Id": 1008,
+    "Name": "横向种植袋（左锚格）",
+    "X": 1,
+    "Y": 1,
+    "PrefabPath": "Slot/Slot1008",
+    "AllowPlace": false
   }
 ]

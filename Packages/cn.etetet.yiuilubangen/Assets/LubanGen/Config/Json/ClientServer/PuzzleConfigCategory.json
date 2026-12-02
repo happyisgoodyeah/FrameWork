@@ -65,7 +65,7 @@
   },
   {
     "Id": 1004,
-    "Name": "水豚团坐",
+    "Name": "暹罗猫伸懒腰",
     "PrefabPath": "Puzzle/Puzzle1004",
     "SlotOffset": [
       [
@@ -73,15 +73,15 @@
         0
       ],
       [
-        0,
-        -1
+        -1,
+        0
       ],
       [
         1,
         0
       ],
       [
-        1,
+        -1,
         -1
       ]
     ],
@@ -89,7 +89,7 @@
   },
   {
     "Id": 1005,
-    "Name": "垂耳兔探头",
+    "Name": "英短蜷睡",
     "PrefabPath": "Puzzle/Puzzle1005",
     "SlotOffset": [
       [
@@ -103,13 +103,17 @@
       [
         1,
         0
+      ],
+      [
+        1,
+        -1
       ]
     ],
     "ArchivePreviewScale": 1
   },
   {
     "Id": 1006,
-    "Name": "暹罗猫伸懒腰",
+    "Name": "柴犬回头坐",
     "PrefabPath": "Puzzle/Puzzle1006",
     "SlotOffset": [
       [
@@ -121,11 +125,7 @@
         0
       ],
       [
-        1,
-        0
-      ],
-      [
-        -1,
+        0,
         -1
       ]
     ],
@@ -133,7 +133,7 @@
   },
   {
     "Id": 1007,
-    "Name": "英短蜷睡",
+    "Name": "雪貂",
     "PrefabPath": "Puzzle/Puzzle1007",
     "SlotOffset": [
       [
@@ -145,19 +145,15 @@
         -1
       ],
       [
-        1,
-        0
-      ],
-      [
-        1,
-        -1
+        0,
+        1
       ]
     ],
-    "ArchivePreviewScale": 1
+    "ArchivePreviewScale": 0.8
   },
   {
     "Id": 1008,
-    "Name": "布偶猫摊爪",
+    "Name": "刺猬",
     "PrefabPath": "Puzzle/Puzzle1008",
     "SlotOffset": [
       [
@@ -165,23 +161,43 @@
         0
       ],
       [
-        0,
-        -1
-      ],
-      [
         -1,
         0
       ],
       [
+        0,
+        -1
+      ],
+      [
+        0,
+        1
+      ],
+      [
         1,
         0
+      ],
+      [
+        -1,
+        -1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        1,
+        1
       ]
     ],
-    "ArchivePreviewScale": 1
+    "ArchivePreviewScale": 0.8
   },
   {
     "Id": 1009,
-    "Name": "缅因猫回望",
+    "Name": "鸭子",
     "PrefabPath": "Puzzle/Puzzle1009",
     "SlotOffset": [
       [
@@ -193,19 +209,31 @@
         -1
       ],
       [
+        0,
+        1
+      ],
+      [
         1,
         0
       ],
       [
         -1,
         -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        1,
+        1
       ]
     ],
-    "ArchivePreviewScale": 1
+    "ArchivePreviewScale": 0.8
   },
   {
     "Id": 1010,
-    "Name": "柯基趴趴",
+    "Name": "青蛙",
     "PrefabPath": "Puzzle/Puzzle1010",
     "SlotOffset": [
       [
@@ -213,15 +241,23 @@
         0
       ],
       [
+        0,
+        1
+      ],
+      [
         1,
         0
+      ],
+      [
+        1,
+        1
       ]
     ],
-    "ArchivePreviewScale": 1
+    "ArchivePreviewScale": 0.8
   },
   {
     "Id": 1011,
-    "Name": "腊肠犬贴地嗅",
+    "Name": "蜗牛",
     "PrefabPath": "Puzzle/Puzzle1011",
     "SlotOffset": [
       [
@@ -233,15 +269,35 @@
         0
       ],
       [
+        0,
+        -1
+      ],
+      [
+        0,
+        1
+      ],
+      [
         1,
         0
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        1,
+        1
       ]
     ],
-    "ArchivePreviewScale": 1
+    "ArchivePreviewScale": 0.8
   },
   {
     "Id": 1012,
-    "Name": "柴犬回头坐",
+    "Name": "浣熊",
     "PrefabPath": "Puzzle/Puzzle1012",
     "SlotOffset": [
       [
@@ -249,14 +305,46 @@
         0
       ],
       [
+        -1,
+        0
+      ],
+      [
         0,
         -1
       ],
       [
-        -1,
+        0,
+        1
+      ],
+      [
+        1,
         0
+      ],
+      [
+        -1,
+        -1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        0,
+        -2
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        -2
       ]
     ],
-    "ArchivePreviewScale": 1
+    "ArchivePreviewScale": 0.8
   }
 ]

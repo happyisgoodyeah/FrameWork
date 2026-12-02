@@ -90,7 +90,7 @@ namespace ET.Client
         }
 
         /// <summary>
-        /// 从配表反建棋盘格、障碍外观和托盘拼图布局
+        /// 按配表反建棋盘格、托盘拼图和初始朝向
         /// </summary>
         /// <param name="authoring">目标 Grid 标记</param>
         private static void GenerateLevelFromWorkbook(GridConfigAuthoring authoring)
@@ -124,17 +124,6 @@ namespace ET.Client
                     slot.configName = slotConfig.Name;
                     slot.allowPlace = slotConfig.AllowPlace;
                     PrefabUtility.RecordPrefabInstancePropertyModifications(slot);
-                    if (!slotConfig.AllowPlace)
-                    {
-                        Sprite sprite = AssetDatabase.LoadAssetAtPath<Sprite>(slotConfig.SpritePath);
-                        if (sprite == null || !slotInstance.TryGetComponent(out SpriteRenderer renderer))
-                        {
-                            throw new InvalidOperationException($"障碍格 {slotConfig.Id} 无法绑定根节点图片: {slotConfig.SpritePath}");
-                        }
-
-                        renderer.sprite = sprite;
-                        PrefabUtility.RecordPrefabInstancePropertyModifications(renderer);
-                    }
                 }
             }
 
@@ -148,6 +137,7 @@ namespace ET.Client
                 float x = puzzleInfo.Tray == PuzzleTrayId.Left ? -PuzzleLayoutConst.TrayWorldX : PuzzleLayoutConst.TrayWorldX;
                 float y = ((trayCount - 1) * 0.5f - puzzleInfo.SlotIndex) * PuzzleLayoutConst.TraySlotPitch;
                 puzzleInstance.transform.localPosition = new Vector3(x, y, 0);
+                puzzleInstance.transform.localRotation = Quaternion.Euler(0f, 0f, -90f * puzzleInfo.InitialRotation);
             }
 
             EditorUtility.SetDirty(authoring.gameObject);
@@ -191,7 +181,7 @@ namespace ET.Client
         }
 
         /// <summary>
-        /// 收集棋盘格和左右托盘中的拼图，槽位序号按从上到下确定
+        /// 按托盘顺序收集棋盘格、拼图和初始朝向
         /// </summary>
         /// <param name="authoring">目标 Grid 标记</param>
         /// <returns>Grid 导出数据</returns>
@@ -257,11 +247,17 @@ namespace ET.Client
                     throw new InvalidOperationException($"Puzzle 必须放在左侧或右侧托盘: {child.name}");
                 }
                 int tray = child.localPosition.x < 0 ? PuzzleTrayId.Left : PuzzleTrayId.Right;
+                int rotation = Mathf.RoundToInt(-child.localEulerAngles.z / 90f) & 3;
+                if (Quaternion.Angle(child.localRotation, Quaternion.Euler(0f, 0f, -90f * rotation)) > 0.1f)
+                {
+                    throw new InvalidOperationException($"拼图初始朝向必须为 Z 轴直角旋转: {child.name}");
+                }
                 puzzles.Add(new GridPuzzleExportData()
                 {
                         Id = puzzleAuthoring.configId,
                         Tray = tray,
                         SlotIndex = puzzles.Count(p => p.Tray == tray),
+                        InitialRotation = rotation,
                 });
             }
 
@@ -298,7 +294,7 @@ namespace ET.Client
         }
 
         /// <summary>
-        /// 构建布局列值，主题和特效路径列由配表维护且不参与复制
+        /// 生成包含初始朝向的布局列，主题和特效路径由配表维护
         /// </summary>
         /// <param name="includeMarkerColumn">是否包含 Luban 标记空列</param>
         /// <param name="exportData">Grid 导出数据</param>
@@ -333,10 +329,11 @@ namespace ET.Client
                 columns.Add(FormatInt(puzzle.Id));
                 columns.Add(FormatInt(puzzle.Tray));
                 columns.Add(FormatInt(puzzle.SlotIndex));
+                columns.Add(FormatInt(puzzle.InitialRotation));
             }
             else
             {
-                columns.AddRange(new[] { string.Empty, string.Empty, string.Empty });
+                columns.AddRange(new[] { string.Empty, string.Empty, string.Empty, string.Empty });
             }
 
             columns.Add(isFirstRow ? slotListText : string.Empty);
@@ -663,7 +660,7 @@ namespace ET.Client
             }
 
             /// <summary>
-            /// 读取棋盘格的预制体、放置规则及障碍图片配置
+            /// 读取棋盘格的预制体路径和放置规则
             /// </summary>
             /// <param name="path">Slot.xlsx 路径</param>
             /// <returns>Slot 配置映射</returns>
@@ -675,7 +672,6 @@ namespace ET.Client
                 int nameColumn = sheet.FindColumn(headerRow, "Name");
                 int prefabPathColumn = sheet.FindColumn(headerRow, "PrefabPath");
                 int allowPlaceColumn = sheet.FindColumn(headerRow, "AllowPlace");
-                int spritePathColumn = sheet.FindColumn(headerRow, "SpritePath");
                 Dictionary<int, SlotConfigRecord> result = new Dictionary<int, SlotConfigRecord>();
                 for (int row = headerRow + 4; row < sheet.RowCount; ++row)
                 {
@@ -692,7 +688,6 @@ namespace ET.Client
                             Name = sheet.GetCell(row, nameColumn),
                             PrefabPath = sheet.GetCell(row, prefabPathColumn),
                             AllowPlace = allowPlace == "1" || (allowPlace != "0" && bool.Parse(allowPlace)),
-                            SpritePath = sheet.GetCell(row, spritePathColumn),
                     });
                 }
 
@@ -801,7 +796,7 @@ namespace ET.Client
             }
 
             /// <summary>
-            /// 读取 Grid 行块中的拼图类型、托盘编号和槽位序号
+            /// 读取关卡拼图、托盘位置及初始朝向
             /// </summary>
             /// <param name="sheet">工作表</param>
             /// <param name="startRow">起始行</param>
@@ -824,6 +819,7 @@ namespace ET.Client
                             Id = puzzleId,
                             Tray = ParseRequiredInt(sheet.GetCell(row, puzzleStartColumn + 1), $"Puzzle {puzzleId} Tray"),
                             SlotIndex = ParseRequiredInt(sheet.GetCell(row, puzzleStartColumn + 2), $"Puzzle {puzzleId} SlotIndex"),
+                            InitialRotation = ParseRequiredInt(sheet.GetCell(row, puzzleStartColumn + 3), $"Puzzle {puzzleId} InitialRotation"),
                     });
                 }
 
@@ -1205,7 +1201,6 @@ namespace ET.Client
             public string Name;
             public string PrefabPath;
             public bool AllowPlace;
-            public string SpritePath;
         }
 
         private sealed class PuzzleConfigRecord
@@ -1231,6 +1226,7 @@ namespace ET.Client
             public int Id;
             public int Tray;
             public int SlotIndex;
+            public int InitialRotation;
         }
 
         private sealed class GridExportData
@@ -1249,6 +1245,7 @@ namespace ET.Client
             public int Id;
             public int Tray;
             public int SlotIndex;
+            public int InitialRotation;
         }
     }
 }

@@ -9,7 +9,7 @@ namespace ET.Client
     public class PointerClick_InteractWithPuzzle : AEvent<Scene, PointerClick>
     {
         /// <summary>
-        /// 优先旋转命中的拼图，按下和松开命中同一场景目标时向解谜模型提交一次点击。
+        /// 点击拼图时播放对应动物音效并尝试旋转，按下和松开命中同一解谜物件时提交解锁点击
         /// </summary>
         /// <param name="scene">当前关卡场景</param>
         /// <param name="args">点击输入上下文</param>
@@ -31,6 +31,7 @@ namespace ET.Client
             PuzzleInputResolveResult press = PuzzleInputResolver.ResolvePress(args.Context);
             if (press.Puzzle != null)
             {
+                AudioMgr.Inst.Play2DAudio($"PuzzleClick_{press.Puzzle.PuzzleConfigId}", isConfig: true);
                 this.TryRotatePuzzle(scene, press.Puzzle);
             }
             else if (press.Reveal != null && press.GridSlot == null && press.Reveal.GetParent<Puzzle>().GetParent<Grid>() == grid)

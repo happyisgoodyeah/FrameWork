@@ -9,7 +9,7 @@ namespace ET.Client
     public static partial class GridViewSystem
     {
         /// <summary>
-        /// 创建棋盘结构并绑定坐标容器和碰撞体
+        /// 创建棋盘结构、绑定坐标容器并重置关卡视野
         /// </summary>
         [EntitySystem]
         private static void Awake(this GridView self, GameObject prefab, Vector3 localPosition, float cellSize)
@@ -46,6 +46,7 @@ namespace ET.Client
             self.SlotRoot = slotRoot;
             self.CompositeCollider2D = compositeCollider2D;
             self.CellSize = cellSize;
+            puzzleSceneRoot.FitGameCamera();
             self.BindEntityReference(instance);
             self.IsInitialized = true;
         }

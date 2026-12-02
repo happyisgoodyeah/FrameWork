@@ -27,7 +27,7 @@ namespace ET.Client
         }
 
         /// <summary>
-        /// 绑定拼图主图、动画与碰撞组件并放入当前托盘
+        /// 绑定拼图表现并按初始朝向放入托盘和相机视野
         /// </summary>
         /// <param name="self">拼图表现组件</param>
         /// <param name="prefab">当前拼图预制体</param>
@@ -67,6 +67,7 @@ namespace ET.Client
             self.BindEntityReference(instance);
             self.RefreshRotation();
             self.SetWorldPosition(PuzzleTrayHelper.ResolveTrayWorldPosition(self));
+            puzzleSceneRoot.FitGameCamera(self.SpriteRenderer.bounds);
             self.RestoreVisualPriority();
             self.IsInitialized = true;
         }

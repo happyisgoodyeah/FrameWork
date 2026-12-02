@@ -2,93 +2,47 @@
   {
     "Id": 1001,
     "Name": "第一关",
-    "X": 3,
+    "X": 1,
     "Y": 3,
-    "PuzzleCount": 4,
+    "PuzzleCount": 1,
     "PrefabPath": "Grid/Grid1001",
     "PuzzleList": [
       {
-        "Id": 1001,
-        "Tray": 0,
-        "SlotIndex": 0
-      },
-      {
-        "Id": 1001,
-        "Tray": 0,
-        "SlotIndex": 1
-      },
-      {
-        "Id": 1002,
+        "Id": 1007,
         "Tray": 1,
-        "SlotIndex": 1
-      },
-      {
-        "Id": 1002,
-        "Tray": 1,
-        "SlotIndex": 0
+        "SlotIndex": 0,
+        "InitialRotation": 0
       }
     ],
     "SlotList": [
       1001,
       1001,
-      1001,
-      1001,
-      1001,
-      1001,
-      1001,
-      1001,
-      1003
+      1001
     ],
     "ThemeScenePrefabPath": "LevelScene/Environment1001",
     "ThemeUIPrefabPath": "",
     "PlacementEffectPrefabPath": "LevelScene/Effect/PlacementCloud",
-    "RevealRules": [
-      {
-        "PuzzleId": 1001,
-        "Tray": 0,
-        "SlotIndex": 0,
-        "RequiredClicks": 3,
-        "HitPaths": [
-          "AnimatedDecor/HedgeLeft/Foliage",
-          "AnimatedDecor/BackHedgeLeft/Foliage"
-        ]
-      }
-    ]
+    "RevealRules": []
   },
   {
     "Id": 1002,
     "Name": "第二关",
     "X": 3,
-    "Y": 3,
-    "PuzzleCount": 3,
+    "Y": 1,
+    "PuzzleCount": 1,
     "PrefabPath": "Grid/Grid1001",
     "PuzzleList": [
       {
-        "Id": 1004,
-        "Tray": 0,
-        "SlotIndex": 0
-      },
-      {
-        "Id": 1010,
+        "Id": 1007,
         "Tray": 1,
-        "SlotIndex": 0
-      },
-      {
-        "Id": 1001,
-        "Tray": 0,
-        "SlotIndex": 1
+        "SlotIndex": 0,
+        "InitialRotation": 0
       }
     ],
     "SlotList": [
       1001,
       1001,
-      1001,
-      1001,
-      1001,
-      1001,
-      1001,
-      1001,
-      1002
+      1001
     ],
     "ThemeScenePrefabPath": "LevelScene/Environment1002",
     "ThemeUIPrefabPath": "",
@@ -100,23 +54,20 @@
     "Name": "第三关",
     "X": 3,
     "Y": 3,
-    "PuzzleCount": 3,
+    "PuzzleCount": 2,
     "PrefabPath": "Grid/Grid1001",
     "PuzzleList": [
       {
+        "Id": 1007,
+        "Tray": 0,
+        "SlotIndex": 0,
+        "InitialRotation": 1
+      },
+      {
         "Id": 1003,
-        "Tray": 0,
-        "SlotIndex": 0
-      },
-      {
-        "Id": 1001,
         "Tray": 1,
-        "SlotIndex": 0
-      },
-      {
-        "Id": 1001,
-        "Tray": 0,
-        "SlotIndex": 1
+        "SlotIndex": 0,
+        "InitialRotation": 3
       }
     ],
     "SlotList": [
@@ -128,7 +79,7 @@
       1001,
       1001,
       1001,
-      1002
+      1001
     ],
     "ThemeScenePrefabPath": "LevelScene/Environment1003",
     "ThemeUIPrefabPath": "",
@@ -138,28 +89,44 @@
   {
     "Id": 1004,
     "Name": "第四关",
-    "X": 3,
-    "Y": 3,
-    "PuzzleCount": 3,
+    "X": 4,
+    "Y": 4,
+    "PuzzleCount": 4,
     "PrefabPath": "Grid/Grid1001",
     "PuzzleList": [
       {
-        "Id": 1005,
+        "Id": 1001,
         "Tray": 0,
-        "SlotIndex": 0
+        "SlotIndex": 0,
+        "InitialRotation": 2
       },
       {
-        "Id": 1012,
+        "Id": 1003,
+        "Tray": 0,
+        "SlotIndex": 1,
+        "InitialRotation": 3
+      },
+      {
+        "Id": 1003,
         "Tray": 1,
-        "SlotIndex": 0
+        "SlotIndex": 0,
+        "InitialRotation": 0
       },
       {
-        "Id": 1011,
-        "Tray": 0,
-        "SlotIndex": 1
+        "Id": 1007,
+        "Tray": 1,
+        "SlotIndex": 1,
+        "InitialRotation": 2
       }
     ],
     "SlotList": [
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
       1001,
       1001,
       1001,
@@ -179,35 +146,30 @@
     "Id": 1005,
     "Name": "第五关",
     "X": 4,
-    "Y": 3,
-    "PuzzleCount": 4,
+    "Y": 4,
+    "PuzzleCount": 3,
     "PrefabPath": "Grid/Grid1001",
     "PuzzleList": [
       {
         "Id": 1007,
         "Tray": 0,
-        "SlotIndex": 0
+        "SlotIndex": 0,
+        "InitialRotation": 0
       },
       {
-        "Id": 1005,
-        "Tray": 1,
-        "SlotIndex": 0
-      },
-      {
-        "Id": 1010,
+        "Id": 1007,
         "Tray": 0,
-        "SlotIndex": 1
+        "SlotIndex": 1,
+        "InitialRotation": 2
       },
       {
-        "Id": 1001,
+        "Id": 1008,
         "Tray": 1,
-        "SlotIndex": 1
+        "SlotIndex": 0,
+        "InitialRotation": 0
       }
     ],
     "SlotList": [
-      1001,
-      1001,
-      1001,
       1002,
       1001,
       1001,
@@ -215,7 +177,14 @@
       1001,
       1001,
       1001,
-      1002,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
       1001
     ],
     "ThemeScenePrefabPath": "",
@@ -226,35 +195,45 @@
   {
     "Id": 1006,
     "Name": "第六关",
-    "X": 3,
-    "Y": 3,
+    "X": 4,
+    "Y": 4,
     "PuzzleCount": 3,
     "PrefabPath": "Grid/Grid1001",
     "PuzzleList": [
       {
         "Id": 1006,
         "Tray": 0,
-        "SlotIndex": 0
+        "SlotIndex": 0,
+        "InitialRotation": 0
       },
       {
-        "Id": 1012,
-        "Tray": 1,
-        "SlotIndex": 0
-      },
-      {
-        "Id": 1001,
+        "Id": 1007,
         "Tray": 0,
-        "SlotIndex": 1
+        "SlotIndex": 1,
+        "InitialRotation": 2
+      },
+      {
+        "Id": 1003,
+        "Tray": 1,
+        "SlotIndex": 0,
+        "InitialRotation": 0
       }
     ],
     "SlotList": [
+      1007,
+      1006,
+      1001,
+      1001,
+      1006,
+      1006,
       1001,
       1001,
       1001,
       1001,
       1001,
       1001,
-      1002,
+      1001,
+      1001,
       1001,
       1001
     ],
@@ -266,28 +245,77 @@
   {
     "Id": 1007,
     "Name": "第七关",
-    "X": 3,
-    "Y": 3,
-    "PuzzleCount": 3,
+    "X": 5,
+    "Y": 5,
+    "PuzzleCount": 8,
     "PrefabPath": "Grid/Grid1001",
     "PuzzleList": [
       {
-        "Id": 1008,
+        "Id": 1006,
         "Tray": 0,
-        "SlotIndex": 0
+        "SlotIndex": 0,
+        "InitialRotation": 2
       },
       {
-        "Id": 1010,
+        "Id": 1003,
+        "Tray": 0,
+        "SlotIndex": 1,
+        "InitialRotation": 0
+      },
+      {
+        "Id": 1006,
+        "Tray": 0,
+        "SlotIndex": 2,
+        "InitialRotation": 1
+      },
+      {
+        "Id": 1007,
+        "Tray": 0,
+        "SlotIndex": 3,
+        "InitialRotation": 2
+      },
+      {
+        "Id": 1006,
         "Tray": 1,
-        "SlotIndex": 0
+        "SlotIndex": 0,
+        "InitialRotation": 0
       },
       {
-        "Id": 1005,
-        "Tray": 0,
-        "SlotIndex": 1
+        "Id": 1007,
+        "Tray": 1,
+        "SlotIndex": 1,
+        "InitialRotation": 3
+      },
+      {
+        "Id": 1006,
+        "Tray": 1,
+        "SlotIndex": 2,
+        "InitialRotation": 0
+      },
+      {
+        "Id": 1001,
+        "Tray": 1,
+        "SlotIndex": 3,
+        "InitialRotation": 0
       }
     ],
     "SlotList": [
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
       1001,
       1001,
       1001,
@@ -306,30 +334,40 @@
   {
     "Id": 1008,
     "Name": "第八关",
-    "X": 3,
-    "Y": 3,
-    "PuzzleCount": 4,
+    "X": 5,
+    "Y": 5,
+    "PuzzleCount": 5,
     "PrefabPath": "Grid/Grid1001",
     "PuzzleList": [
       {
-        "Id": 1009,
+        "Id": 1007,
         "Tray": 0,
-        "SlotIndex": 0
+        "SlotIndex": 0,
+        "InitialRotation": 0
       },
       {
-        "Id": 1001,
-        "Tray": 1,
-        "SlotIndex": 0
-      },
-      {
-        "Id": 1001,
+        "Id": 1008,
         "Tray": 0,
-        "SlotIndex": 1
+        "SlotIndex": 1,
+        "InitialRotation": 2
       },
       {
-        "Id": 1001,
+        "Id": 1006,
         "Tray": 1,
-        "SlotIndex": 1
+        "SlotIndex": 0,
+        "InitialRotation": 3
+      },
+      {
+        "Id": 1003,
+        "Tray": 1,
+        "SlotIndex": 1,
+        "InitialRotation": 3
+      },
+      {
+        "Id": 1007,
+        "Tray": 1,
+        "SlotIndex": 2,
+        "InitialRotation": 3
       }
     ],
     "SlotList": [
@@ -338,7 +376,23 @@
       1001,
       1001,
       1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
       1002,
+      1001,
+      1001,
+      1001,
       1001,
       1001,
       1001
@@ -352,42 +406,50 @@
     "Id": 1009,
     "Name": "第九关",
     "X": 4,
-    "Y": 3,
+    "Y": 4,
     "PuzzleCount": 4,
     "PrefabPath": "Grid/Grid1001",
     "PuzzleList": [
       {
-        "Id": 1001,
+        "Id": 1006,
         "Tray": 0,
-        "SlotIndex": 0
+        "SlotIndex": 0,
+        "InitialRotation": 1
+      },
+      {
+        "Id": 1007,
+        "Tray": 0,
+        "SlotIndex": 1,
+        "InitialRotation": 1
+      },
+      {
+        "Id": 1006,
+        "Tray": 1,
+        "SlotIndex": 0,
+        "InitialRotation": 2
       },
       {
         "Id": 1005,
         "Tray": 1,
-        "SlotIndex": 0
-      },
-      {
-        "Id": 1010,
-        "Tray": 0,
-        "SlotIndex": 1
-      },
-      {
-        "Id": 1001,
-        "Tray": 1,
-        "SlotIndex": 1
+        "SlotIndex": 1,
+        "InitialRotation": 0
       }
     ],
     "SlotList": [
       1001,
       1001,
       1001,
+      1006,
       1001,
-      1001,
-      1001,
-      1001,
+      1006,
       1001,
       1002,
-      1002,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
       1001,
       1001
     ],
@@ -399,33 +461,62 @@
   {
     "Id": 1010,
     "Name": "第十关",
-    "X": 4,
-    "Y": 3,
-    "PuzzleCount": 4,
+    "X": 5,
+    "Y": 5,
+    "PuzzleCount": 6,
     "PrefabPath": "Grid/Grid1001",
     "PuzzleList": [
       {
-        "Id": 1004,
+        "Id": 1006,
         "Tray": 0,
-        "SlotIndex": 0
+        "SlotIndex": 0,
+        "InitialRotation": 1
       },
       {
-        "Id": 1011,
-        "Tray": 1,
-        "SlotIndex": 0
-      },
-      {
-        "Id": 1012,
+        "Id": 1008,
         "Tray": 0,
-        "SlotIndex": 1
+        "SlotIndex": 1,
+        "InitialRotation": 1
       },
       {
-        "Id": 1010,
+        "Id": 1001,
+        "Tray": 0,
+        "SlotIndex": 2,
+        "InitialRotation": 3
+      },
+      {
+        "Id": 1005,
         "Tray": 1,
-        "SlotIndex": 1
+        "SlotIndex": 0,
+        "InitialRotation": 1
+      },
+      {
+        "Id": 1006,
+        "Tray": 1,
+        "SlotIndex": 1,
+        "InitialRotation": 2
+      },
+      {
+        "Id": 1006,
+        "Tray": 1,
+        "SlotIndex": 2,
+        "InitialRotation": 3
       }
     ],
     "SlotList": [
+      1001,
+      1001,
+      1001,
+      1008,
+      1006,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
       1001,
       1001,
       1001,
@@ -455,17 +546,20 @@
       {
         "Id": 1008,
         "Tray": 0,
-        "SlotIndex": 0
+        "SlotIndex": 0,
+        "InitialRotation": 0
       },
       {
         "Id": 1007,
         "Tray": 1,
-        "SlotIndex": 0
+        "SlotIndex": 0,
+        "InitialRotation": 0
       },
       {
         "Id": 1001,
         "Tray": 0,
-        "SlotIndex": 1
+        "SlotIndex": 1,
+        "InitialRotation": 0
       }
     ],
     "SlotList": [
@@ -498,22 +592,26 @@
       {
         "Id": 1009,
         "Tray": 0,
-        "SlotIndex": 0
+        "SlotIndex": 0,
+        "InitialRotation": 0
       },
       {
         "Id": 1006,
         "Tray": 1,
-        "SlotIndex": 0
+        "SlotIndex": 0,
+        "InitialRotation": 0
       },
       {
         "Id": 1011,
         "Tray": 0,
-        "SlotIndex": 1
+        "SlotIndex": 1,
+        "InitialRotation": 0
       },
       {
         "Id": 1001,
         "Tray": 1,
-        "SlotIndex": 1
+        "SlotIndex": 1,
+        "InitialRotation": 0
       }
     ],
     "SlotList": [
@@ -546,22 +644,26 @@
       {
         "Id": 1006,
         "Tray": 0,
-        "SlotIndex": 0
+        "SlotIndex": 0,
+        "InitialRotation": 0
       },
       {
         "Id": 1007,
         "Tray": 1,
-        "SlotIndex": 0
+        "SlotIndex": 0,
+        "InitialRotation": 0
       },
       {
         "Id": 1012,
         "Tray": 0,
-        "SlotIndex": 1
+        "SlotIndex": 1,
+        "InitialRotation": 0
       },
       {
         "Id": 1010,
         "Tray": 1,
-        "SlotIndex": 1
+        "SlotIndex": 1,
+        "InitialRotation": 0
       }
     ],
     "SlotList": [
@@ -598,22 +700,26 @@
       {
         "Id": 1008,
         "Tray": 0,
-        "SlotIndex": 0
+        "SlotIndex": 0,
+        "InitialRotation": 0
       },
       {
         "Id": 1005,
         "Tray": 1,
-        "SlotIndex": 0
+        "SlotIndex": 0,
+        "InitialRotation": 0
       },
       {
         "Id": 1012,
         "Tray": 0,
-        "SlotIndex": 1
+        "SlotIndex": 1,
+        "InitialRotation": 0
       },
       {
         "Id": 1001,
         "Tray": 1,
-        "SlotIndex": 1
+        "SlotIndex": 1,
+        "InitialRotation": 0
       }
     ],
     "SlotList": [
@@ -646,22 +752,26 @@
       {
         "Id": 1003,
         "Tray": 0,
-        "SlotIndex": 0
+        "SlotIndex": 0,
+        "InitialRotation": 0
       },
       {
         "Id": 1009,
         "Tray": 1,
-        "SlotIndex": 0
+        "SlotIndex": 0,
+        "InitialRotation": 0
       },
       {
         "Id": 1010,
         "Tray": 0,
-        "SlotIndex": 1
+        "SlotIndex": 1,
+        "InitialRotation": 0
       },
       {
         "Id": 1001,
         "Tray": 1,
-        "SlotIndex": 1
+        "SlotIndex": 1,
+        "InitialRotation": 0
       }
     ],
     "SlotList": [
@@ -698,22 +808,26 @@
       {
         "Id": 1001,
         "Tray": 0,
-        "SlotIndex": 0
+        "SlotIndex": 0,
+        "InitialRotation": 0
       },
       {
         "Id": 1006,
         "Tray": 1,
-        "SlotIndex": 0
+        "SlotIndex": 0,
+        "InitialRotation": 0
       },
       {
         "Id": 1008,
         "Tray": 0,
-        "SlotIndex": 1
+        "SlotIndex": 1,
+        "InitialRotation": 0
       },
       {
         "Id": 1001,
         "Tray": 1,
-        "SlotIndex": 1
+        "SlotIndex": 1,
+        "InitialRotation": 0
       }
     ],
     "SlotList": [
@@ -750,22 +864,26 @@
       {
         "Id": 1007,
         "Tray": 0,
-        "SlotIndex": 0
+        "SlotIndex": 0,
+        "InitialRotation": 0
       },
       {
         "Id": 1009,
         "Tray": 1,
-        "SlotIndex": 0
+        "SlotIndex": 0,
+        "InitialRotation": 0
       },
       {
         "Id": 1011,
         "Tray": 0,
-        "SlotIndex": 1
+        "SlotIndex": 1,
+        "InitialRotation": 0
       },
       {
         "Id": 1012,
         "Tray": 1,
-        "SlotIndex": 1
+        "SlotIndex": 1,
+        "InitialRotation": 0
       }
     ],
     "SlotList": [
@@ -802,22 +920,26 @@
       {
         "Id": 1004,
         "Tray": 0,
-        "SlotIndex": 0
+        "SlotIndex": 0,
+        "InitialRotation": 0
       },
       {
         "Id": 1008,
         "Tray": 1,
-        "SlotIndex": 0
+        "SlotIndex": 0,
+        "InitialRotation": 0
       },
       {
         "Id": 1001,
         "Tray": 0,
-        "SlotIndex": 1
+        "SlotIndex": 1,
+        "InitialRotation": 0
       },
       {
         "Id": 1010,
         "Tray": 1,
-        "SlotIndex": 1
+        "SlotIndex": 1,
+        "InitialRotation": 0
       }
     ],
     "SlotList": [
@@ -854,22 +976,26 @@
       {
         "Id": 1003,
         "Tray": 0,
-        "SlotIndex": 0
+        "SlotIndex": 0,
+        "InitialRotation": 0
       },
       {
         "Id": 1005,
         "Tray": 1,
-        "SlotIndex": 0
+        "SlotIndex": 0,
+        "InitialRotation": 0
       },
       {
         "Id": 1001,
         "Tray": 0,
-        "SlotIndex": 1
+        "SlotIndex": 1,
+        "InitialRotation": 0
       },
       {
         "Id": 1011,
         "Tray": 1,
-        "SlotIndex": 1
+        "SlotIndex": 1,
+        "InitialRotation": 0
       }
     ],
     "SlotList": [
@@ -906,22 +1032,26 @@
       {
         "Id": 1008,
         "Tray": 0,
-        "SlotIndex": 0
+        "SlotIndex": 0,
+        "InitialRotation": 0
       },
       {
         "Id": 1009,
         "Tray": 1,
-        "SlotIndex": 0
+        "SlotIndex": 0,
+        "InitialRotation": 0
       },
       {
         "Id": 1001,
         "Tray": 0,
-        "SlotIndex": 1
+        "SlotIndex": 1,
+        "InitialRotation": 0
       },
       {
         "Id": 1005,
         "Tray": 1,
-        "SlotIndex": 1
+        "SlotIndex": 1,
+        "InitialRotation": 0
       }
     ],
     "SlotList": [

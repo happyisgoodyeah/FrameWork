@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &4728362346728898970
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2073867891930494916, guid: 37d552a2112650e4e9c4cb2a4e5d2638, type: 3}
+      propertyPath: m_Name
+      value: Slot1008
+      objectReference: {fileID: 0}
+    - target: {fileID: 8033998988810001002, guid: 37d552a2112650e4e9c4cb2a4e5d2638, type: 3}
+      propertyPath: configId
+      value: 1008
+      objectReference: {fileID: 0}
+    - target: {fileID: 8033998988810001002, guid: 37d552a2112650e4e9c4cb2a4e5d2638, type: 3}
+      propertyPath: configName
+      value: "\u6a2a\u5411\u79cd\u690d\u888b\uff08\u5de6\u951a\u683c\uff09"
+      objectReference: {fileID: 0}
+    - target: {fileID: 8033998988810001002, guid: 37d552a2112650e4e9c4cb2a4e5d2638, type: 3}
+      propertyPath: prefabPathOverride
+      value: Slot/Slot1008
+      objectReference: {fileID: 0}
+    - target: {fileID: 1326630275096639638, guid: 37d552a2112650e4e9c4cb2a4e5d2638, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4250976008428665941, guid: 37d552a2112650e4e9c4cb2a4e5d2638, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 1849a54c04a74bfabaec5863df298558, type: 3}
+    - target: {fileID: 4250976008428665941, guid: 37d552a2112650e4e9c4cb2a4e5d2638, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4250976008428665941, guid: 37d552a2112650e4e9c4cb2a4e5d2638, type: 3}
+      propertyPath: m_DrawMode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4250976008428665941, guid: 37d552a2112650e4e9c4cb2a4e5d2638, type: 3}
+      propertyPath: m_SortingLayerID
+      value: -820674105
+      objectReference: {fileID: 0}
+    - target: {fileID: 4250976008428665941, guid: 37d552a2112650e4e9c4cb2a4e5d2638, type: 3}
+      propertyPath: m_SortingOrder
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 735200579383034345, guid: 37d552a2112650e4e9c4cb2a4e5d2638, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 735200579383034345, guid: 37d552a2112650e4e9c4cb2a4e5d2638, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 735200579383034345, guid: 37d552a2112650e4e9c4cb2a4e5d2638, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 735200579383034345, guid: 37d552a2112650e4e9c4cb2a4e5d2638, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 735200579383034345, guid: 37d552a2112650e4e9c4cb2a4e5d2638, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 90
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 37d552a2112650e4e9c4cb2a4e5d2638, type: 3}

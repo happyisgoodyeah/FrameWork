@@ -158,7 +158,7 @@ namespace ET.Client
         }
 
         /// <summary>
-        /// 创建拼图、形状格和可选解锁状态，完成后再发布拼图创建事件。
+        /// 按托盘初始朝向创建拼图、形状格和可选解锁状态
         /// </summary>
         /// <param name="grid">目标棋盘</param>
         /// <param name="puzzleId">目标 Puzzle 实体 id</param>
@@ -175,7 +175,13 @@ namespace ET.Client
             }
 
             PuzzleConfig puzzleConfig = PuzzleCoreHelper.GetPuzzleConfig(puzzleInfo.Id);
+            if (puzzleInfo.InitialRotation < 0 || puzzleInfo.InitialRotation > 3)
+            {
+                throw new System.ArgumentOutOfRangeException(nameof(puzzleInfo.InitialRotation), puzzleInfo.InitialRotation, "初始朝向必须在 0 至 3 之间");
+            }
+
             Puzzle puzzleEntity = grid.AddChildWithId<Puzzle, int>(puzzleId, puzzleConfig.Id);
+            puzzleEntity.SetRotation((PuzzleRotation)puzzleInfo.InitialRotation);
             puzzleEntity.Tray = puzzleInfo.Tray;
             puzzleEntity.TraySlotIndex = puzzleInfo.SlotIndex;
             puzzleEntity.TraySlotCount = traySlotCount;

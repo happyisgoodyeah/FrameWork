@@ -43,10 +43,9 @@ namespace ET.Client
         }
 
         /// <summary>
-        /// 按当前屏幕比例拟合相机，保证内容范围在任意比例下都不被裁切。
-        /// 朝向已锁定横屏，运行期屏幕尺寸不会变化，因此只在生成关卡时调用一次。
+        /// 重置关卡视野或扩展视野以容纳新建托盘拼图
         /// </summary>
-        public static void FitGameCamera(this PuzzleSceneRoot self)
+        public static void FitGameCamera(this PuzzleSceneRoot self, Bounds? pieceBounds = null)
         {
             if (!self.TryGetGameCamera(out Camera gameCamera) || !gameCamera.orthographic)
             {
@@ -63,6 +62,15 @@ namespace ET.Client
             // 两个方向都取满足条件的下限，再取较大者，等价于 contain 语义
             float sizeByHeight = RequiredHalfHeight;
             float sizeByWidth = RequiredHalfWidth / aspect;
+            if (pieceBounds.HasValue)
+            {
+                Bounds bounds = pieceBounds.Value;
+                Vector3 offset = bounds.center - gameCamera.transform.position;
+                float halfWidth = Mathf.Abs(offset.x) + bounds.extents.x + PuzzleHalfExtent;
+                float halfHeight = Mathf.Abs(offset.y) + bounds.extents.y + PuzzleHalfExtent;
+                gameCamera.orthographicSize = Mathf.Max(gameCamera.orthographicSize, Mathf.Max(halfWidth / aspect, halfHeight));
+                return;
+            }
             gameCamera.orthographicSize = Mathf.Max(sizeByHeight, sizeByWidth);
         }
 
@@ -158,8 +166,6 @@ namespace ET.Client
             puzzleSceneRoot.GridRoot = gridRoot;
             puzzleSceneRoot.IsInitialized = true;
 
-            // 生成时拟合一次，朝向锁定横屏后运行期不再变化
-            puzzleSceneRoot.FitGameCamera();
             return puzzleSceneRoot;
         }
 

@@ -16,6 +16,22 @@
     "NextTimeMax": 1
   },
   {
+    "groupId": "PuzzleClick_1001",
+    "AudioNames": [
+      "Audio_PuzzleClick_1001"
+    ],
+    "Volume": 1,
+    "PlayNumMin": 1,
+    "PlayNumMax": 1,
+    "SpatialBlend": 0,
+    "DistanceMin": 0,
+    "DistanceMax": 0,
+    "IntervalTimeMin": 0,
+    "IntervalTimeMax": 0,
+    "NextTimeMin": 0,
+    "NextTimeMax": 1
+  },
+  {
     "groupId": "bg1",
     "AudioNames": [
       "Audio_Wordless_Bgm"
@@ -46,5 +62,181 @@
     "IntervalTimeMax": 0,
     "NextTimeMin": 0,
     "NextTimeMax": 0
+  },
+  {
+    "groupId": "PuzzleClick_1002",
+    "AudioNames": [
+      "Audio_PuzzleClick_1002"
+    ],
+    "Volume": 1,
+    "PlayNumMin": 1,
+    "PlayNumMax": 1,
+    "SpatialBlend": 0,
+    "DistanceMin": 0,
+    "DistanceMax": 0,
+    "IntervalTimeMin": 0,
+    "IntervalTimeMax": 0,
+    "NextTimeMin": 0,
+    "NextTimeMax": 1
+  },
+  {
+    "groupId": "PuzzleClick_1003",
+    "AudioNames": [
+      "Audio_PuzzleClick_1003"
+    ],
+    "Volume": 1,
+    "PlayNumMin": 1,
+    "PlayNumMax": 1,
+    "SpatialBlend": 0,
+    "DistanceMin": 0,
+    "DistanceMax": 0,
+    "IntervalTimeMin": 0,
+    "IntervalTimeMax": 0,
+    "NextTimeMin": 0,
+    "NextTimeMax": 1
+  },
+  {
+    "groupId": "PuzzleClick_1004",
+    "AudioNames": [
+      "Audio_PuzzleClick_1004"
+    ],
+    "Volume": 1,
+    "PlayNumMin": 1,
+    "PlayNumMax": 1,
+    "SpatialBlend": 0,
+    "DistanceMin": 0,
+    "DistanceMax": 0,
+    "IntervalTimeMin": 0,
+    "IntervalTimeMax": 0,
+    "NextTimeMin": 0,
+    "NextTimeMax": 1
+  },
+  {
+    "groupId": "PuzzleClick_1005",
+    "AudioNames": [
+      "Audio_PuzzleClick_1005"
+    ],
+    "Volume": 1,
+    "PlayNumMin": 1,
+    "PlayNumMax": 1,
+    "SpatialBlend": 0,
+    "DistanceMin": 0,
+    "DistanceMax": 0,
+    "IntervalTimeMin": 0,
+    "IntervalTimeMax": 0,
+    "NextTimeMin": 0,
+    "NextTimeMax": 1
+  },
+  {
+    "groupId": "PuzzleClick_1006",
+    "AudioNames": [
+      "Audio_PuzzleClick_1006"
+    ],
+    "Volume": 1,
+    "PlayNumMin": 1,
+    "PlayNumMax": 1,
+    "SpatialBlend": 0,
+    "DistanceMin": 0,
+    "DistanceMax": 0,
+    "IntervalTimeMin": 0,
+    "IntervalTimeMax": 0,
+    "NextTimeMin": 0,
+    "NextTimeMax": 1
+  },
+  {
+    "groupId": "PuzzleClick_1007",
+    "AudioNames": [
+      "Audio_PuzzleClick_1007"
+    ],
+    "Volume": 1,
+    "PlayNumMin": 1,
+    "PlayNumMax": 1,
+    "SpatialBlend": 0,
+    "DistanceMin": 0,
+    "DistanceMax": 0,
+    "IntervalTimeMin": 0,
+    "IntervalTimeMax": 0,
+    "NextTimeMin": 0,
+    "NextTimeMax": 1
+  },
+  {
+    "groupId": "PuzzleClick_1008",
+    "AudioNames": [
+      "Audio_PuzzleClick_1008"
+    ],
+    "Volume": 1,
+    "PlayNumMin": 1,
+    "PlayNumMax": 1,
+    "SpatialBlend": 0,
+    "DistanceMin": 0,
+    "DistanceMax": 0,
+    "IntervalTimeMin": 0,
+    "IntervalTimeMax": 0,
+    "NextTimeMin": 0,
+    "NextTimeMax": 1
+  },
+  {
+    "groupId": "PuzzleClick_1009",
+    "AudioNames": [
+      "Audio_PuzzleClick_1009"
+    ],
+    "Volume": 1,
+    "PlayNumMin": 1,
+    "PlayNumMax": 1,
+    "SpatialBlend": 0,
+    "DistanceMin": 0,
+    "DistanceMax": 0,
+    "IntervalTimeMin": 0,
+    "IntervalTimeMax": 0,
+    "NextTimeMin": 0,
+    "NextTimeMax": 1
+  },
+  {
+    "groupId": "PuzzleClick_1010",
+    "AudioNames": [
+      "Audio_PuzzleClick_1010"
+    ],
+    "Volume": 1,
+    "PlayNumMin": 1,
+    "PlayNumMax": 1,
+    "SpatialBlend": 0,
+    "DistanceMin": 0,
+    "DistanceMax": 0,
+    "IntervalTimeMin": 0,
+    "IntervalTimeMax": 0,
+    "NextTimeMin": 0,
+    "NextTimeMax": 1
+  },
+  {
+    "groupId": "PuzzleClick_1011",
+    "AudioNames": [
+      "Audio_PuzzleClick_1011"
+    ],
+    "Volume": 1,
+    "PlayNumMin": 1,
+    "PlayNumMax": 1,
+    "SpatialBlend": 0,
+    "DistanceMin": 0,
+    "DistanceMax": 0,
+    "IntervalTimeMin": 0,
+    "IntervalTimeMax": 0,
+    "NextTimeMin": 0,
+    "NextTimeMax": 1
+  },
+  {
+    "groupId": "PuzzleClick_1012",
+    "AudioNames": [
+      "Audio_PuzzleClick_1012"
+    ],
+    "Volume": 1,
+    "PlayNumMin": 1,
+    "PlayNumMax": 1,
+    "SpatialBlend": 0,
+    "DistanceMin": 0,
+    "DistanceMax": 0,
+    "IntervalTimeMin": 0,
+    "IntervalTimeMax": 0,
+    "NextTimeMin": 0,
+    "NextTimeMax": 1
   }
 ]
