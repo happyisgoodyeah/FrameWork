@@ -36,10 +36,13 @@ namespace ET.Client
 
             self.u_ComU_BackBtn = self.UIBase.ComponentTable.FindComponent<UnityEngine.UI.Button>("u_ComU_BackBtn");
             self.u_ComU_AudioSilder = self.UIBase.ComponentTable.FindComponent<UnityEngine.UI.Slider>("u_ComU_AudioSilder");
+            self.u_ComU_AudioEffectSilder = self.UIBase.ComponentTable.FindComponent<UnityEngine.UI.Slider>("u_ComU_AudioEffectSilder");
             self.u_EventBackBtnClick = self.UIBase.EventTable.FindEvent<UITaskEventP0>("u_EventBackBtnClick");
             self.u_EventBackBtnClickHandle = self.u_EventBackBtnClick.Add(self,SettingsViewComponent.OnEventBackBtnClickInvoke);
             self.u_EventSliderChange = self.UIBase.EventTable.FindEvent<UIEventP1<float>>("u_EventSliderChange");
             self.u_EventSliderChangeHandle = self.u_EventSliderChange.Add(self,SettingsViewComponent.OnEventSliderChangeInvoke);
+            self.u_EventAudioEffectEventSliderChange = self.UIBase.EventTable.FindEvent<UIEventP1<float>>("u_EventAudioEffectEventSliderChange");
+            self.u_EventAudioEffectEventSliderChangeHandle = self.u_EventAudioEffectEventSliderChange.Add(self,SettingsViewComponent.OnEventAudioEffectEventSliderChangeInvoke);
 
         }
     }

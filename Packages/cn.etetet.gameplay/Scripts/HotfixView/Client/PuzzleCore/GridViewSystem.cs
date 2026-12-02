@@ -9,7 +9,7 @@ namespace ET.Client
     public static partial class GridViewSystem
     {
         /// <summary>
-        /// 创建棋盘结构并绑定坐标容器和碰撞体
+        /// 创建棋盘结构并绑定格子和拼图的坐标容器
         /// </summary>
         [EntitySystem]
         private static void Awake(this GridView self, GameObject prefab, Vector3 localPosition, float cellSize)
@@ -48,6 +48,33 @@ namespace ET.Client
             self.CellSize = cellSize;
             self.BindEntityReference(instance);
             self.IsInitialized = true;
+        }
+
+        /// <summary>将主题底图应用到 Icon，内区至少容纳三行三列，外围保留九宫格边框</summary>
+        /// <param name="self">当前棋盘表现</param>
+        /// <param name="themeSprite">章节底图，空值沿用棋盘预制体的底图</param>
+        public static void ApplyBackground(this GridView self, Sprite themeSprite)
+        {
+            Transform icon = self.Transform.Find("Icon");
+            if (icon == null || !icon.TryGetComponent(out SpriteRenderer renderer))
+            {
+                throw new UnityException($"棋盘缺少 Icon/SpriteRenderer: {self.GameObject.name}");
+            }
+
+            Sprite sprite = themeSprite != null ? themeSprite : renderer.sprite;
+            if (sprite == null || sprite.border == Vector4.zero)
+            {
+                throw new UnityException($"棋盘底图缺少九宫格切边: {self.GameObject.name}");
+            }
+
+            Grid grid = self.GetParent<Grid>();
+            const int minBackgroundCells = 3;
+            float innerWidth = Mathf.Max(grid.Width, minBackgroundCells) * self.CellSize;
+            float innerHeight = Mathf.Max(grid.Height, minBackgroundCells) * self.CellSize;
+            Vector4 border = sprite.border / sprite.pixelsPerUnit;
+            renderer.sprite = sprite;
+            renderer.drawMode = SpriteDrawMode.Sliced;
+            renderer.size = new Vector2(innerWidth + border.x + border.z, innerHeight + border.y + border.w);
         }
 
         /// <summary>

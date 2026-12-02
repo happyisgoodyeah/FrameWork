@@ -24,12 +24,16 @@ namespace ET.Client
         public YIUIViewComponent UIView => u_UIView;
         public UnityEngine.UI.Button u_ComU_BackBtn;
         public UnityEngine.UI.Slider u_ComU_AudioSilder;
+        public UnityEngine.UI.Slider u_ComU_AudioEffectSilder;
         public UITaskEventP0 u_EventBackBtnClick;
         public UITaskEventHandleP0 u_EventBackBtnClickHandle;
         public const string OnEventBackBtnClickInvoke = "SettingsViewComponent.OnEventBackBtnClickInvoke";
         public UIEventP1<float> u_EventSliderChange;
         public UIEventHandleP1<float> u_EventSliderChangeHandle;
         public const string OnEventSliderChangeInvoke = "SettingsViewComponent.OnEventSliderChangeInvoke";
+        public UIEventP1<float> u_EventAudioEffectEventSliderChange;
+        public UIEventHandleP1<float> u_EventAudioEffectEventSliderChangeHandle;
+        public const string OnEventAudioEffectEventSliderChangeInvoke = "SettingsViewComponent.OnEventAudioEffectEventSliderChangeInvoke";
 
     }
 }

@@ -52,7 +52,7 @@ namespace ET.Client
         #region YIUIEvent开始
 
         /// <summary>
-        /// 进入当前关卡并切换到游戏视图
+        /// 响应已解锁关卡的点击并切换到游戏视图
         /// </summary>
         /// <param name="self">关卡格</param>
         [YIUIInvoke(LevelSlotComponent.OnEventClickLevelInvoke)]

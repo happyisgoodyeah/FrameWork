@@ -90,9 +90,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f73be780e124b63857e74958837a892, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  configId: 1012
+  configId: 1006
   configName: "\u67f4\u72ac\u56de\u5934\u5750"
-  prefabPathOverride: Puzzle/Puzzle1012
+  prefabPathOverride: Puzzle/Puzzle1006
   cellSize: 3
   includeLubanMarkerColumn: 1
 --- !u!1 &700000000000100300

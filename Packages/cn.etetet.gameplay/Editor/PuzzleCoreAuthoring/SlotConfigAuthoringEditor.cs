@@ -46,7 +46,7 @@ namespace ET.Client
         /// <param name="resolvedPrefabPath">已解析的 Slot 资源相对路径</param>
         private static void CopyLubanRow(SlotConfigAuthoring authoring, string resolvedPrefabPath)
         {
-            string row = BuildLubanRow(authoring, resolvedPrefabPath, ResolveSpritePath(authoring));
+            string row = BuildLubanRow(authoring, resolvedPrefabPath);
             EditorGUIUtility.systemCopyBuffer = row;
             Debug.Log($"已复制 Slot 配表行: {row}", authoring);
         }
@@ -61,7 +61,7 @@ namespace ET.Client
         {
             try
             {
-                return BuildLubanRow(authoring, resolvedPrefabPath, ResolveSpritePath(authoring));
+                return BuildLubanRow(authoring, resolvedPrefabPath);
             }
             catch (Exception exception)
             {
@@ -70,23 +70,12 @@ namespace ET.Client
         }
 
         /// <summary>
-        /// 读取障碍外观根节点上精灵的资源路径
-        /// </summary>
-        private static string ResolveSpritePath(SlotConfigAuthoring authoring)
-        {
-            return !authoring.allowPlace && authoring.TryGetComponent(out SpriteRenderer renderer) && renderer.sprite != null
-                    ? AssetDatabase.GetAssetPath(renderer.sprite)
-                    : string.Empty;
-        }
-
-        /// <summary>
-        /// 将槽位参数及障碍图片路径导出为 Slot.xlsx 配表行
+        /// 将槽位参数和预制体路径导出为 Slot.xlsx 配表行
         /// </summary>
         /// <param name="authoring">目标预制体标记</param>
         /// <param name="resolvedPrefabPath">已解析的 Slot 资源相对路径</param>
-        /// <param name="spritePath">障碍图片的 Unity 资源路径</param>
         /// <returns>可直接复制到 Luban 表的行文本</returns>
-        private static string BuildLubanRow(SlotConfigAuthoring authoring, string resolvedPrefabPath, string spritePath = "")
+        private static string BuildLubanRow(SlotConfigAuthoring authoring, string resolvedPrefabPath)
         {
             ValidateConfig(authoring, resolvedPrefabPath);
 
@@ -100,7 +89,6 @@ namespace ET.Client
                             FormatInt(authoring.y),
                             NormalizeCell(resolvedPrefabPath),
                             FormatBool(authoring.allowPlace),
-                            NormalizeCell(spritePath),
                     }
                     : new[]
                     {
@@ -110,7 +98,6 @@ namespace ET.Client
                             FormatInt(authoring.y),
                             NormalizeCell(resolvedPrefabPath),
                             FormatBool(authoring.allowPlace),
-                            NormalizeCell(spritePath),
                     };
 
             return string.Join("\t", columns);

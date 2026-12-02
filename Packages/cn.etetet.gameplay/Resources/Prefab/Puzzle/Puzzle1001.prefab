@@ -145,9 +145,9 @@ MonoBehaviour:
   configId: 1001
   configName: "\u5355\u683C\u62FC\u56FE"
   prefabPathOverride: Puzzle/Puzzle1001
+  includeLubanMarkerColumn: 1
   cellSize: 3
   archivePreviewScale: 0.8
-  includeLubanMarkerColumn: 1
 --- !u!60 &3698687982912843071
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -240,7 +240,7 @@ Animator:
   m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
-  m_WarningMessage:
+  m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0

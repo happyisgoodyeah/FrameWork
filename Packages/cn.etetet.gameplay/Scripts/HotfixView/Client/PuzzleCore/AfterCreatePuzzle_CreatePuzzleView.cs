@@ -7,7 +7,7 @@ namespace ET.Client
     public class AfterCreatePuzzle_CreatePuzzleView : AEvent<Scene, AfterCreatePuzzle>
     {
         /// <summary>
-        /// 创建拼图的表现和拖拽组件，并为已有解谜模型绑定场景表现。
+        /// 创建拼图的表现和拖拽组件，并为已有解谜模型绑定场景表现
         /// </summary>
         protected override async ETTask Run(Scene scene, AfterCreatePuzzle args)
         {
@@ -18,7 +18,7 @@ namespace ET.Client
             }
 
             EntityRef<Puzzle> puzzleRef = puzzle;
-            PuzzleConfig puzzleConfig = PuzzleCoreHelper.GetPuzzleConfig(puzzle.PuzzleConfigId);
+            PuzzleConfig puzzleConfig = PuzzleConfigCategory.Instance.Get(puzzle.PuzzleConfigId);
             string assetLocation = ResourceLocationHelper.ToAssetLocation(puzzleConfig.PrefabPath);
             UnityEngine.GameObject prefab = await scene.GetComponent<ResourcesLoaderComponent>().LoadAssetAsync<UnityEngine.GameObject>(assetLocation);
             puzzle = puzzleRef;

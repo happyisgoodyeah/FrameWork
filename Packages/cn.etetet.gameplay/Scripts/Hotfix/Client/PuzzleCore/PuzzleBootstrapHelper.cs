@@ -6,16 +6,6 @@ namespace ET.Client
     public static class PuzzleBootstrapHelper
     {
         /// <summary>
-        /// 在当前场景中创建默认 Grid、Grid Slot 和 Puzzle 数据
-        /// </summary>
-        /// <param name="scene">当前场景</param>
-        /// <returns>创建完成的 Grid</returns>
-        public static async ETTask<Grid> CreateDefaultGridAsync(Scene scene)
-        {
-            return await CreateGridAsync(scene, PuzzleCoreConst.DefaultGridConfigId);
-        }
-
-        /// <summary>
         /// 按指定配置创建关卡，并在必需的客户端表现全部就绪后返回
         /// </summary>
         /// <param name="scene">当前场景</param>
@@ -33,7 +23,8 @@ namespace ET.Client
                 return existedGrid;
             }
 
-            GridConfig gridConfig = PuzzleCoreHelper.GetGridConfig(gridConfigId);
+            GridConfig gridConfig = GridConfigCategory.Instance.GetOrDefault(gridConfigId)
+                    ?? throw new System.InvalidOperationException($"grid config not found: {gridConfigId}");
             int width = gridConfig.X;
             int height = gridConfig.Y;
             ValidateGridConfig(gridConfig, width, height);
@@ -66,6 +57,7 @@ namespace ET.Client
                     return null;
                 }
 
+                EventSystem.Instance.Invoke(new PuzzleLayoutCreated { Grid = grid });
                 grid.RefreshStatistics();
                 grid.IsReady = true;
                 Log.Info($"create grid success: scene={scene.Name} gridConfigId={gridConfig.Id} size={width}x{height} placeable={grid.PlaceableCount} occupied={grid.OccupiedCount} puzzleCount={gridConfig.PuzzleList.Count}");
@@ -100,7 +92,7 @@ namespace ET.Client
         }
 
         /// <summary>
-        /// 根据棋盘配表创建各托盘拼图及其可选的解谜组件。
+        /// 按配表顺序创建拼图并绑定各实例的解谜规则
         /// </summary>
         /// <param name="grid">目标棋盘</param>
         /// <param name="gridConfig">当前关卡配置</param>
@@ -108,14 +100,6 @@ namespace ET.Client
         {
             EntityRef<Grid> gridRef = grid;
             PuzzleRevealRule[] revealRules = ResolveRevealRules(gridConfig);
-            // 先统计每个托盘的槽位总数，供表现层把整列槽位垂直居中
-            System.Collections.Generic.Dictionary<int, int> traySlotCounts = new();
-            foreach (puzzle info in gridConfig.PuzzleList)
-            {
-                traySlotCounts.TryGetValue(info.Tray, out int count);
-                traySlotCounts[info.Tray] = count + 1;
-            }
-
             for (int index = 0; index < gridConfig.PuzzleList.Count; ++index)
             {
                 grid = gridRef;
@@ -126,8 +110,7 @@ namespace ET.Client
 
                 puzzle puzzleInfo = gridConfig.PuzzleList[index];
                 long puzzleEntityId = PuzzleCoreConst.DefaultPuzzleEntityIdStart + index + 1;
-                traySlotCounts.TryGetValue(puzzleInfo.Tray, out int traySlotCount);
-                await CreatePuzzleAsync(grid, puzzleEntityId, puzzleInfo, traySlotCount, revealRules[index]);
+                await CreatePuzzleAsync(grid, puzzleEntityId, puzzleInfo, index, revealRules[index]);
             }
         }
 
@@ -158,15 +141,15 @@ namespace ET.Client
         }
 
         /// <summary>
-        /// 创建拼图、形状格和可选解锁状态，完成后再发布拼图创建事件。
+        /// 记录拼图的布局行序并创建形状格和解锁状态
         /// </summary>
         /// <param name="grid">目标棋盘</param>
         /// <param name="puzzleId">目标 Puzzle 实体 id</param>
         /// <param name="puzzleInfo">当前关卡内的 Puzzle 实例配置</param>
-        /// <param name="traySlotCount">该 Puzzle 所属托盘的槽位总数</param>
+        /// <param name="layoutIndex">拼图在当前关卡配表中的行序</param>
         /// <param name="revealRule">本实例的点击解锁规则，普通拼图为空</param>
         /// <returns>创建完成的 Puzzle</returns>
-        private static async ETTask<Puzzle> CreatePuzzleAsync(Grid grid, long puzzleId, puzzle puzzleInfo, int traySlotCount, PuzzleRevealRule revealRule)
+        private static async ETTask<Puzzle> CreatePuzzleAsync(Grid grid, long puzzleId, puzzle puzzleInfo, int layoutIndex, PuzzleRevealRule revealRule)
         {
             Puzzle existedPuzzle = grid.GetPuzzle(puzzleId);
             if (existedPuzzle != null)
@@ -174,11 +157,18 @@ namespace ET.Client
                 return existedPuzzle;
             }
 
-            PuzzleConfig puzzleConfig = PuzzleCoreHelper.GetPuzzleConfig(puzzleInfo.Id);
+            PuzzleConfig puzzleConfig = PuzzleConfigCategory.Instance.GetOrDefault(puzzleInfo.Id)
+                    ?? throw new System.InvalidOperationException($"puzzle config not found: {puzzleInfo.Id}");
+            if (puzzleInfo.InitialRotation < 0 || puzzleInfo.InitialRotation > 3)
+            {
+                throw new System.ArgumentOutOfRangeException(nameof(puzzleInfo.InitialRotation), puzzleInfo.InitialRotation, "初始朝向必须在 0 至 3 之间");
+            }
+
             Puzzle puzzleEntity = grid.AddChildWithId<Puzzle, int>(puzzleId, puzzleConfig.Id);
+            puzzleEntity.SetRotation((PuzzleRotation)puzzleInfo.InitialRotation);
             puzzleEntity.Tray = puzzleInfo.Tray;
             puzzleEntity.TraySlotIndex = puzzleInfo.SlotIndex;
-            puzzleEntity.TraySlotCount = traySlotCount;
+            puzzleEntity.LayoutIndex = layoutIndex;
             if (revealRule != null)
             {
                 puzzleEntity.AddComponent<PuzzleRevealComponent, PuzzleRevealRule>(revealRule);

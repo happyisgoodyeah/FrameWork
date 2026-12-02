@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 2034061844611477584}
   - component: {fileID: 3585644684748648043}
   - component: {fileID: 4051118458666458411}
+  - component: {fileID: 4360331019791564127}
   - component: {fileID: 8649041567389831938}
   m_Layer: 5
   m_Name: LevelSlot
@@ -591,6 +592,32 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &4360331019791564127
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 541094505048945002}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 307991699fe24936b7072eba36dc2698, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  serializationData:
+    SerializedFormat: 2
+    SerializedBytes:
+    ReferencedUnityObjects: []
+    SerializedBytesString:
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes: []
+  m_IsConfig: 1
+  m_MusicName: Audio_Click
+  m_Volume: 1
+  m_ConfigKey: ButtonClick
+  m_LastMusicName:
 --- !u!114 &8649041567389831938
 MonoBehaviour:
   m_ObjectHideFlags: 0

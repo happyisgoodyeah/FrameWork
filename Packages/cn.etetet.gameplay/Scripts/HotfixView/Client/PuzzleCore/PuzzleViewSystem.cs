@@ -27,7 +27,7 @@ namespace ET.Client
         }
 
         /// <summary>
-        /// 绑定拼图主图、动画与碰撞组件并放入当前托盘
+        /// 绑定拼图表现并按配置的初始朝向与位置摆放
         /// </summary>
         /// <param name="self">拼图表现组件</param>
         /// <param name="prefab">当前拼图预制体</param>
@@ -35,14 +35,15 @@ namespace ET.Client
         private static void Awake(this PuzzleView self, GameObject prefab)
         {
             self.IsInitialized = false;
-            PuzzleSceneRoot puzzleSceneRoot = self.Scene().InitializePuzzleSceneRoot();
+            Puzzle piece = self.GetParent<Puzzle>();
+            GridView gridView = piece.GetParent<Grid>().GetComponent<GridView>();
             GameObject instance = UnityEngine.Object.Instantiate(prefab);
             if (instance == null)
             {
                 throw new UnityException("puzzle prefab instantiate failed");
             }
 
-            instance.transform.SetParent(puzzleSceneRoot.SceneRoot, false);
+            instance.transform.SetParent(gridView.PuzzleRoot, false);
             instance.name = $"{instance.name}_{self.GetParent<Puzzle>().Id}";
 
             self.GameObject = instance;
@@ -240,10 +241,10 @@ namespace ET.Client
         }
 
         /// <summary>
-        /// 直接按世界坐标设置 Puzzle 根节点的场景位置。
+        /// 直接设置拼图根节点的世界位置
         /// </summary>
-        /// <param name="self">当前 PuzzleView。</param>
-        /// <param name="worldPosition">目标世界坐标。</param>
+        /// <param name="self">当前拼图表现</param>
+        /// <param name="worldPosition">目标世界坐标</param>
         public static void SetWorldPosition(this PuzzleView self, Vector3 worldPosition)
         {
             if (self.Transform == null)
@@ -251,8 +252,7 @@ namespace ET.Client
                 return;
             }
 
-            Transform parentTransform = self.Transform.parent;
-            self.Transform.localPosition = parentTransform != null ? parentTransform.InverseTransformPoint(worldPosition) : worldPosition;
+            self.Transform.position = worldPosition;
         }
 
         /// <summary>

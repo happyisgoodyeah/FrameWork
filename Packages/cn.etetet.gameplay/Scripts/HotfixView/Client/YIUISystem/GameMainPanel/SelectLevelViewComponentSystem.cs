@@ -154,7 +154,7 @@ namespace ET.Client
         #region YIUIEvent开始
 
         /// <summary>
-        /// 切换到上一页关卡
+        /// 响应上一页按钮并刷新关卡列表
         /// </summary>
         /// <param name="self">关卡选择视图</param>
         [YIUIInvoke(SelectLevelViewComponent.OnEventU_LeftBtnClickInvoke)]
@@ -165,7 +165,7 @@ namespace ET.Client
         }
 
         /// <summary>
-        /// 切换到下一页关卡
+        /// 响应下一页按钮并刷新关卡列表
         /// </summary>
         /// <param name="self">关卡选择视图</param>
         [YIUIInvoke(SelectLevelViewComponent.OnEventU_RightBtnClickInvoke)]

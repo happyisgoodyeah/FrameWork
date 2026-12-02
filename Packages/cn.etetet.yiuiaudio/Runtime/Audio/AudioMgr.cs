@@ -295,8 +295,10 @@ namespace ET
 
         #region 按配置播放
 
+        /// <summary>从配置构建音效播放参数并使用音效音量通道</summary>
         private static void SetSoundDataParamsByConfig(AudioDataParams audioDataParam, IAudioConfig config)
         {
+            audioDataParam.SoundType = (int)EAudioType.Sound;
             audioDataParam.SoundKey = config.GetSoundKey();
 
             int playCount = config.GetEmitterCount();

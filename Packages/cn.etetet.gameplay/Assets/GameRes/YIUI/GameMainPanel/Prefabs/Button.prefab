@@ -147,6 +147,7 @@ GameObject:
   - component: {fileID: 9170246942775479439}
   - component: {fileID: 871399243662901901}
   - component: {fileID: 5739825081089767371}
+  - component: {fileID: 6973257809536947447}
   m_Layer: 5
   m_Name: Button
   m_TagString: Untagged
@@ -257,3 +258,29 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &6973257809536947447
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 951444756465710639}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 307991699fe24936b7072eba36dc2698, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  serializationData:
+    SerializedFormat: 2
+    SerializedBytes: 
+    ReferencedUnityObjects: []
+    SerializedBytesString: 
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes: []
+  m_IsConfig: 1
+  m_MusicName: Audio_Click
+  m_Volume: 1
+  m_ConfigKey: ButtonClick
+  m_LastMusicName: 

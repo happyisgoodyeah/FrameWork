@@ -9,7 +9,7 @@ namespace ET.Client
     public class PointerDragEnd_EndPuzzleDrag : AEvent<Scene, PointerDragEnd>
     {
         /// <summary>
-        /// 根据当前 Puzzle 交互状态完成拖拽落位，失败时回初始托盘和默认朝向
+        /// 结算拼图拖拽，落位失败时以当前朝向回到托盘
         /// </summary>
         /// <param name="scene">当前关卡场景</param>
         /// <param name="args">松手输入上下文</param>
@@ -29,7 +29,7 @@ namespace ET.Client
         }
 
         /// <summary>
-        /// 结算正式拖拽的松手位置，非法落点清除占格并回初始托盘和默认朝向
+        /// 尝试在松手位置落位，落点无效时清除占格并回到托盘
         /// </summary>
         /// <param name="scene">当前场景</param>
         /// <param name="draggingPuzzle">本次正在拖拽的 Puzzle</param>
@@ -77,11 +77,12 @@ namespace ET.Client
             dragComponent.RestoreInitialPosition();
         }
 
-        /// <summary>为本次落位的拼图播放特效，再检测关卡完成状态</summary>
+        /// <summary>播放成功落位的轻拍声和特效，再检测关卡完成状态</summary>
         /// <param name="grid">本次操作的棋盘</param>
         /// <param name="puzzleView">本次成功落位的拼图表现</param>
         private void CommitLanding(Grid grid, PuzzleView puzzleView)
         {
+            AudioMgr.Inst.Play2DAudio(nameof(EAudioKeys.bg2), isConfig: true);
             puzzleView.PlayPlacementEffect();
 
             grid.TryPublishCompletion();

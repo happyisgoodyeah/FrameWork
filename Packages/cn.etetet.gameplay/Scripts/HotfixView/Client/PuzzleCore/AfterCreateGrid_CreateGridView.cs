@@ -9,7 +9,7 @@ namespace ET.Client
         private const long SceneReadyTimeoutMilliseconds = 30000;
 
         /// <summary>
-        /// 等待 Unity 场景就绪后创建棋盘表现并加载配表指定的关卡主题
+        /// 等待 Unity 场景就绪后创建棋盘表现并加载所属章节的主题
         /// </summary>
         protected override async ETTask Run(Scene scene, AfterCreateGrid args)
         {
@@ -38,7 +38,7 @@ namespace ET.Client
                 }
             }
 
-            GridConfig gridConfig = PuzzleCoreHelper.GetGridConfig(grid.GridConfigId);
+            GridConfig gridConfig = GridConfigCategory.Instance.Get(grid.GridConfigId);
             string assetLocation = ResourceLocationHelper.ToAssetLocation(gridConfig.PrefabPath);
             UnityEngine.GameObject prefab = await scene.GetComponent<ResourcesLoaderComponent>().LoadAssetAsync<UnityEngine.GameObject>(assetLocation);
             grid = gridRef;
@@ -49,6 +49,34 @@ namespace ET.Client
 
             grid.AddComponent<GridView, UnityEngine.GameObject, UnityEngine.Vector3, float>(prefab, UnityEngine.Vector3.zero, PuzzleLayoutConst.GridCellSize);
             await grid.AddComponent<LevelView>().LoadAsync(gridConfig);
+        }
+    }
+
+    /// <summary>在所有拼图摆放完成后连接编辑器布局工具</summary>
+    [Invoke]
+    public class PuzzleLayoutCreatedHandler : AInvokeHandler<PuzzleLayoutCreated>
+    {
+        /// <summary>按配表行序记录拼图实例，供编辑器复制世界坐标</summary>
+        public override void Handle(PuzzleLayoutCreated args)
+        {
+            if (!UnityEngine.Application.isEditor) return;
+
+            Grid grid = args.Grid;
+            GridView view = grid.GetComponent<GridView>();
+            GridConfigAuthoring authoring = view.GameObject.GetComponent<GridConfigAuthoring>();
+            if (authoring == null) return;
+
+            GridConfig config = GridConfigCategory.Instance.Get(grid.GridConfigId);
+            authoring.configId = config.Id;
+            var pieces = new UnityEngine.Transform[config.PuzzleList.Count];
+            foreach (Entity child in grid.Children.Values)
+            {
+                if (child is Puzzle piece)
+                {
+                    pieces[piece.LayoutIndex] = piece.GetComponent<PuzzleView>().Transform;
+                }
+            }
+            authoring.runtimePuzzles = pieces;
         }
     }
 

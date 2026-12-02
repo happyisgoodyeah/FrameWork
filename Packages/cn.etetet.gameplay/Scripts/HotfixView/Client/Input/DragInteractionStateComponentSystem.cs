@@ -77,7 +77,7 @@ namespace ET.Client
     public class PointerCancel_ResetPuzzleInteraction : AEvent<Scene, PointerCancel>
     {
         /// <summary>
-        /// 取消拖拽时清除占格并回初始托盘和默认朝向，再释放交互目标
+        /// 取消拖拽时让拼图以当前朝向回到托盘并释放交互目标
         /// </summary>
         /// <param name="scene">当前关卡场景</param>
         /// <param name="args">取消输入上下文</param>

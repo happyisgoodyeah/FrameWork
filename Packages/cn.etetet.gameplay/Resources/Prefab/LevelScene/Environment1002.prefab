@@ -154,6 +154,8 @@ MonoBehaviour:
   data:
   - key: Background
     gameObject: {fileID: 9301002}
+  - key: GridBackground
+    gameObject: {fileID: 21300000, guid: 79f4b58e774d4bc4becd60db69a3b792, type: 3}
   - key: BackgroundRoot
     gameObject: {fileID: 1102392834493398993}
 --- !u!1 &1938704482526202484

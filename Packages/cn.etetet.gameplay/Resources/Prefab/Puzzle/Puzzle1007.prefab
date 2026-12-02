@@ -370,9 +370,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f73be780e124b63857e74958837a892, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  configId: 1016
-  configName: "6\u683C\u62FC\u56FE"
-  prefabPathOverride: Puzzle/Puzzle1016
+  configId: 1007
+  configName: "\u96ea\u8c82"
+  prefabPathOverride: Puzzle/Puzzle1007
   cellSize: 3
   archivePreviewScale: 0.8
   includeLubanMarkerColumn: 1

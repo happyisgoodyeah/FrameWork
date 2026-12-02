@@ -542,6 +542,7 @@ GameObject:
   - component: {fileID: 1056089321267952604}
   - component: {fileID: 8814231174226800218}
   - component: {fileID: 2826808717748513939}
+  - component: {fileID: 1256907074193127648}
   - component: {fileID: 4220854117685628624}
   m_Layer: 5
   m_Name: Back
@@ -652,6 +653,32 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1256907074193127648
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5106640063073794493}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 307991699fe24936b7072eba36dc2698, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  serializationData:
+    SerializedFormat: 2
+    SerializedBytes:
+    ReferencedUnityObjects: []
+    SerializedBytesString:
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes: []
+  m_IsConfig: 1
+  m_MusicName: Audio_Click
+  m_Volume: 1
+  m_ConfigKey: ButtonClick
+  m_LastMusicName:
 --- !u!114 &4220854117685628624
 MonoBehaviour:
   m_ObjectHideFlags: 0

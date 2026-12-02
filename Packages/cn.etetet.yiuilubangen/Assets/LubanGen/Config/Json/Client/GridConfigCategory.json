@@ -2,96 +2,50 @@
   {
     "Id": 1001,
     "Name": "第一关",
-    "X": 3,
+    "X": 1,
     "Y": 3,
-    "PuzzleCount": 4,
+    "PuzzleCount": 1,
     "PrefabPath": "Grid/Grid1001",
     "PuzzleList": [
       {
-        "Id": 1001,
-        "Tray": 0,
-        "SlotIndex": 0
-      },
-      {
-        "Id": 1001,
-        "Tray": 0,
-        "SlotIndex": 1
-      },
-      {
-        "Id": 1002,
+        "Id": 1007,
         "Tray": 1,
-        "SlotIndex": 1
-      },
-      {
-        "Id": 1002,
-        "Tray": 1,
-        "SlotIndex": 0
+        "SlotIndex": 0,
+        "InitialRotation": 0,
+        "StartX": 6.75,
+        "StartY": 0
       }
     ],
     "SlotList": [
       1001,
       1001,
-      1001,
-      1001,
-      1001,
-      1001,
-      1001,
-      1001,
-      1003
+      1001
     ],
-    "ThemeScenePrefabPath": "LevelScene/Environment1001",
-    "ThemeUIPrefabPath": "",
     "PlacementEffectPrefabPath": "LevelScene/Effect/PlacementCloud",
-    "RevealRules": [
-      {
-        "PuzzleId": 1001,
-        "Tray": 0,
-        "SlotIndex": 0,
-        "RequiredClicks": 3,
-        "HitPaths": [
-          "AnimatedDecor/HedgeLeft/Foliage",
-          "AnimatedDecor/BackHedgeLeft/Foliage"
-        ]
-      }
-    ]
+    "RevealRules": []
   },
   {
     "Id": 1002,
     "Name": "第二关",
     "X": 3,
-    "Y": 3,
-    "PuzzleCount": 3,
+    "Y": 1,
+    "PuzzleCount": 1,
     "PrefabPath": "Grid/Grid1001",
     "PuzzleList": [
       {
-        "Id": 1004,
-        "Tray": 0,
-        "SlotIndex": 0
-      },
-      {
-        "Id": 1010,
+        "Id": 1007,
         "Tray": 1,
-        "SlotIndex": 0
-      },
-      {
-        "Id": 1001,
-        "Tray": 0,
-        "SlotIndex": 1
+        "SlotIndex": 0,
+        "InitialRotation": 0,
+        "StartX": 9.75,
+        "StartY": 0
       }
     ],
     "SlotList": [
       1001,
       1001,
-      1001,
-      1001,
-      1001,
-      1001,
-      1001,
-      1001,
-      1002
+      1001
     ],
-    "ThemeScenePrefabPath": "LevelScene/Environment1002",
-    "ThemeUIPrefabPath": "",
     "PlacementEffectPrefabPath": "LevelScene/Effect/PlacementCloud",
     "RevealRules": []
   },
@@ -100,63 +54,24 @@
     "Name": "第三关",
     "X": 3,
     "Y": 3,
-    "PuzzleCount": 3,
+    "PuzzleCount": 2,
     "PrefabPath": "Grid/Grid1001",
     "PuzzleList": [
+      {
+        "Id": 1007,
+        "Tray": 0,
+        "SlotIndex": 0,
+        "InitialRotation": 1,
+        "StartX": -12.75,
+        "StartY": 0
+      },
       {
         "Id": 1003,
-        "Tray": 0,
-        "SlotIndex": 0
-      },
-      {
-        "Id": 1001,
         "Tray": 1,
-        "SlotIndex": 0
-      },
-      {
-        "Id": 1001,
-        "Tray": 0,
-        "SlotIndex": 1
-      }
-    ],
-    "SlotList": [
-      1001,
-      1001,
-      1001,
-      1001,
-      1001,
-      1001,
-      1001,
-      1001,
-      1002
-    ],
-    "ThemeScenePrefabPath": "LevelScene/Environment1003",
-    "ThemeUIPrefabPath": "",
-    "PlacementEffectPrefabPath": "LevelScene/Effect/PlacementCloud",
-    "RevealRules": []
-  },
-  {
-    "Id": 1004,
-    "Name": "第四关",
-    "X": 3,
-    "Y": 3,
-    "PuzzleCount": 3,
-    "PrefabPath": "Grid/Grid1001",
-    "PuzzleList": [
-      {
-        "Id": 1005,
-        "Tray": 0,
-        "SlotIndex": 0
-      },
-      {
-        "Id": 1012,
-        "Tray": 1,
-        "SlotIndex": 0
-      },
-      {
-        "Id": 1011,
-        "Tray": 0,
-        "SlotIndex": 1
+        "SlotIndex": 0,
+        "InitialRotation": 3,
+        "StartX": 12.75,
+        "StartY": -1.5
       }
     ],
     "SlotList": [
@@ -170,8 +85,68 @@
       1001,
       1001
     ],
-    "ThemeScenePrefabPath": "",
-    "ThemeUIPrefabPath": "",
+    "PlacementEffectPrefabPath": "LevelScene/Effect/PlacementCloud",
+    "RevealRules": []
+  },
+  {
+    "Id": 1004,
+    "Name": "第四关",
+    "X": 4,
+    "Y": 4,
+    "PuzzleCount": 4,
+    "PrefabPath": "Grid/Grid1001",
+    "PuzzleList": [
+      {
+        "Id": 1001,
+        "Tray": 0,
+        "SlotIndex": 0,
+        "InitialRotation": 2,
+        "StartX": -11.25,
+        "StartY": 4.875
+      },
+      {
+        "Id": 1003,
+        "Tray": 0,
+        "SlotIndex": 1,
+        "InitialRotation": 3,
+        "StartX": -14.25,
+        "StartY": -4.875
+      },
+      {
+        "Id": 1003,
+        "Tray": 1,
+        "SlotIndex": 0,
+        "InitialRotation": 0,
+        "StartX": 11.25,
+        "StartY": 6.375
+      },
+      {
+        "Id": 1007,
+        "Tray": 1,
+        "SlotIndex": 1,
+        "InitialRotation": 2,
+        "StartX": 11.25,
+        "StartY": -6.375
+      }
+    ],
+    "SlotList": [
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001
+    ],
     "PlacementEffectPrefabPath": "LevelScene/Effect/PlacementCloud",
     "RevealRules": []
   },
@@ -179,35 +154,36 @@
     "Id": 1005,
     "Name": "第五关",
     "X": 4,
-    "Y": 3,
-    "PuzzleCount": 4,
+    "Y": 4,
+    "PuzzleCount": 3,
     "PrefabPath": "Grid/Grid1001",
     "PuzzleList": [
       {
         "Id": 1007,
         "Tray": 0,
-        "SlotIndex": 0
+        "SlotIndex": 0,
+        "InitialRotation": 0,
+        "StartX": -11.25,
+        "StartY": 6.375
       },
       {
-        "Id": 1005,
-        "Tray": 1,
-        "SlotIndex": 0
-      },
-      {
-        "Id": 1010,
+        "Id": 1007,
         "Tray": 0,
-        "SlotIndex": 1
+        "SlotIndex": 1,
+        "InitialRotation": 2,
+        "StartX": -11.25,
+        "StartY": -6.375
       },
       {
-        "Id": 1001,
+        "Id": 1008,
         "Tray": 1,
-        "SlotIndex": 1
+        "SlotIndex": 0,
+        "InitialRotation": 0,
+        "StartX": 14.25,
+        "StartY": 0
       }
     ],
     "SlotList": [
-      1001,
-      1001,
-      1001,
       1002,
       1001,
       1001,
@@ -215,79 +191,163 @@
       1001,
       1001,
       1001,
-      1002,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
       1001
     ],
-    "ThemeScenePrefabPath": "",
-    "ThemeUIPrefabPath": "",
     "PlacementEffectPrefabPath": "LevelScene/Effect/PlacementCloud",
     "RevealRules": []
   },
   {
     "Id": 1006,
     "Name": "第六关",
-    "X": 3,
-    "Y": 3,
+    "X": 4,
+    "Y": 4,
     "PuzzleCount": 3,
     "PrefabPath": "Grid/Grid1001",
     "PuzzleList": [
       {
         "Id": 1006,
         "Tray": 0,
-        "SlotIndex": 0
+        "SlotIndex": 0,
+        "InitialRotation": 0,
+        "StartX": -11.25,
+        "StartY": 4.875
       },
       {
-        "Id": 1012,
-        "Tray": 1,
-        "SlotIndex": 0
-      },
-      {
-        "Id": 1001,
+        "Id": 1007,
         "Tray": 0,
-        "SlotIndex": 1
+        "SlotIndex": 1,
+        "InitialRotation": 2,
+        "StartX": -11.25,
+        "StartY": -4.875
+      },
+      {
+        "Id": 1003,
+        "Tray": 1,
+        "SlotIndex": 0,
+        "InitialRotation": 0,
+        "StartX": 11.25,
+        "StartY": 0
       }
     ],
     "SlotList": [
+      1005,
+      999,
+      1001,
+      1001,
+      999,
+      999,
       1001,
       1001,
       1001,
       1001,
       1001,
       1001,
-      1002,
+      1001,
+      1001,
       1001,
       1001
     ],
-    "ThemeScenePrefabPath": "",
-    "ThemeUIPrefabPath": "",
     "PlacementEffectPrefabPath": "LevelScene/Effect/PlacementCloud",
     "RevealRules": []
   },
   {
     "Id": 1007,
     "Name": "第七关",
-    "X": 3,
-    "Y": 3,
-    "PuzzleCount": 3,
+    "X": 5,
+    "Y": 5,
+    "PuzzleCount": 8,
     "PrefabPath": "Grid/Grid1001",
     "PuzzleList": [
       {
-        "Id": 1008,
+        "Id": 1006,
         "Tray": 0,
-        "SlotIndex": 0
+        "SlotIndex": 0,
+        "InitialRotation": 2,
+        "StartX": -15.75,
+        "StartY": 19.125
       },
       {
-        "Id": 1010,
+        "Id": 1003,
+        "Tray": 0,
+        "SlotIndex": 1,
+        "InitialRotation": 0,
+        "StartX": -15.75,
+        "StartY": 6.375
+      },
+      {
+        "Id": 1006,
+        "Tray": 0,
+        "SlotIndex": 2,
+        "InitialRotation": 1,
+        "StartX": -15.75,
+        "StartY": -6.375
+      },
+      {
+        "Id": 1007,
+        "Tray": 0,
+        "SlotIndex": 3,
+        "InitialRotation": 2,
+        "StartX": -12.75,
+        "StartY": -16.125
+      },
+      {
+        "Id": 1006,
         "Tray": 1,
-        "SlotIndex": 0
+        "SlotIndex": 0,
+        "InitialRotation": 0,
+        "StartX": 15.75,
+        "StartY": 10.125
       },
       {
-        "Id": 1005,
-        "Tray": 0,
-        "SlotIndex": 1
+        "Id": 1007,
+        "Tray": 1,
+        "SlotIndex": 1,
+        "InitialRotation": 3,
+        "StartX": 15.75,
+        "StartY": 3.375
+      },
+      {
+        "Id": 1006,
+        "Tray": 1,
+        "SlotIndex": 2,
+        "InitialRotation": 0,
+        "StartX": 15.75,
+        "StartY": -6.375
+      },
+      {
+        "Id": 1001,
+        "Tray": 1,
+        "SlotIndex": 3,
+        "InitialRotation": 0,
+        "StartX": 12.75,
+        "StartY": -13.125
       }
     ],
     "SlotList": [
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
       1001,
       1001,
       1001,
@@ -298,41 +358,72 @@
       1001,
       1001
     ],
-    "ThemeScenePrefabPath": "",
-    "ThemeUIPrefabPath": "",
     "PlacementEffectPrefabPath": "LevelScene/Effect/PlacementCloud",
     "RevealRules": []
   },
   {
     "Id": 1008,
     "Name": "第八关",
-    "X": 3,
-    "Y": 3,
-    "PuzzleCount": 4,
+    "X": 5,
+    "Y": 5,
+    "PuzzleCount": 5,
     "PrefabPath": "Grid/Grid1001",
     "PuzzleList": [
       {
-        "Id": 1009,
+        "Id": 1007,
         "Tray": 0,
-        "SlotIndex": 0
+        "SlotIndex": 0,
+        "InitialRotation": 0,
+        "StartX": -12.75,
+        "StartY": 6.375
       },
       {
-        "Id": 1001,
-        "Tray": 1,
-        "SlotIndex": 0
-      },
-      {
-        "Id": 1001,
+        "Id": 1008,
         "Tray": 0,
-        "SlotIndex": 1
+        "SlotIndex": 1,
+        "InitialRotation": 2,
+        "StartX": -15.75,
+        "StartY": -6.375
       },
       {
-        "Id": 1001,
+        "Id": 1006,
         "Tray": 1,
-        "SlotIndex": 1
+        "SlotIndex": 0,
+        "InitialRotation": 3,
+        "StartX": 15.75,
+        "StartY": 9.75
+      },
+      {
+        "Id": 1003,
+        "Tray": 1,
+        "SlotIndex": 1,
+        "InitialRotation": 3,
+        "StartX": 15.75,
+        "StartY": -3
+      },
+      {
+        "Id": 1007,
+        "Tray": 1,
+        "SlotIndex": 2,
+        "InitialRotation": 3,
+        "StartX": 15.75,
+        "StartY": -9.75
       }
     ],
     "SlotList": [
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
       1001,
       1001,
       1001,
@@ -341,10 +432,11 @@
       1002,
       1001,
       1001,
+      1001,
+      1001,
+      1001,
       1001
     ],
-    "ThemeScenePrefabPath": "",
-    "ThemeUIPrefabPath": "",
     "PlacementEffectPrefabPath": "LevelScene/Effect/PlacementCloud",
     "RevealRules": []
   },
@@ -352,80 +444,135 @@
     "Id": 1009,
     "Name": "第九关",
     "X": 4,
-    "Y": 3,
+    "Y": 4,
     "PuzzleCount": 4,
     "PrefabPath": "Grid/Grid1001",
     "PuzzleList": [
       {
-        "Id": 1001,
+        "Id": 1006,
         "Tray": 0,
-        "SlotIndex": 0
+        "SlotIndex": 0,
+        "InitialRotation": 1,
+        "StartX": -14.25,
+        "StartY": 1.875
+      },
+      {
+        "Id": 1007,
+        "Tray": 0,
+        "SlotIndex": 1,
+        "InitialRotation": 1,
+        "StartX": -14.25,
+        "StartY": -4.875
+      },
+      {
+        "Id": 1006,
+        "Tray": 1,
+        "SlotIndex": 0,
+        "InitialRotation": 2,
+        "StartX": 11.25,
+        "StartY": 6.375
       },
       {
         "Id": 1005,
         "Tray": 1,
-        "SlotIndex": 0
-      },
-      {
-        "Id": 1010,
-        "Tray": 0,
-        "SlotIndex": 1
-      },
-      {
-        "Id": 1001,
-        "Tray": 1,
-        "SlotIndex": 1
+        "SlotIndex": 1,
+        "InitialRotation": 0,
+        "StartX": 11.25,
+        "StartY": -6.375
       }
     ],
     "SlotList": [
       1001,
       1001,
       1001,
+      999,
       1001,
-      1001,
-      1001,
-      1001,
+      999,
       1001,
       1002,
-      1002,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
       1001,
       1001
     ],
-    "ThemeScenePrefabPath": "",
-    "ThemeUIPrefabPath": "",
     "PlacementEffectPrefabPath": "LevelScene/Effect/PlacementCloud",
     "RevealRules": []
   },
   {
     "Id": 1010,
     "Name": "第十关",
-    "X": 4,
-    "Y": 3,
-    "PuzzleCount": 4,
+    "X": 5,
+    "Y": 5,
+    "PuzzleCount": 6,
     "PrefabPath": "Grid/Grid1001",
     "PuzzleList": [
       {
-        "Id": 1004,
+        "Id": 1006,
         "Tray": 0,
-        "SlotIndex": 0
+        "SlotIndex": 0,
+        "InitialRotation": 1,
+        "StartX": -15.75,
+        "StartY": 8.25
       },
       {
-        "Id": 1011,
-        "Tray": 1,
-        "SlotIndex": 0
-      },
-      {
-        "Id": 1012,
+        "Id": 1008,
         "Tray": 0,
-        "SlotIndex": 1
+        "SlotIndex": 1,
+        "InitialRotation": 1,
+        "StartX": -15.75,
+        "StartY": -1.5
       },
       {
-        "Id": 1010,
+        "Id": 1001,
+        "Tray": 0,
+        "SlotIndex": 2,
+        "InitialRotation": 3,
+        "StartX": -12.75,
+        "StartY": -11.25
+      },
+      {
+        "Id": 1005,
         "Tray": 1,
-        "SlotIndex": 1
+        "SlotIndex": 0,
+        "InitialRotation": 1,
+        "StartX": 12.75,
+        "StartY": 11.25
+      },
+      {
+        "Id": 1006,
+        "Tray": 1,
+        "SlotIndex": 1,
+        "InitialRotation": 2,
+        "StartX": 12.75,
+        "StartY": 1.5
+      },
+      {
+        "Id": 1006,
+        "Tray": 1,
+        "SlotIndex": 2,
+        "InitialRotation": 3,
+        "StartX": 15.75,
+        "StartY": -8.25
       }
     ],
     "SlotList": [
+      1001,
+      1001,
+      1001,
+      999,
+      1006,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
       1001,
       1001,
       1001,
@@ -439,8 +586,6 @@
       1001,
       1001
     ],
-    "ThemeScenePrefabPath": "",
-    "ThemeUIPrefabPath": "",
     "PlacementEffectPrefabPath": "LevelScene/Effect/PlacementCloud",
     "RevealRules": []
   },
@@ -455,17 +600,26 @@
       {
         "Id": 1008,
         "Tray": 0,
-        "SlotIndex": 0
+        "SlotIndex": 0,
+        "InitialRotation": 0,
+        "StartX": -14.25,
+        "StartY": 3.375
       },
       {
         "Id": 1007,
         "Tray": 1,
-        "SlotIndex": 0
+        "SlotIndex": 0,
+        "InitialRotation": 0,
+        "StartX": 11.25,
+        "StartY": 0
       },
       {
         "Id": 1001,
         "Tray": 0,
-        "SlotIndex": 1
+        "SlotIndex": 1,
+        "InitialRotation": 0,
+        "StartX": -11.25,
+        "StartY": -6.375
       }
     ],
     "SlotList": [
@@ -482,8 +636,6 @@
       1001,
       1002
     ],
-    "ThemeScenePrefabPath": "",
-    "ThemeUIPrefabPath": "",
     "PlacementEffectPrefabPath": "LevelScene/Effect/PlacementCloud",
     "RevealRules": []
   },
@@ -498,22 +650,34 @@
       {
         "Id": 1009,
         "Tray": 0,
-        "SlotIndex": 0
+        "SlotIndex": 0,
+        "InitialRotation": 0,
+        "StartX": -14.25,
+        "StartY": 6.375
       },
       {
         "Id": 1006,
         "Tray": 1,
-        "SlotIndex": 0
+        "SlotIndex": 0,
+        "InitialRotation": 0,
+        "StartX": 14.25,
+        "StartY": 1.875
       },
       {
         "Id": 1011,
         "Tray": 0,
-        "SlotIndex": 1
+        "SlotIndex": 1,
+        "InitialRotation": 0,
+        "StartX": -14.25,
+        "StartY": -6.375
       },
       {
         "Id": 1001,
         "Tray": 1,
-        "SlotIndex": 1
+        "SlotIndex": 1,
+        "InitialRotation": 0,
+        "StartX": 11.25,
+        "StartY": -4.875
       }
     ],
     "SlotList": [
@@ -530,8 +694,6 @@
       1001,
       1001
     ],
-    "ThemeScenePrefabPath": "",
-    "ThemeUIPrefabPath": "",
     "PlacementEffectPrefabPath": "LevelScene/Effect/PlacementCloud",
     "RevealRules": []
   },
@@ -546,22 +708,34 @@
       {
         "Id": 1006,
         "Tray": 0,
-        "SlotIndex": 0
+        "SlotIndex": 0,
+        "InitialRotation": 0,
+        "StartX": -11.25,
+        "StartY": 6.375
       },
       {
         "Id": 1007,
         "Tray": 1,
-        "SlotIndex": 0
+        "SlotIndex": 0,
+        "InitialRotation": 0,
+        "StartX": 11.25,
+        "StartY": 4.875
       },
       {
         "Id": 1012,
         "Tray": 0,
-        "SlotIndex": 1
+        "SlotIndex": 1,
+        "InitialRotation": 0,
+        "StartX": -14.25,
+        "StartY": -6.375
       },
       {
         "Id": 1010,
         "Tray": 1,
-        "SlotIndex": 1
+        "SlotIndex": 1,
+        "InitialRotation": 0,
+        "StartX": 11.25,
+        "StartY": -4.875
       }
     ],
     "SlotList": [
@@ -582,8 +756,6 @@
       1001,
       1001
     ],
-    "ThemeScenePrefabPath": "",
-    "ThemeUIPrefabPath": "",
     "PlacementEffectPrefabPath": "LevelScene/Effect/PlacementCloud",
     "RevealRules": []
   },
@@ -598,22 +770,34 @@
       {
         "Id": 1008,
         "Tray": 0,
-        "SlotIndex": 0
+        "SlotIndex": 0,
+        "InitialRotation": 0,
+        "StartX": -14.25,
+        "StartY": 7.875
       },
       {
         "Id": 1005,
         "Tray": 1,
-        "SlotIndex": 0
+        "SlotIndex": 0,
+        "InitialRotation": 0,
+        "StartX": 11.25,
+        "StartY": 1.875
       },
       {
         "Id": 1012,
         "Tray": 0,
-        "SlotIndex": 1
+        "SlotIndex": 1,
+        "InitialRotation": 0,
+        "StartX": -14.25,
+        "StartY": -7.875
       },
       {
         "Id": 1001,
         "Tray": 1,
-        "SlotIndex": 1
+        "SlotIndex": 1,
+        "InitialRotation": 0,
+        "StartX": 11.25,
+        "StartY": -4.875
       }
     ],
     "SlotList": [
@@ -630,8 +814,6 @@
       1001,
       1001
     ],
-    "ThemeScenePrefabPath": "",
-    "ThemeUIPrefabPath": "",
     "PlacementEffectPrefabPath": "LevelScene/Effect/PlacementCloud",
     "RevealRules": []
   },
@@ -646,22 +828,34 @@
       {
         "Id": 1003,
         "Tray": 0,
-        "SlotIndex": 0
+        "SlotIndex": 0,
+        "InitialRotation": 0,
+        "StartX": -14.25,
+        "StartY": 4.875
       },
       {
         "Id": 1009,
         "Tray": 1,
-        "SlotIndex": 0
+        "SlotIndex": 0,
+        "InitialRotation": 0,
+        "StartX": 14.25,
+        "StartY": 3.375
       },
       {
         "Id": 1010,
         "Tray": 0,
-        "SlotIndex": 1
+        "SlotIndex": 1,
+        "InitialRotation": 0,
+        "StartX": -14.25,
+        "StartY": -4.875
       },
       {
         "Id": 1001,
         "Tray": 1,
-        "SlotIndex": 1
+        "SlotIndex": 1,
+        "InitialRotation": 0,
+        "StartX": 11.25,
+        "StartY": -6.375
       }
     ],
     "SlotList": [
@@ -682,8 +876,6 @@
       1001,
       1001
     ],
-    "ThemeScenePrefabPath": "",
-    "ThemeUIPrefabPath": "",
     "PlacementEffectPrefabPath": "LevelScene/Effect/PlacementCloud",
     "RevealRules": []
   },
@@ -698,22 +890,34 @@
       {
         "Id": 1001,
         "Tray": 0,
-        "SlotIndex": 0
+        "SlotIndex": 0,
+        "InitialRotation": 0,
+        "StartX": -11.25,
+        "StartY": 6.375
       },
       {
         "Id": 1006,
         "Tray": 1,
-        "SlotIndex": 0
+        "SlotIndex": 0,
+        "InitialRotation": 0,
+        "StartX": 14.25,
+        "StartY": 1.875
       },
       {
         "Id": 1008,
         "Tray": 0,
-        "SlotIndex": 1
+        "SlotIndex": 1,
+        "InitialRotation": 0,
+        "StartX": -14.25,
+        "StartY": -3.375
       },
       {
         "Id": 1001,
         "Tray": 1,
-        "SlotIndex": 1
+        "SlotIndex": 1,
+        "InitialRotation": 0,
+        "StartX": 11.25,
+        "StartY": -4.875
       }
     ],
     "SlotList": [
@@ -734,8 +938,6 @@
       1001,
       1001
     ],
-    "ThemeScenePrefabPath": "",
-    "ThemeUIPrefabPath": "",
     "PlacementEffectPrefabPath": "LevelScene/Effect/PlacementCloud",
     "RevealRules": []
   },
@@ -750,22 +952,34 @@
       {
         "Id": 1007,
         "Tray": 0,
-        "SlotIndex": 0
+        "SlotIndex": 0,
+        "InitialRotation": 0,
+        "StartX": -11.25,
+        "StartY": 6.375
       },
       {
         "Id": 1009,
         "Tray": 1,
-        "SlotIndex": 0
+        "SlotIndex": 0,
+        "InitialRotation": 0,
+        "StartX": 14.25,
+        "StartY": 7.875
       },
       {
         "Id": 1011,
         "Tray": 0,
-        "SlotIndex": 1
+        "SlotIndex": 1,
+        "InitialRotation": 0,
+        "StartX": -14.25,
+        "StartY": -6.375
       },
       {
         "Id": 1012,
         "Tray": 1,
-        "SlotIndex": 1
+        "SlotIndex": 1,
+        "InitialRotation": 0,
+        "StartX": 14.25,
+        "StartY": -7.875
       }
     ],
     "SlotList": [
@@ -786,8 +1000,6 @@
       1001,
       1001
     ],
-    "ThemeScenePrefabPath": "",
-    "ThemeUIPrefabPath": "",
     "PlacementEffectPrefabPath": "LevelScene/Effect/PlacementCloud",
     "RevealRules": []
   },
@@ -802,22 +1014,34 @@
       {
         "Id": 1004,
         "Tray": 0,
-        "SlotIndex": 0
+        "SlotIndex": 0,
+        "InitialRotation": 0,
+        "StartX": -14.25,
+        "StartY": 1.875
       },
       {
         "Id": 1008,
         "Tray": 1,
-        "SlotIndex": 0
+        "SlotIndex": 0,
+        "InitialRotation": 0,
+        "StartX": 14.25,
+        "StartY": 4.875
       },
       {
         "Id": 1001,
         "Tray": 0,
-        "SlotIndex": 1
+        "SlotIndex": 1,
+        "InitialRotation": 0,
+        "StartX": -11.25,
+        "StartY": -4.875
       },
       {
         "Id": 1010,
         "Tray": 1,
-        "SlotIndex": 1
+        "SlotIndex": 1,
+        "InitialRotation": 0,
+        "StartX": 11.25,
+        "StartY": -4.875
       }
     ],
     "SlotList": [
@@ -838,8 +1062,6 @@
       1002,
       1001
     ],
-    "ThemeScenePrefabPath": "",
-    "ThemeUIPrefabPath": "",
     "PlacementEffectPrefabPath": "LevelScene/Effect/PlacementCloud",
     "RevealRules": []
   },
@@ -854,22 +1076,34 @@
       {
         "Id": 1003,
         "Tray": 0,
-        "SlotIndex": 0
+        "SlotIndex": 0,
+        "InitialRotation": 0,
+        "StartX": -14.25,
+        "StartY": 3.375
       },
       {
         "Id": 1005,
         "Tray": 1,
-        "SlotIndex": 0
+        "SlotIndex": 0,
+        "InitialRotation": 0,
+        "StartX": 11.25,
+        "StartY": 4.875
       },
       {
         "Id": 1001,
         "Tray": 0,
-        "SlotIndex": 1
+        "SlotIndex": 1,
+        "InitialRotation": 0,
+        "StartX": -11.25,
+        "StartY": -6.375
       },
       {
         "Id": 1011,
         "Tray": 1,
-        "SlotIndex": 1
+        "SlotIndex": 1,
+        "InitialRotation": 0,
+        "StartX": 14.25,
+        "StartY": -4.875
       }
     ],
     "SlotList": [
@@ -890,8 +1124,6 @@
       1001,
       1001
     ],
-    "ThemeScenePrefabPath": "",
-    "ThemeUIPrefabPath": "",
     "PlacementEffectPrefabPath": "LevelScene/Effect/PlacementCloud",
     "RevealRules": []
   },
@@ -906,22 +1138,34 @@
       {
         "Id": 1008,
         "Tray": 0,
-        "SlotIndex": 0
+        "SlotIndex": 0,
+        "InitialRotation": 0,
+        "StartX": -14.25,
+        "StartY": 3.375
       },
       {
         "Id": 1009,
         "Tray": 1,
-        "SlotIndex": 0
+        "SlotIndex": 0,
+        "InitialRotation": 0,
+        "StartX": 14.25,
+        "StartY": 4.875
       },
       {
         "Id": 1001,
         "Tray": 0,
-        "SlotIndex": 1
+        "SlotIndex": 1,
+        "InitialRotation": 0,
+        "StartX": -11.25,
+        "StartY": -6.375
       },
       {
         "Id": 1005,
         "Tray": 1,
-        "SlotIndex": 1
+        "SlotIndex": 1,
+        "InitialRotation": 0,
+        "StartX": 11.25,
+        "StartY": -7.875
       }
     ],
     "SlotList": [
@@ -942,8 +1186,6 @@
       1001,
       1001
     ],
-    "ThemeScenePrefabPath": "",
-    "ThemeUIPrefabPath": "",
     "PlacementEffectPrefabPath": "LevelScene/Effect/PlacementCloud",
     "RevealRules": []
   }

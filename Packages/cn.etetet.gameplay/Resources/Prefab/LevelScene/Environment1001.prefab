@@ -543,6 +543,8 @@ MonoBehaviour:
   data:
   - key: Background
     gameObject: {fileID: 9301001}
+  - key: GridBackground
+    gameObject: {fileID: 21300000, guid: 2df11714c3ef4c17aec01b038f873c7d, type: 3}
   - key: BackgroundRoot
     gameObject: {fileID: 1252847582934000328}
   - key: Punch/AnimatedDecor/HedgeLeft/Foliage

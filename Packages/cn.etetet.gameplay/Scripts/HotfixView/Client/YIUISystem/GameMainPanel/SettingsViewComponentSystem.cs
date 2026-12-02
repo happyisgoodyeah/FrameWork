@@ -44,7 +44,7 @@ namespace ET.Client
         #region YIUIEvent开始
 
         /// <summary>
-        /// 返回主菜单视图
+        /// 响应返回按钮并打开主菜单
         /// </summary>
         /// <param name="self">设置视图</param>
         [YIUIInvoke(SettingsViewComponent.OnEventBackBtnClickInvoke)]
@@ -58,6 +58,17 @@ namespace ET.Client
         private static void OnEventSliderChangeInvoke(this SettingsViewComponent self, float audioSliderValue)
         {
             AudioSystem.SetVolume((int)EAudioType.BGM , audioSliderValue);
+        }
+        
+        /// <summary>
+        /// 按滑动条的值调整音效音量
+        /// </summary>
+        /// <param name="self">设置视图</param>
+        /// <param name="volume">音效音量倍率，范围为 0 到 1</param>
+        [YIUIInvoke(SettingsViewComponent.OnEventAudioEffectEventSliderChangeInvoke)]
+        private static void OnEventAudioEffectEventSliderChangeInvoke(this SettingsViewComponent self, float volume)
+        {
+            AudioSystem.SetVolume((int)EAudioType.Sound, volume);
         }
         #endregion YIUIEvent结束
         

@@ -20,16 +20,6 @@ namespace ET.Client
         public Vector3 DragStartWorldPosition { get; set; }
 
         /// <summary>
-        /// Puzzle 初始生成时的世界坐标。
-        /// </summary>
-        public Vector3 InitialWorldPosition { get; set; }
-
-        /// <summary>
-        /// 是否已经缓存过 Puzzle 初始生成时的世界坐标。
-        /// </summary>
-        public bool HasInitialWorldPosition { get; set; }
-
-        /// <summary>
         /// 本次拖拽开始前 Puzzle 的状态。
         /// </summary>
         public PuzzleState DragStartState { get; set; }
