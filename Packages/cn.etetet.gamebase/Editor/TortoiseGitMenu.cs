@@ -19,7 +19,9 @@ namespace ET
         private const string PullRequestBaseBranch = "Develop";
         private const int GitMenuPriority = 2000;
 
-        private static bool creatingPullRequest;
+        private const int PullRequestCommandTimeoutSeconds = 30;
+
+        private static Task<string> pullRequestTask;
 
         [MenuItem(MenuRoot + "Pull", false, GitMenuPriority)]
         private static void Pull()
@@ -88,75 +90,98 @@ namespace ET
         /// 为当前已推送的分支发起指向 Develop 的 GitHub Pull Request
         /// </summary>
         [MenuItem(MenuRoot + "Create Pull Request", false, GitMenuPriority + 3)]
-        private static async void CreatePullRequest()
+        private static void CreatePullRequest()
         {
-            if (creatingPullRequest || !TryGetProjectRoot(out string projectRoot))
+            if (pullRequestTask != null || !TryGetProjectRoot(out string projectRoot))
             {
                 return;
             }
 
-            creatingPullRequest = true;
+            // 播放或暂停时 ET 可能接管同步上下文，菜单收尾由编辑器更新驱动
+            pullRequestTask = Task.Run(() => GetPullRequestUrlAsync(projectRoot));
+            EditorApplication.update += OnPullRequestUpdate;
+            Debug.Log("正在检查当前分支的 Pull Request");
+        }
+
+        /// <summary>
+        /// 在编辑器主线程打开已就绪的 PR 链接或报告命令失败
+        /// </summary>
+        private static void OnPullRequestUpdate()
+        {
+            if (!pullRequestTask.IsCompleted)
+            {
+                return;
+            }
+
+            EditorApplication.update -= OnPullRequestUpdate;
+            Task<string> completedTask = pullRequestTask;
+            pullRequestTask = null;
             try
             {
-                string gitPath = FindExecutableInPath("git.exe");
-                if (string.IsNullOrEmpty(gitPath))
-                {
-                    throw new InvalidOperationException("PATH 中未找到 git.exe，请安装 Git 并重启 Unity 编辑器");
-                }
-
-                string headBranch = await RunPullRequestCommandAsync(gitPath, projectRoot, "branch", "--show-current");
-                if (string.IsNullOrEmpty(headBranch) || headBranch == PullRequestBaseBranch)
-                {
-                    throw new InvalidOperationException($"请先切换到 {PullRequestBaseBranch} 之外的工作分支");
-                }
-
-                string remoteUrl = await RunPullRequestCommandAsync(gitPath, projectRoot, "remote", "get-url", "origin");
-                string repository = GetGitHubRepository(remoteUrl);
-                string headRef = $"refs/heads/{headBranch}";
-                string baseRef = $"refs/heads/{PullRequestBaseBranch}";
-                string localCommit = await RunPullRequestCommandAsync(gitPath, projectRoot, "rev-parse", "--verify", headRef);
-                string remoteRefs = await RunPullRequestCommandAsync(gitPath, projectRoot, "ls-remote", "--refs", "origin", baseRef, headRef);
-                string[] remoteLines = remoteRefs.Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries);
-
-                if (!Array.Exists(remoteLines, line => line.EndsWith($"\t{baseRef}", StringComparison.Ordinal)))
-                {
-                    throw new InvalidOperationException($"origin 上没有目标分支 {PullRequestBaseBranch}");
-                }
-
-                if (!Array.Exists(remoteLines, line => line == $"{localCommit}\t{headRef}"))
-                {
-                    throw new InvalidOperationException($"{headBranch} 的本地提交与 origin 不一致，请通过 ET/Git 的 Pull 或 Push 同步后重试");
-                }
-
-                string githubCliPath = FindExecutableInPath("gh.exe");
-                if (string.IsNullOrEmpty(githubCliPath))
-                {
-                    string compareUrl = $"https://github.com/{repository}/compare/{PullRequestBaseBranch}...{Uri.EscapeDataString(headBranch)}?quick_pull=1";
-                    Application.OpenURL(compareUrl);
-                    return;
-                }
-
-                string githubRepository = $"github.com/{repository}";
-                string pullRequestUrl = await RunPullRequestCommandAsync(githubCliPath, projectRoot,
-                    "pr", "list", "--repo", githubRepository, "--base", PullRequestBaseBranch, "--head", headBranch,
-                    "--state", "open", "--json", "url,isCrossRepository", "--jq", "[.[] | select(.isCrossRepository == false)][0].url // empty");
-                if (string.IsNullOrEmpty(pullRequestUrl))
-                {
-                    // 显式指定远端源分支，避免 gh 在创建过程中发起推送或 fork
-                    pullRequestUrl = await RunPullRequestCommandAsync(githubCliPath, projectRoot,
-                        "pr", "create", "--repo", githubRepository, "--base", PullRequestBaseBranch, "--head", headBranch, "--fill");
-                }
-
-                Application.OpenURL(pullRequestUrl);
+                string url = completedTask.GetAwaiter().GetResult();
+                Debug.Log($"正在打开 Pull Request 页面：{url}");
+                Application.OpenURL(url);
             }
             catch (Exception e)
             {
+                Debug.LogError($"发起 Pull Request 失败：{e.Message}");
                 EditorUtility.DisplayDialog("发起 Pull Request 失败", e.Message, "确定");
             }
-            finally
+        }
+
+        /// <summary>
+        /// 校验已推送的分支并返回已有 PR、新建 PR 或网页创建入口的地址
+        /// </summary>
+        private static async Task<string> GetPullRequestUrlAsync(string projectRoot)
+        {
+            string gitPath = FindExecutableInPath("git.exe");
+            if (string.IsNullOrEmpty(gitPath))
             {
-                creatingPullRequest = false;
+                throw new InvalidOperationException("PATH 中未找到 git.exe，请安装 Git 并重启 Unity 编辑器");
             }
+
+            string headBranch = await RunPullRequestCommandAsync(gitPath, projectRoot, "branch", "--show-current");
+            if (string.IsNullOrEmpty(headBranch) || headBranch == PullRequestBaseBranch)
+            {
+                throw new InvalidOperationException($"请先切换到 {PullRequestBaseBranch} 之外的工作分支");
+            }
+
+            string remoteUrl = await RunPullRequestCommandAsync(gitPath, projectRoot, "remote", "get-url", "origin");
+            string repository = GetGitHubRepository(remoteUrl);
+            string headRef = $"refs/heads/{headBranch}";
+            string baseRef = $"refs/heads/{PullRequestBaseBranch}";
+            string localCommit = await RunPullRequestCommandAsync(gitPath, projectRoot, "rev-parse", "--verify", headRef);
+            string remoteRefs = await RunPullRequestCommandAsync(gitPath, projectRoot, "ls-remote", "--refs", "origin", baseRef, headRef);
+            string[] remoteLines = remoteRefs.Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries);
+
+            if (!Array.Exists(remoteLines, line => line.EndsWith($"\t{baseRef}", StringComparison.Ordinal)))
+            {
+                throw new InvalidOperationException($"origin 上没有目标分支 {PullRequestBaseBranch}");
+            }
+
+            if (!Array.Exists(remoteLines, line => line == $"{localCommit}\t{headRef}"))
+            {
+                throw new InvalidOperationException($"{headBranch} 的本地提交与 origin 不一致，请通过 ET/Git 的 Pull 或 Push 同步后重试");
+            }
+
+            string githubCliPath = FindExecutableInPath("gh.exe");
+            if (string.IsNullOrEmpty(githubCliPath))
+            {
+                return $"https://github.com/{repository}/compare/{PullRequestBaseBranch}...{Uri.EscapeDataString(headBranch)}?quick_pull=1";
+            }
+
+            string githubRepository = $"github.com/{repository}";
+            string pullRequestUrl = await RunPullRequestCommandAsync(githubCliPath, projectRoot,
+                "pr", "list", "--repo", githubRepository, "--base", PullRequestBaseBranch, "--head", headBranch,
+                "--state", "open", "--json", "url,isCrossRepository", "--jq", "[.[] | select(.isCrossRepository == false)][0].url // empty");
+            if (string.IsNullOrEmpty(pullRequestUrl))
+            {
+                // 显式指定远端源分支，避免 gh 在创建过程中发起推送或 fork
+                pullRequestUrl = await RunPullRequestCommandAsync(githubCliPath, projectRoot,
+                    "pr", "create", "--repo", githubRepository, "--base", PullRequestBaseBranch, "--head", headBranch, "--fill");
+            }
+
+            return pullRequestUrl;
         }
 
         /// <summary>
@@ -165,7 +190,7 @@ namespace ET
         [MenuItem(MenuRoot + "Create Pull Request", true)]
         private static bool ValidateCreatePullRequest()
         {
-            return IsWindowsEditor() && HasGitRepository() && !creatingPullRequest;
+            return IsWindowsEditor() && HasGitRepository() && pullRequestTask == null;
         }
 
         /// <summary>
@@ -185,7 +210,7 @@ namespace ET
         }
 
         /// <summary>
-        /// 运行 Git 或 GitHub CLI 并异步读取命令输出
+        /// 限时运行非交互式 Git 或 GitHub CLI 命令并读取输出
         /// </summary>
         private static async Task<string> RunPullRequestCommandAsync(string exePath, string projectRoot, params string[] arguments)
         {
@@ -200,6 +225,9 @@ namespace ET
                 StandardOutputEncoding = Encoding.UTF8,
                 StandardErrorEncoding = Encoding.UTF8,
             };
+            startInfo.EnvironmentVariables["GIT_TERMINAL_PROMPT"] = "0";
+            startInfo.EnvironmentVariables["GCM_INTERACTIVE"] = "never";
+            startInfo.EnvironmentVariables["GH_PROMPT_DISABLED"] = "1";
             foreach (string argument in arguments)
             {
                 startInfo.ArgumentList.Add(argument);
@@ -208,7 +236,19 @@ namespace ET
             using Process process = Process.Start(startInfo);
             Task<string> output = process.StandardOutput.ReadToEndAsync();
             Task<string> error = process.StandardError.ReadToEndAsync();
-            await Task.WhenAll(output, error, Task.Run(process.WaitForExit));
+            Task completion = Task.WhenAll(output, error, Task.Run(process.WaitForExit));
+            Task timeout = Task.Delay(TimeSpan.FromSeconds(PullRequestCommandTimeoutSeconds));
+            if (await Task.WhenAny(completion, timeout) != completion)
+            {
+                if (!process.HasExited)
+                {
+                    process.Kill();
+                }
+
+                throw new TimeoutException($"{Path.GetFileName(exePath)} {arguments[0]} 等待超过 {PullRequestCommandTimeoutSeconds} 秒，请检查连接后重试");
+            }
+
+            await completion;
             if (process.ExitCode != 0)
             {
                 throw new InvalidOperationException($"{Path.GetFileName(exePath)} {arguments[0]} 执行失败（{process.ExitCode}）\n{error.Result.Trim()}");
