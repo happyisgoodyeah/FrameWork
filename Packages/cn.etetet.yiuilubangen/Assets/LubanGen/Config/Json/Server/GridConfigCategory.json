@@ -61,17 +61,17 @@
         "Id": 1007,
         "Tray": 0,
         "SlotIndex": 0,
-        "InitialRotation": 1,
-        "StartX": -12.75,
+        "InitialRotation": 0,
+        "StartX": -9.75,
         "StartY": 0
       },
       {
         "Id": 1003,
         "Tray": 1,
         "SlotIndex": 0,
-        "InitialRotation": 3,
-        "StartX": 12.75,
-        "StartY": -1.5
+        "InitialRotation": 0,
+        "StartX": 9.75,
+        "StartY": 0
       }
     ],
     "SlotList": [
@@ -100,17 +100,17 @@
         "Id": 1001,
         "Tray": 0,
         "SlotIndex": 0,
-        "InitialRotation": 2,
+        "InitialRotation": 0,
         "StartX": -11.25,
-        "StartY": 4.875
+        "StartY": 6.375
       },
       {
         "Id": 1003,
         "Tray": 0,
         "SlotIndex": 1,
-        "InitialRotation": 3,
+        "InitialRotation": 0,
         "StartX": -14.25,
-        "StartY": -4.875
+        "StartY": -3.375
       },
       {
         "Id": 1003,
@@ -124,7 +124,7 @@
         "Id": 1007,
         "Tray": 1,
         "SlotIndex": 1,
-        "InitialRotation": 2,
+        "InitialRotation": 0,
         "StartX": 11.25,
         "StartY": -6.375
       }
@@ -170,7 +170,7 @@
         "Id": 1007,
         "Tray": 0,
         "SlotIndex": 1,
-        "InitialRotation": 2,
+        "InitialRotation": 0,
         "StartX": -11.25,
         "StartY": -6.375
       },
@@ -224,7 +224,7 @@
         "Id": 1007,
         "Tray": 0,
         "SlotIndex": 1,
-        "InitialRotation": 2,
+        "InitialRotation": 0,
         "StartX": -11.25,
         "StartY": -4.875
       },
@@ -270,9 +270,9 @@
         "Id": 1006,
         "Tray": 0,
         "SlotIndex": 0,
-        "InitialRotation": 2,
-        "StartX": -15.75,
-        "StartY": 19.125
+        "InitialRotation": 0,
+        "StartX": -12.75,
+        "StartY": 13.125
       },
       {
         "Id": 1003,
@@ -280,23 +280,23 @@
         "SlotIndex": 1,
         "InitialRotation": 0,
         "StartX": -15.75,
-        "StartY": 6.375
+        "StartY": 5.375
       },
       {
         "Id": 1006,
         "Tray": 0,
         "SlotIndex": 2,
-        "InitialRotation": 1,
-        "StartX": -15.75,
-        "StartY": -6.375
+        "InitialRotation": 0,
+        "StartX": -12.75,
+        "StartY": -5.375
       },
       {
         "Id": 1007,
         "Tray": 0,
         "SlotIndex": 3,
-        "InitialRotation": 2,
+        "InitialRotation": 0,
         "StartX": -12.75,
-        "StartY": -16.125
+        "StartY": -13.125
       },
       {
         "Id": 1006,
@@ -304,14 +304,14 @@
         "SlotIndex": 0,
         "InitialRotation": 0,
         "StartX": 15.75,
-        "StartY": 10.125
+        "StartY": 13.125
       },
       {
         "Id": 1007,
         "Tray": 1,
         "SlotIndex": 1,
-        "InitialRotation": 3,
-        "StartX": 15.75,
+        "InitialRotation": 0,
+        "StartX": 12.75,
         "StartY": 3.375
       },
       {
@@ -320,7 +320,7 @@
         "SlotIndex": 2,
         "InitialRotation": 0,
         "StartX": 15.75,
-        "StartY": -6.375
+        "StartY": -9.375
       },
       {
         "Id": 1001,
@@ -328,7 +328,7 @@
         "SlotIndex": 3,
         "InitialRotation": 0,
         "StartX": 12.75,
-        "StartY": -13.125
+        "StartY": -16.125
       }
     ],
     "SlotList": [
@@ -381,7 +381,7 @@
         "Id": 1008,
         "Tray": 0,
         "SlotIndex": 1,
-        "InitialRotation": 2,
+        "InitialRotation": 0,
         "StartX": -15.75,
         "StartY": -6.375
       },
@@ -389,25 +389,25 @@
         "Id": 1006,
         "Tray": 1,
         "SlotIndex": 0,
-        "InitialRotation": 3,
+        "InitialRotation": 0,
         "StartX": 15.75,
-        "StartY": 9.75
+        "StartY": 11.25
       },
       {
         "Id": 1003,
         "Tray": 1,
         "SlotIndex": 1,
-        "InitialRotation": 3,
-        "StartX": 15.75,
-        "StartY": -3
+        "InitialRotation": 0,
+        "StartX": 12.75,
+        "StartY": 1.5
       },
       {
         "Id": 1007,
         "Tray": 1,
         "SlotIndex": 2,
-        "InitialRotation": 3,
-        "StartX": 15.75,
-        "StartY": -9.75
+        "InitialRotation": 0,
+        "StartX": 12.75,
+        "StartY": -11.25
       }
     ],
     "SlotList": [
@@ -452,25 +452,25 @@
         "Id": 1006,
         "Tray": 0,
         "SlotIndex": 0,
-        "InitialRotation": 1,
-        "StartX": -14.25,
-        "StartY": 1.875
+        "InitialRotation": 0,
+        "StartX": -11.25,
+        "StartY": 4.875
       },
       {
         "Id": 1007,
         "Tray": 0,
         "SlotIndex": 1,
-        "InitialRotation": 1,
-        "StartX": -14.25,
+        "InitialRotation": 0,
+        "StartX": -11.25,
         "StartY": -4.875
       },
       {
         "Id": 1006,
         "Tray": 1,
         "SlotIndex": 0,
-        "InitialRotation": 2,
-        "StartX": 11.25,
-        "StartY": 6.375
+        "InitialRotation": 0,
+        "StartX": 14.25,
+        "StartY": 3.375
       },
       {
         "Id": 1005,
@@ -514,15 +514,15 @@
         "Id": 1006,
         "Tray": 0,
         "SlotIndex": 0,
-        "InitialRotation": 1,
-        "StartX": -15.75,
+        "InitialRotation": 0,
+        "StartX": -12.75,
         "StartY": 8.25
       },
       {
         "Id": 1008,
         "Tray": 0,
         "SlotIndex": 1,
-        "InitialRotation": 1,
+        "InitialRotation": 0,
         "StartX": -15.75,
         "StartY": -1.5
       },
@@ -530,7 +530,7 @@
         "Id": 1001,
         "Tray": 0,
         "SlotIndex": 2,
-        "InitialRotation": 3,
+        "InitialRotation": 0,
         "StartX": -12.75,
         "StartY": -11.25
       },
@@ -538,25 +538,25 @@
         "Id": 1005,
         "Tray": 1,
         "SlotIndex": 0,
-        "InitialRotation": 1,
+        "InitialRotation": 0,
         "StartX": 12.75,
-        "StartY": 11.25
+        "StartY": 8.25
       },
       {
         "Id": 1006,
         "Tray": 1,
         "SlotIndex": 1,
-        "InitialRotation": 2,
-        "StartX": 12.75,
-        "StartY": 1.5
+        "InitialRotation": 0,
+        "StartX": 15.75,
+        "StartY": -1.5
       },
       {
         "Id": 1006,
         "Tray": 1,
         "SlotIndex": 2,
-        "InitialRotation": 3,
+        "InitialRotation": 0,
         "StartX": 15.75,
-        "StartY": -8.25
+        "StartY": -11.25
       }
     ],
     "SlotList": [
@@ -821,7 +821,7 @@
     "Id": 1015,
     "Name": "第十五关",
     "X": 4,
-    "Y": 4,
+    "Y": 5,
     "PuzzleCount": 4,
     "PrefabPath": "Grid/Grid1001",
     "PuzzleList": [
@@ -866,7 +866,11 @@
       1001,
       1001,
       1001,
-      1002,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
       1001,
       1001,
       1001,
@@ -922,8 +926,8 @@
     ],
     "SlotList": [
       1001,
-      1002,
       1001,
+      1002,
       1002,
       1001,
       1001,
@@ -944,8 +948,8 @@
   {
     "Id": 1017,
     "Name": "第十七关",
-    "X": 4,
-    "Y": 4,
+    "X": 5,
+    "Y": 6,
     "PuzzleCount": 4,
     "PrefabPath": "Grid/Grid1001",
     "PuzzleList": [
@@ -985,8 +989,22 @@
     "SlotList": [
       1001,
       1001,
+      1001,
       1002,
-      1002,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
       1001,
       1001,
       1001,
@@ -1007,7 +1025,7 @@
     "Id": 1018,
     "Name": "第十八关",
     "X": 4,
-    "Y": 4,
+    "Y": 5,
     "PuzzleCount": 4,
     "PrefabPath": "Grid/Grid1001",
     "PuzzleList": [
@@ -1046,20 +1064,24 @@
     ],
     "SlotList": [
       1001,
+      1001,
+      1001,
+      1002,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
       1002,
       1001,
       1001,
       1001,
       1001,
-      1001,
-      1001,
-      1001,
-      1001,
-      1001,
-      1001,
-      1001,
-      1001,
-      1002,
       1001
     ],
     "PlacementEffectPrefabPath": "LevelScene/Effect/PlacementCloud",
@@ -1068,7 +1090,7 @@
   {
     "Id": 1019,
     "Name": "第十九关",
-    "X": 4,
+    "X": 5,
     "Y": 4,
     "PuzzleCount": 4,
     "PrefabPath": "Grid/Grid1001",
@@ -1111,6 +1133,10 @@
       1001,
       1001,
       1001,
+      1002,
+      1001,
+      1001,
+      1001,
       1001,
       1001,
       1001,
@@ -1131,7 +1157,7 @@
     "Id": 1020,
     "Name": "第二十关",
     "X": 4,
-    "Y": 4,
+    "Y": 6,
     "PuzzleCount": 4,
     "PrefabPath": "Grid/Grid1001",
     "PuzzleList": [
@@ -1178,6 +1204,14 @@
       1001,
       1001,
       1001,
+      1001,
+      1001,
+      1001,
+      1002,
+      1001,
+      1001,
+      1001,
+      1002,
       1001,
       1001,
       1001,

@@ -27,7 +27,7 @@ namespace ET.Client
         }
 
         /// <summary>
-        /// 绑定拼图表现并按配置的初始朝向与位置摆放
+        /// 绑定拼图表现，立即同步实体朝向并放到配置的初始位置。
         /// </summary>
         /// <param name="self">拼图表现组件</param>
         /// <param name="prefab">当前拼图预制体</param>

@@ -141,7 +141,7 @@ namespace ET.Client
         }
 
         /// <summary>
-        /// 记录拼图的布局行序并创建形状格和解锁状态
+        /// 记录布局行序，创建形状格和解锁状态。开局保留 Awake 设置的正向，忽略旧配表中的 InitialRotation。
         /// </summary>
         /// <param name="grid">目标棋盘</param>
         /// <param name="puzzleId">目标 Puzzle 实体 id</param>
@@ -159,13 +159,8 @@ namespace ET.Client
 
             PuzzleConfig puzzleConfig = PuzzleConfigCategory.Instance.GetOrDefault(puzzleInfo.Id)
                     ?? throw new System.InvalidOperationException($"puzzle config not found: {puzzleInfo.Id}");
-            if (puzzleInfo.InitialRotation < 0 || puzzleInfo.InitialRotation > 3)
-            {
-                throw new System.ArgumentOutOfRangeException(nameof(puzzleInfo.InitialRotation), puzzleInfo.InitialRotation, "初始朝向必须在 0 至 3 之间");
-            }
 
             Puzzle puzzleEntity = grid.AddChildWithId<Puzzle, int>(puzzleId, puzzleConfig.Id);
-            puzzleEntity.SetRotation((PuzzleRotation)puzzleInfo.InitialRotation);
             puzzleEntity.Tray = puzzleInfo.Tray;
             puzzleEntity.TraySlotIndex = puzzleInfo.SlotIndex;
             puzzleEntity.LayoutIndex = layoutIndex;

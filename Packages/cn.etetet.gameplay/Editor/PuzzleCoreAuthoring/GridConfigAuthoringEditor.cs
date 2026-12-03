@@ -127,7 +127,7 @@ namespace ET.Client
         }
 
         /// <summary>
-        /// 按配表反建棋盘格、拼图初始世界位置和朝向
+        /// 按配表重建棋盘格，在初始世界坐标正向摆放拼图，与运行时开局保持一致。
         /// </summary>
         /// <param name="authoring">目标 Grid 标记</param>
         private static void GenerateLevelFromWorkbook(GridConfigAuthoring authoring)
@@ -174,7 +174,7 @@ namespace ET.Client
                 marker.tray = puzzleInfo.Tray;
                 marker.traySlotIndex = puzzleInfo.SlotIndex;
                 PrefabUtility.RecordPrefabInstancePropertyModifications(marker);
-                puzzleInstance.transform.localRotation = Quaternion.Euler(0f, 0f, -90f * puzzleInfo.InitialRotation);
+                puzzleInstance.transform.localRotation = Quaternion.identity;
                 puzzleInstance.transform.position = new Vector3(puzzleInfo.StartX, puzzleInfo.StartY, 0f);
                 PrefabUtility.RecordPrefabInstancePropertyModifications(puzzleInstance.transform);
             }
@@ -220,7 +220,7 @@ namespace ET.Client
         }
 
         /// <summary>
-        /// 按层级行序收集棋盘格、拼图初始世界坐标和朝向
+        /// 按层级行序收集棋盘格和拼图初始世界坐标，校验拼图均为正向。
         /// </summary>
         /// <param name="authoring">目标 Grid 标记</param>
         /// <returns>Grid 导出数据</returns>
@@ -280,10 +280,9 @@ namespace ET.Client
                 }
 
                 Vector3 start = child.position;
-                int rotation = Mathf.RoundToInt(-child.localEulerAngles.z / 90f) & 3;
-                if (Quaternion.Angle(child.localRotation, Quaternion.Euler(0f, 0f, -90f * rotation)) > 0.1f)
+                if (Quaternion.Angle(child.localRotation, Quaternion.identity) > 0.1f)
                 {
-                    throw new InvalidOperationException($"拼图初始朝向必须为 Z 轴直角旋转: {child.name}");
+                    throw new InvalidOperationException($"拼图 {child.name} 开局必须为正向，请将局部旋转归零。");
                 }
                 puzzles.Add(new GridPuzzleExportData()
                 {
@@ -294,7 +293,6 @@ namespace ET.Client
                         SlotIndex = puzzleAuthoring.traySlotIndex,
                         StartX = start.x,
                         StartY = start.y,
-                        InitialRotation = rotation,
                 });
             }
 
@@ -355,7 +353,7 @@ namespace ET.Client
         }
 
         /// <summary>
-        /// 生成包含初始朝向和初始世界坐标的布局列
+        /// 生成布局列，保留 Luban 的 InitialRotation 列并固定写入 0。
         /// </summary>
         /// <param name="includeMarkerColumn">是否包含 Luban 标记空列</param>
         /// <param name="exportData">Grid 导出数据</param>
@@ -390,7 +388,7 @@ namespace ET.Client
                 columns.Add(FormatInt(puzzle.Id));
                 columns.Add(FormatInt(puzzle.Tray));
                 columns.Add(FormatInt(puzzle.SlotIndex));
-                columns.Add(FormatInt(puzzle.InitialRotation));
+                columns.Add("0");
                 columns.Add(puzzle.StartX.ToString("R", CultureInfo.InvariantCulture));
                 columns.Add(puzzle.StartY.ToString("R", CultureInfo.InvariantCulture));
             }
@@ -859,7 +857,7 @@ namespace ET.Client
             }
 
             /// <summary>
-            /// 读取关卡拼图、托盘标识、初始坐标和朝向
+            /// 读取关卡拼图、托盘标识和初始坐标，跳过旧布局中的初始朝向列。
             /// </summary>
             /// <param name="sheet">工作表</param>
             /// <param name="startRow">起始行</param>
@@ -882,7 +880,6 @@ namespace ET.Client
                             Id = puzzleId,
                             Tray = ParseRequiredInt(sheet.GetCell(row, puzzleStartColumn + 1), $"Puzzle {puzzleId} Tray"),
                             SlotIndex = ParseRequiredInt(sheet.GetCell(row, puzzleStartColumn + 2), $"Puzzle {puzzleId} SlotIndex"),
-                            InitialRotation = ParseRequiredInt(sheet.GetCell(row, puzzleStartColumn + 3), $"Puzzle {puzzleId} InitialRotation"),
                             StartX = float.Parse(sheet.GetCell(row, puzzleStartColumn + 4), CultureInfo.InvariantCulture),
                             StartY = float.Parse(sheet.GetCell(row, puzzleStartColumn + 5), CultureInfo.InvariantCulture),
                     });
@@ -1291,7 +1288,6 @@ namespace ET.Client
             public int Id;
             public int Tray;
             public int SlotIndex;
-            public int InitialRotation;
             public float StartX;
             public float StartY;
         }
@@ -1312,7 +1308,6 @@ namespace ET.Client
             public int Id;
             public int Tray;
             public int SlotIndex;
-            public int InitialRotation;
             public float StartX;
             public float StartY;
         }
