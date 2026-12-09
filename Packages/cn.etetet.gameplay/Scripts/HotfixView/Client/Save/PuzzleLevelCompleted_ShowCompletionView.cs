@@ -1,13 +1,13 @@
 namespace ET.Client
 {
     /// <summary>
-    /// 关卡完成后保存进度，成功后回到关卡选择
+    /// 保存通关进度和图鉴解锁后打开结算页，保留当前棋盘供玩家查看。
     /// </summary>
     [Event(SceneType.Current)]
-    public class PuzzleLevelCompleted_SaveAndReturnSelect : AEvent<Scene, PuzzleLevelCompleted>
+    public class PuzzleLevelCompleted_ShowCompletionView : AEvent<Scene, PuzzleLevelCompleted>
     {
         /// <summary>
-        /// 保存失败时记录错误并保留当前关卡，成功后依次等待落位与通关庆祝再返回选关
+        /// 保存成功并播完最后一块拼图的落位效果后，显示该棋盘的通关页。
         /// </summary>
         /// <param name="scene">当前关卡逻辑场景</param>
         /// <param name="args">关卡完成事件</param>
@@ -54,13 +54,17 @@ namespace ET.Client
                 return;
             }
 
-            await grid.GetComponent<LevelView>().PlayCompletionEffectAsync();
-            scene = sceneRef;
-            grid = completedGrid;
-            if (scene == null || grid == null) return;
-
-            grid.Dispose();
-            await scene.YIUIRoot().OpenPanelAsync<GameMainPanelPanelComponent, EGameMainPanelPanelViewEnum>(EGameMainPanelPanelViewEnum.SelectLevelView);
+            YIUIMgrComponent manager = scene.YIUIMgr();
+            EntityRef<YIUIMgrComponent> managerRef = manager;
+            long block = manager.BanLayerOptionForever();
+            try
+            {
+                await scene.YIUIRoot().OpenPanelAsync<GameMainPanelPanelComponent, EGameMainPanelPanelViewEnum>(EGameMainPanelPanelViewEnum.CompletionView);
+            }
+            finally
+            {
+                managerRef.Entity?.RecoverLayerOptionForever(block);
+            }
         }
     }
 }

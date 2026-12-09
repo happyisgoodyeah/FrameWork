@@ -70,7 +70,7 @@ namespace ET
             }
 
             self.UnlockLevel(gridConfigId);
-            int nextLevelId = GetNextLevelConfigId(gridConfigId);
+            int nextLevelId = GetLevelConfigIdAtOffset(gridConfigId, 1);
             if (nextLevelId > 0)
             {
                 self.UnlockLevel(nextLevelId);
@@ -106,18 +106,20 @@ namespace ET
         }
 
         /// <summary>
-        /// 获取当前关卡之后的下一个配置 id
+        /// 按选关列表中的相对位置获取关卡配置 ID。存档解锁和通关导航共用此顺序。
         /// </summary>
         /// <param name="gridConfigId">当前 Grid 配置 id</param>
-        /// <returns>下一关配置 id</returns>
-        private static int GetNextLevelConfigId(int gridConfigId)
+        /// <param name="offset">相对当前关卡的行数，上一关为 -1，下一关为 1。</param>
+        /// <returns>目标关卡配置 ID。当前关卡不存在或目标超出列表时返回 0。</returns>
+        public static int GetLevelConfigIdAtOffset(int gridConfigId, int offset)
         {
             List<GridConfig> dataList = GridConfigCategory.Instance.DataList;
             for (int i = 0; i < dataList.Count; ++i)
             {
                 if (dataList[i].Id == gridConfigId)
                 {
-                    return i + 1 < dataList.Count ? dataList[i + 1].Id : 0;
+                    int target = i + offset;
+                    return target >= 0 && target < dataList.Count ? dataList[target].Id : 0;
                 }
             }
 

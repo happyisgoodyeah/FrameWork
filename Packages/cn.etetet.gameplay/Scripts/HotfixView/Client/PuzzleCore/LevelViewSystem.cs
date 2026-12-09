@@ -20,11 +20,10 @@ namespace ET.Client
             self.UIObject = null;
             self.PlacementEffectPrefab = null;
             self.PlacementEffectDuration = 0f;
-            self.CompletionEffectPrefab = null;
             self.LastPlacementView = default;
         }
 
-        /// <summary>加载章节主题、落位与通关特效，并启动关卡音乐</summary>
+        /// <summary>加载章节主题与落位特效，预载通关铃声并启动关卡音乐。</summary>
         /// <param name="self">当前关卡的表现组件</param>
         /// <param name="config">当前关卡配置</param>
         public static async ETTask LoadAsync(this LevelView self, GridConfig config)
@@ -89,31 +88,12 @@ namespace ET.Client
                 self.PlacementEffectDuration = clips[0].length;
                 self.PlacementEffectPrefab = prefab;
             }
-            GameObject stars = await loader.LoadAssetAsync<GameObject>(ResourceLocationHelper.ToAssetLocation("LevelScene/Effect/CompletionStars"));
-            self = selfRef;
-            if (self == null) return;
-            // 提前载入铃声，首次通关时能与星星在同一帧启动
+            // 提前载入铃声，使通关页首次打开时就能与入场动画同步播放。
             await loader.LoadAssetAsync<AudioClip>(AudioConfigCategory.Instance.Get(nameof(EAudioKeys.LevelComplete)).AudioNames[0]);
             self = selfRef;
             if (self == null) return;
-            self.CompletionEffectPrefab = stars;
             AudioMgr.Inst.PlayMusic(nameof(EAudioKeys.bg1), LevelMusicPriority, isConfig: true);
             self.IsInitialized = true;
-        }
-
-        /// <summary>在棋盘中心同步播放星星和通关铃声，等待动画自然结束</summary>
-        public static async ETTask PlayCompletionEffectAsync(this LevelView self)
-        {
-            Transform center = self.GetParent<Grid>().GetComponent<GridView>().SlotRoot;
-            GameObject stars = UnityEngine.Object.Instantiate(self.CompletionEffectPrefab, center, false);
-            AudioMgr.Inst.Play2DAudio(nameof(EAudioKeys.LevelComplete), isConfig: true);
-            float duration = stars.GetComponent<Animator>().runtimeAnimatorController.animationClips[0].length;
-            UnityEngine.Object.Destroy(stars, duration);
-            TimerComponent timer = self.Root().GetComponent<TimerComponent>();
-            while (stars != null && stars.activeInHierarchy)
-            {
-                await timer.WaitFrameAsync();
-            }
         }
 
         /// <summary>相机移动或视口变化时保持背景覆盖画面</summary>
@@ -173,7 +153,6 @@ namespace ET.Client
                 AudioMgr.Inst.StopMusic(nameof(EAudioKeys.bg1), LevelMusicPriority, isConfig: true);
             }
             self.IsInitialized = false;
-            self.CompletionEffectPrefab = null;
             if (self.SceneObject != null)
             {
                 self.SceneObject.SetActive(false);

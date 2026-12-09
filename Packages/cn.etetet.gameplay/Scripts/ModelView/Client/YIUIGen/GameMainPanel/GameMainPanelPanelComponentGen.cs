@@ -16,6 +16,7 @@ namespace ET.Client
         GameView = 3,
         SettingsView = 4,
         ArchiveView = 5,
+        CompletionView = 6,
     }
     /// <summary>
     /// 由YIUI工具自动创建 请勿修改
