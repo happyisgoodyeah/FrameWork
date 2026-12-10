@@ -23,7 +23,6 @@ namespace ET.Client
             self.ScrollRect = self.UIBase.OwnerGameObject.GetComponentInChildren<ScrollRect>(true);
             self.ScrollRect.horizontal = false;
             self.SelectItem(null);
-            self.u_ComU_UnlockCount.SetText(string.Empty);
         }
 
         /// <summary>释放列表、滚动容器及选中条目的引用</summary>
@@ -94,7 +93,7 @@ namespace ET.Client
             return sprite;
         }
 
-        /// <summary>先创建需要的图鉴行，再填充拼图并更新选中详情</summary>
+        /// <summary>填充图鉴列表、点亮已收集数量对应的标记，并显示选中条目。</summary>
         /// <param name="puzzles">图鉴中展示的全部拼图数据</param>
         /// <param name="unlockedCount">当前存档已解锁的图鉴条目数</param>
         private static void RefreshArchive(this ArchiveViewComponent self, IReadOnlyList<(PuzzleConfig Config, Sprite Sprite, bool IsUnlocked)> puzzles,
@@ -118,7 +117,7 @@ namespace ET.Client
                 }
             }
 
-            self.u_ComU_UnlockCount.SetText($"已经解锁{unlockedCount}个");
+            self.u_ComU_CollectionMarkers.SetMarkers(puzzles.Count, 0, unlockedCount, 12);
             ArchiveItemContentComponent firstContent = rowCount > 0 ? self.Contents[0].Entity : null;
             self.SelectItem(firstContent?.Items[0].Entity);
             self.ScrollRect.StopMovement();
@@ -139,7 +138,7 @@ namespace ET.Client
             await ETTask.CompletedTask;
         }
 
-        /// <summary>切换图鉴详情，按配置比例显示拼图，并将大图限制在中央预览区域内。</summary>
+        /// <summary>切换图鉴详情，用占格图或锁标记表达状态，将拼图预览限制在中央区域。</summary>
         /// <param name="self">图鉴视图。</param>
         /// <param name="item">选中的图鉴条目，传入 null 时隐藏详情。</param>
         private static void SelectItem(this ArchiveViewComponent self, ArchiveItemComponent item)
@@ -164,8 +163,9 @@ namespace ET.Client
             float scale = Mathf.Clamp01(item.PuzzleConfig.ArchivePreviewScale / fitScale);
             previewImage.rectTransform.localScale = Vector3.one * scale;
 
-            self.u_ComU_SelectPuzzleNameText.SetText(item.GetDisplayName());
-            self.u_ComU_SelectPuzzleDescText.SetText(item.IsUnlocked ? $"占用 {item.PuzzleConfig.SlotOffset.Count} 格" : "还未解锁");
+            self.u_ComU_Footprint.gameObject.SetActive(item.IsUnlocked);
+            self.u_ComU_LockedIcon.gameObject.SetActive(!item.IsUnlocked);
+            if (item.IsUnlocked) PuzzleIconHelper.ShowPiece(self.u_ComU_Footprint, item.PuzzleConfig);
         }
 
         /// <summary>在当前主面板内从图鉴返回主菜单</summary>

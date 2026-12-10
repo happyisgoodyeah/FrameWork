@@ -23,10 +23,10 @@ namespace ET.Client
         public EntityRef<YIUIViewComponent> u_UIView;
         public YIUIViewComponent UIView => u_UIView;
         public UnityEngine.UI.Image u_ComU_SelectPuzzleImage;
-        public TMPro.TextMeshProUGUI u_ComU_SelectPuzzleNameText;
-        public TMPro.TextMeshProUGUI u_ComU_SelectPuzzleDescText;
-        public TMPro.TextMeshProUGUI u_ComU_UnlockCount;
         public UnityEngine.UI.Button u_ComU_BackButton;
+        public ET.Client.IconGrid u_ComU_CollectionMarkers;
+        public ET.Client.IconGrid u_ComU_Footprint;
+        public UnityEngine.UI.Image u_ComU_LockedIcon;
 
     }
 }

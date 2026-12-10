@@ -1,7 +1,5 @@
-using System;
-using UnityEngine;
+using System.Globalization;
 using YIUIFramework;
-using System.Collections.Generic;
 
 namespace ET.Client
 {
@@ -30,14 +28,14 @@ namespace ET.Client
         }
 
         /// <summary>
-        /// 设置关卡格显示状态
+        /// 显示关卡序号和锁定或通关标记，并同步按钮可用状态。
         /// </summary>
         /// <param name="self">关卡格</param>
         /// <param name="isUnlocked">是否解锁</param>
         /// <param name="isPassed">是否通关</param>
-        /// <param name="gridConfigId">Grid 配置 id</param>
-        /// <param name="displayIndex">显示序号</param>
-        public static void SetSlotState(this LevelSlotComponent self, bool isUnlocked, bool isPassed, int gridConfigId, int displayIndex)
+        /// <param name="gridConfigId">进入关卡时使用的棋盘配置 ID。</param>
+        /// <param name="levelNumber">从 1 开始、跨页连续的关卡序号。</param>
+        public static void SetSlotState(this LevelSlotComponent self, bool isUnlocked, bool isPassed, int gridConfigId, int levelNumber)
         {
             self.IsUnlocked = isUnlocked;
             self.IsPassed = isPassed;
@@ -46,7 +44,7 @@ namespace ET.Client
             self.u_ComU_LevelSlotBtn.enabled = isUnlocked;
             self.u_ComU_LevelSlotBtn.interactable = isUnlocked;
             self.u_ComU_IsPassRect.gameObject.SetActive(isPassed);
-            self.u_ComU_LevelCountText.SetText(displayIndex.ToString());
+            self.u_ComU_LevelCountText.SetText(levelNumber.ToString(CultureInfo.InvariantCulture));
         }
 
         #region YIUIEvent开始

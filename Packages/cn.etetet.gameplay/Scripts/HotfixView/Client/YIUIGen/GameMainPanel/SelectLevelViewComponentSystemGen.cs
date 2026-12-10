@@ -37,8 +37,8 @@ namespace ET.Client
             self.u_ComU_LevelContent = self.UIBase.ComponentTable.FindComponent<UnityEngine.RectTransform>("u_ComU_LevelContent");
             self.u_ComU_LeftBtn = self.UIBase.ComponentTable.FindComponent<UnityEngine.UI.Button>("u_ComU_LeftBtn");
             self.u_ComU_RightBtn = self.UIBase.ComponentTable.FindComponent<UnityEngine.UI.Button>("u_ComU_RightBtn");
-            self.u_ComU_TitleText = self.UIBase.ComponentTable.FindComponent<TMPro.TextMeshProUGUI>("u_ComU_TitleText");
             self.u_ComU_BackMenuBtn = self.UIBase.ComponentTable.FindComponent<UnityEngine.UI.Button>("u_ComU_BackMenuBtn");
+            self.u_ComU_ChapterMarkers = self.UIBase.ComponentTable.FindComponent<ET.Client.IconGrid>("u_ComU_ChapterMarkers");
             self.u_EventU_LeftBtnClick = self.UIBase.EventTable.FindEvent<UIEventP0>("u_EventU_LeftBtnClick");
             self.u_EventU_LeftBtnClickHandle = self.u_EventU_LeftBtnClick.Add(self,SelectLevelViewComponent.OnEventU_LeftBtnClickInvoke);
             self.u_EventU_RightBtnClick = self.UIBase.EventTable.FindEvent<UIEventP0>("u_EventU_RightBtnClick");

@@ -33,16 +33,9 @@ namespace ET.Client
         {
             self.PuzzleConfig = config;
             self.IsUnlocked = isUnlocked;
-            self.u_ComU_NameText.SetText(self.GetDisplayName());
             self.u_ComU_PuzzleImage.sprite = sprite;
             self.u_ComU_PuzzleImage.color = isUnlocked ? Color.white : Color.black;
             self.u_ComU_PuzzleImage.preserveAspect = true;
-        }
-
-        /// <summary>获取图鉴列表和详情共用的拼图名称</summary>
-        public static string GetDisplayName(this ArchiveItemComponent self)
-        {
-            return self.IsUnlocked ? self.PuzzleConfig.Name : "？？？";
         }
 
         /// <summary>切换条目的选中背景</summary>

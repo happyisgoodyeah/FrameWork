@@ -61,13 +61,13 @@ namespace ET.Client
         }
 
         /// <summary>
-        /// 刷新关卡选择视图
+        /// 刷新当前章节的分页标记、关卡编号和翻页按钮。
         /// </summary>
         /// <param name="self">关卡选择视图</param>
         public static void Refresh(this SelectLevelViewComponent self)
         {
             self.RefreshButtons();
-            self.u_ComU_TitleText.SetText($"第{self.NowPage}章");
+            self.u_ComU_ChapterMarkers.SetMarkers(self.MaxPage, self.NowPage - 1, 1, SelectLevelViewComponent.PageSize);
             self.RefreshSlots();
         }
 
@@ -82,7 +82,7 @@ namespace ET.Client
         }
 
         /// <summary>
-        /// 刷新当前页的关卡格
+        /// 按配置顺序填充当前页，使复用的关卡格显示各自的全局序号。
         /// </summary>
         /// <param name="self">关卡选择视图</param>
         public static void RefreshSlots(this SelectLevelViewComponent self)

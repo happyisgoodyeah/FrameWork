@@ -25,8 +25,8 @@ namespace ET.Client
         public UnityEngine.RectTransform u_ComU_LevelContent;
         public UnityEngine.UI.Button u_ComU_LeftBtn;
         public UnityEngine.UI.Button u_ComU_RightBtn;
-        public TMPro.TextMeshProUGUI u_ComU_TitleText;
         public UnityEngine.UI.Button u_ComU_BackMenuBtn;
+        public ET.Client.IconGrid u_ComU_ChapterMarkers;
         public UIEventP0 u_EventU_LeftBtnClick;
         public UIEventHandleP0 u_EventU_LeftBtnClickHandle;
         public const string OnEventU_LeftBtnClickInvoke = "SelectLevelViewComponent.OnEventU_LeftBtnClickInvoke";

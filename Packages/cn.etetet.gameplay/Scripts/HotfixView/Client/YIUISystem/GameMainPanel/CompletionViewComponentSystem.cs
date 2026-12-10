@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 
 namespace ET.Client
 {
@@ -16,7 +17,7 @@ namespace ET.Client
             GameMainPanelPanelComponentSystem.BindNavigationButton(self, self.u_ComU_SelectBtn, self.ReturnToSelect);
         }
 
-        /// <summary>关联本次完成的棋盘，根据配置顺序和存档刷新页码与按钮，并播放通关铃声。</summary>
+        /// <summary>显示与选关页一致的关卡序号，按存档更新按钮并播放通关铃声。</summary>
         [EntitySystem]
         private static async ETTask<bool> YIUIOpen(this CompletionViewComponent self)
         {
@@ -26,7 +27,7 @@ namespace ET.Client
             self.CompletedGrid = grid;
             GridConfigCategory configs = GridConfigCategory.Instance;
             int levelNumber = configs.DataList.IndexOf(configs.Get(grid.GridConfigId)) + 1;
-            self.u_ComU_LevelText.SetText($"第 {levelNumber} 关");
+            self.u_ComU_LevelText.SetText(levelNumber.ToString(CultureInfo.InvariantCulture));
             self.u_ComU_PreviousBtn.interactable = self.GetAvailableLevelId(grid, -1) > 0;
             self.u_ComU_NextBtn.interactable = self.GetAvailableLevelId(grid, 1) > 0;
             (self.u_ComU_NextBtn.interactable ? self.u_ComU_NextBtn : self.u_ComU_RestartBtn).Select();

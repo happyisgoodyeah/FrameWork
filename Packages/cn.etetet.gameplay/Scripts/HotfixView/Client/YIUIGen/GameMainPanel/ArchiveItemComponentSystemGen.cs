@@ -28,7 +28,6 @@ namespace ET.Client
             self.u_UIBase = self.GetParent<YIUIChild>();
 
             self.u_ComU_Button = self.UIBase.ComponentTable.FindComponent<UnityEngine.UI.Button>("u_ComU_Button");
-            self.u_ComU_NameText = self.UIBase.ComponentTable.FindComponent<TMPro.TextMeshProUGUI>("u_ComU_NameText");
             self.u_ComU_PuzzleImage = self.UIBase.ComponentTable.FindComponent<UnityEngine.UI.Image>("u_ComU_PuzzleImage");
             self.u_ComU_Select = self.UIBase.ComponentTable.FindComponent<UnityEngine.RectTransform>("u_ComU_Select");
             self.u_EventU_ButtonClick = self.UIBase.EventTable.FindEvent<UITaskEventP0>("u_EventU_ButtonClick");

@@ -19,7 +19,6 @@ namespace ET.Client
         public EntityRef<YIUIChild> u_UIBase;
         public YIUIChild UIBase => u_UIBase;
         public UnityEngine.UI.Button u_ComU_Button;
-        public TMPro.TextMeshProUGUI u_ComU_NameText;
         public UnityEngine.UI.Image u_ComU_PuzzleImage;
         public UnityEngine.RectTransform u_ComU_Select;
         public UITaskEventP0 u_EventU_ButtonClick;

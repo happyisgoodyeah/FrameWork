@@ -35,10 +35,10 @@ namespace ET.Client
             self.UIView.StackOption = EViewStackOption.VisibleTween;
 
             self.u_ComU_SelectPuzzleImage = self.UIBase.ComponentTable.FindComponent<UnityEngine.UI.Image>("u_ComU_SelectPuzzleImage");
-            self.u_ComU_SelectPuzzleNameText = self.UIBase.ComponentTable.FindComponent<TMPro.TextMeshProUGUI>("u_ComU_SelectPuzzleNameText");
-            self.u_ComU_SelectPuzzleDescText = self.UIBase.ComponentTable.FindComponent<TMPro.TextMeshProUGUI>("u_ComU_SelectPuzzleDescText");
-            self.u_ComU_UnlockCount = self.UIBase.ComponentTable.FindComponent<TMPro.TextMeshProUGUI>("u_ComU_UnlockCount");
             self.u_ComU_BackButton = self.UIBase.ComponentTable.FindComponent<UnityEngine.UI.Button>("u_ComU_BackButton");
+            self.u_ComU_CollectionMarkers = self.UIBase.ComponentTable.FindComponent<ET.Client.IconGrid>("u_ComU_CollectionMarkers");
+            self.u_ComU_Footprint = self.UIBase.ComponentTable.FindComponent<ET.Client.IconGrid>("u_ComU_Footprint");
+            self.u_ComU_LockedIcon = self.UIBase.ComponentTable.FindComponent<UnityEngine.UI.Image>("u_ComU_LockedIcon");
 
         }
     }

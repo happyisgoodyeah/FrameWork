@@ -5,6 +5,7 @@ using System.Collections.Generic;
 
 namespace ET.Client
 {
+
     /// <summary>
     /// 由YIUI工具自动创建 请勿修改
     /// </summary>
@@ -24,5 +25,6 @@ namespace ET.Client
         public UITaskEventP0 u_EventClickLevel;
         public UITaskEventHandleP0 u_EventClickLevelHandle;
         public const string OnEventClickLevelInvoke = "LevelSlotComponent.OnEventClickLevelInvoke";
+
     }
 }

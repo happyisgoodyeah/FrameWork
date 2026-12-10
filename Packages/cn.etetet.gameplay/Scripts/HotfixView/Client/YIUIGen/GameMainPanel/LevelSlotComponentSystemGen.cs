@@ -32,7 +32,8 @@ namespace ET.Client
             self.u_ComU_LevelSlotBtn = self.UIBase.ComponentTable.FindComponent<UnityEngine.UI.Button>("u_ComU_LevelSlotBtn");
             self.u_ComU_LevelCountText = self.UIBase.ComponentTable.FindComponent<TMPro.TextMeshProUGUI>("u_ComU_LevelCountText");
             self.u_EventClickLevel = self.UIBase.EventTable.FindEvent<UITaskEventP0>("u_EventClickLevel");
-            self.u_EventClickLevelHandle = self.u_EventClickLevel.Add(self, LevelSlotComponent.OnEventClickLevelInvoke);
+            self.u_EventClickLevelHandle = self.u_EventClickLevel.Add(self,LevelSlotComponent.OnEventClickLevelInvoke);
+
         }
     }
 }
