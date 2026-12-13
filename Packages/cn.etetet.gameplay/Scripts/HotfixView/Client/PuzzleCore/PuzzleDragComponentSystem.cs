@@ -86,7 +86,7 @@ namespace ET.Client
         }
 
         /// <summary>
-        /// 开始一次新的拼图拖拽。
+        /// 开始拖拽时停止原拼图闪烁，保留托盘落位或棋盘换位的目标虚影。
         /// </summary>
         /// <param name="self">当前拼图的拖拽组件。</param>
         /// <param name="pointerContext">触发拖拽的输入上下文。</param>
@@ -111,6 +111,7 @@ namespace ET.Client
             puzzleView.BringToFront();
 
             Grid grid = puzzle.Scene().GetGrid();
+            grid?.GetComponent<PuzzleHintView>()?.StopAdjustmentFeedback();
             if (grid != null && puzzle.State == PuzzleState.Placed)
             {
                 puzzle.ClearPlacement(grid);
@@ -281,7 +282,7 @@ namespace ET.Client
         }
 
         /// <summary>
-        /// 清除预览占格，让拼图以当前朝向回到配表起点
+        /// 清除预览占格，让拼图以当前朝向回到配表起点，并在拼图离开棋盘后检查提示。
         /// </summary>
         /// <param name="self">当前拼图的拖拽组件</param>
         public static void RestoreInitialPosition(this PuzzleDragComponent self)
@@ -291,6 +292,7 @@ namespace ET.Client
             puzzle.State = PuzzleState.Tray;
             puzzle.AnchorX = 0;
             puzzle.AnchorY = 0;
+            if (self.DragStartState == PuzzleState.Placed) puzzle.GetParent<Grid>()?.CheckPuzzleHint();
 
             PuzzleView puzzleView = puzzle.GetComponent<PuzzleView>();
             if (puzzleView != null && puzzleView.Transform != null)

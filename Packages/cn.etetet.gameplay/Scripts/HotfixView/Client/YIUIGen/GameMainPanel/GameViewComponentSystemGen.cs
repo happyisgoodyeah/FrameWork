@@ -36,6 +36,7 @@ namespace ET.Client
 
             self.u_ComU_BackBtn = self.UIBase.ComponentTable.FindComponent<UnityEngine.UI.Button>("u_ComU_BackBtn");
             self.u_ComU_RestartBtn = self.UIBase.ComponentTable.FindComponent<UnityEngine.UI.Button>("u_ComU_RestartBtn");
+            self.u_ComU_HintBtn = self.UIBase.ComponentTable.FindComponent<UnityEngine.UI.Button>("u_ComU_HintBtn");
             self.u_EventBackBtnClick = self.UIBase.EventTable.FindEvent<UITaskEventP0>("u_EventBackBtnClick");
             self.u_EventBackBtnClickHandle = self.u_EventBackBtnClick.Add(self,GameViewComponent.OnEventBackBtnClickInvoke);
 

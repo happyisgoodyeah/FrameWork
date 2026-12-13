@@ -47,7 +47,7 @@ namespace ET.Client
         }
 
         /// <summary>
-        /// 尝试旋转静止拼图，成功时同步播放挥动声和旋转动画
+        /// 尝试旋转静止拼图，棋盘内旋转成功后检查提示是否仍可用，并同步播放挥动声和旋转动画
         /// </summary>
         /// <param name="scene">当前场景</param>
         /// <param name="puzzle">要旋转的 Puzzle</param>
@@ -91,6 +91,7 @@ namespace ET.Client
                 return;
             }
 
+            if (previousState == PuzzleState.Placed) grid?.CheckPuzzleHint();
             AudioMgr.Inst.Play2DAudio(nameof(EAudioKeys.PuzzleRotate), isConfig: true);
             puzzleView.RefreshRotation(true);
             puzzleView.RestoreVisualPriority();

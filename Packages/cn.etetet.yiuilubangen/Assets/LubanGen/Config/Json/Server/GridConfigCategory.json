@@ -1222,5 +1222,1328 @@
     ],
     "PlacementEffectPrefabPath": "LevelScene/Effect/PlacementCloud",
     "RevealRules": []
+  },
+  {
+    "Id": 1021,
+    "Name": "第二十一关",
+    "X": 5,
+    "Y": 4,
+    "PuzzleCount": 4,
+    "PrefabPath": "Grid/Grid1001",
+    "PuzzleList": [
+      {
+        "Id": 1016,
+        "Tray": 0,
+        "SlotIndex": 0,
+        "InitialRotation": 0,
+        "StartX": -15.75,
+        "StartY": 6.375
+      },
+      {
+        "Id": 1006,
+        "Tray": 1,
+        "SlotIndex": 0,
+        "InitialRotation": 0,
+        "StartX": 15.75,
+        "StartY": 4.875
+      },
+      {
+        "Id": 1003,
+        "Tray": 1,
+        "SlotIndex": 1,
+        "InitialRotation": 0,
+        "StartX": 12.75,
+        "StartY": -4.875
+      },
+      {
+        "Id": 1009,
+        "Tray": 0,
+        "SlotIndex": 1,
+        "InitialRotation": 0,
+        "StartX": -15.75,
+        "StartY": -3.375
+      }
+    ],
+    "SlotList": [
+      1001,
+      1001,
+      1002,
+      1001,
+      1001,
+      1001,
+      1002,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001
+    ],
+    "PlacementEffectPrefabPath": "LevelScene/Effect/PlacementCloud",
+    "RevealRules": []
+  },
+  {
+    "Id": 1022,
+    "Name": "第二十二关",
+    "X": 4,
+    "Y": 5,
+    "PuzzleCount": 4,
+    "PrefabPath": "Grid/Grid1001",
+    "PuzzleList": [
+      {
+        "Id": 1017,
+        "Tray": 0,
+        "SlotIndex": 0,
+        "InitialRotation": 0,
+        "StartX": -14.25,
+        "StartY": 4.875
+      },
+      {
+        "Id": 1007,
+        "Tray": 0,
+        "SlotIndex": 1,
+        "InitialRotation": 0,
+        "StartX": -11.25,
+        "StartY": -4.875
+      },
+      {
+        "Id": 1005,
+        "Tray": 1,
+        "SlotIndex": 0,
+        "InitialRotation": 0,
+        "StartX": 11.25,
+        "StartY": 4.875
+      },
+      {
+        "Id": 1003,
+        "Tray": 1,
+        "SlotIndex": 1,
+        "InitialRotation": 0,
+        "StartX": 11.25,
+        "StartY": -4.875
+      }
+    ],
+    "SlotList": [
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1002,
+      1001,
+      1001,
+      1001,
+      999,
+      1006,
+      1001,
+      1001
+    ],
+    "PlacementEffectPrefabPath": "LevelScene/Effect/PlacementCloud",
+    "RevealRules": []
+  },
+  {
+    "Id": 1023,
+    "Name": "第二十三关",
+    "X": 5,
+    "Y": 5,
+    "PuzzleCount": 5,
+    "PrefabPath": "Grid/Grid1001",
+    "PuzzleList": [
+      {
+        "Id": 1018,
+        "Tray": 0,
+        "SlotIndex": 0,
+        "InitialRotation": 0,
+        "StartX": -15.75,
+        "StartY": 9.75
+      },
+      {
+        "Id": 1008,
+        "Tray": 1,
+        "SlotIndex": 0,
+        "InitialRotation": 0,
+        "StartX": 15.75,
+        "StartY": 6.375
+      },
+      {
+        "Id": 1004,
+        "Tray": 0,
+        "SlotIndex": 1,
+        "InitialRotation": 0,
+        "StartX": -15.75,
+        "StartY": -3
+      },
+      {
+        "Id": 1016,
+        "Tray": 0,
+        "SlotIndex": 2,
+        "InitialRotation": 0,
+        "StartX": -15.75,
+        "StartY": -9.75
+      },
+      {
+        "Id": 1007,
+        "Tray": 1,
+        "SlotIndex": 1,
+        "InitialRotation": 0,
+        "StartX": 12.75,
+        "StartY": -6.375
+      }
+    ],
+    "SlotList": [
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1002,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      999,
+      1006
+    ],
+    "PlacementEffectPrefabPath": "LevelScene/Effect/PlacementCloud",
+    "RevealRules": []
+  },
+  {
+    "Id": 1024,
+    "Name": "第二十四关",
+    "X": 6,
+    "Y": 4,
+    "PuzzleCount": 6,
+    "PrefabPath": "Grid/Grid1001",
+    "PuzzleList": [
+      {
+        "Id": 1017,
+        "Tray": 0,
+        "SlotIndex": 0,
+        "InitialRotation": 0,
+        "StartX": -17.25,
+        "StartY": 8.25
+      },
+      {
+        "Id": 1018,
+        "Tray": 1,
+        "SlotIndex": 0,
+        "InitialRotation": 0,
+        "StartX": 17.25,
+        "StartY": 9.75
+      },
+      {
+        "Id": 1005,
+        "Tray": 0,
+        "SlotIndex": 1,
+        "InitialRotation": 0,
+        "StartX": -17.25,
+        "StartY": -1.5
+      },
+      {
+        "Id": 1004,
+        "Tray": 1,
+        "SlotIndex": 1,
+        "InitialRotation": 0,
+        "StartX": 17.25,
+        "StartY": -3
+      },
+      {
+        "Id": 1006,
+        "Tray": 0,
+        "SlotIndex": 2,
+        "InitialRotation": 0,
+        "StartX": -14.25,
+        "StartY": -11.25
+      },
+      {
+        "Id": 1016,
+        "Tray": 1,
+        "SlotIndex": 2,
+        "InitialRotation": 0,
+        "StartX": 14.25,
+        "StartY": -9.75
+      }
+    ],
+    "SlotList": [
+      1001,
+      1001,
+      1001,
+      1001,
+      1002,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1002,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1002,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001
+    ],
+    "PlacementEffectPrefabPath": "LevelScene/Effect/PlacementCloud",
+    "RevealRules": []
+  },
+  {
+    "Id": 1025,
+    "Name": "第二十五关",
+    "X": 5,
+    "Y": 4,
+    "PuzzleCount": 4,
+    "PrefabPath": "Grid/Grid1001",
+    "PuzzleList": [
+      {
+        "Id": 1019,
+        "Tray": 0,
+        "SlotIndex": 0,
+        "InitialRotation": 0,
+        "StartX": -15.75,
+        "StartY": 4.875
+      },
+      {
+        "Id": 1010,
+        "Tray": 1,
+        "SlotIndex": 0,
+        "InitialRotation": 0,
+        "StartX": 12.75,
+        "StartY": 7.875
+      },
+      {
+        "Id": 1009,
+        "Tray": 0,
+        "SlotIndex": 1,
+        "InitialRotation": 0,
+        "StartX": -15.75,
+        "StartY": -4.875
+      },
+      {
+        "Id": 1007,
+        "Tray": 1,
+        "SlotIndex": 1,
+        "InitialRotation": 0,
+        "StartX": 12.75,
+        "StartY": -4.875
+      }
+    ],
+    "SlotList": [
+      1001,
+      1001,
+      999,
+      1006,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001
+    ],
+    "PlacementEffectPrefabPath": "LevelScene/Effect/PlacementCloud",
+    "RevealRules": []
+  },
+  {
+    "Id": 1026,
+    "Name": "第二十六关",
+    "X": 5,
+    "Y": 5,
+    "PuzzleCount": 5,
+    "PrefabPath": "Grid/Grid1001",
+    "PuzzleList": [
+      {
+        "Id": 1020,
+        "Tray": 0,
+        "SlotIndex": 0,
+        "InitialRotation": 0,
+        "StartX": -15.75,
+        "StartY": 6.75
+      },
+      {
+        "Id": 1019,
+        "Tray": 0,
+        "SlotIndex": 1,
+        "InitialRotation": 0,
+        "StartX": -15.75,
+        "StartY": -3
+      },
+      {
+        "Id": 1011,
+        "Tray": 1,
+        "SlotIndex": 0,
+        "InitialRotation": 0,
+        "StartX": 15.75,
+        "StartY": 4.875
+      },
+      {
+        "Id": 1006,
+        "Tray": 1,
+        "SlotIndex": 1,
+        "InitialRotation": 0,
+        "StartX": 15.75,
+        "StartY": -7.875
+      },
+      {
+        "Id": 1016,
+        "Tray": 0,
+        "SlotIndex": 2,
+        "InitialRotation": 0,
+        "StartX": -15.75,
+        "StartY": -9.75
+      }
+    ],
+    "SlotList": [
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1002,
+      1001,
+      1001,
+      1001,
+      999,
+      1006,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001
+    ],
+    "PlacementEffectPrefabPath": "LevelScene/Effect/PlacementCloud",
+    "RevealRules": []
+  },
+  {
+    "Id": 1027,
+    "Name": "第二十七关",
+    "X": 4,
+    "Y": 6,
+    "PuzzleCount": 5,
+    "PrefabPath": "Grid/Grid1001",
+    "PuzzleList": [
+      {
+        "Id": 1021,
+        "Tray": 1,
+        "SlotIndex": 0,
+        "InitialRotation": 0,
+        "StartX": 14.25,
+        "StartY": 6.375
+      },
+      {
+        "Id": 1010,
+        "Tray": 0,
+        "SlotIndex": 0,
+        "InitialRotation": 0,
+        "StartX": -14.25,
+        "StartY": 8.25
+      },
+      {
+        "Id": 1009,
+        "Tray": 1,
+        "SlotIndex": 1,
+        "InitialRotation": 0,
+        "StartX": 14.25,
+        "StartY": -6.375
+      },
+      {
+        "Id": 1002,
+        "Tray": 0,
+        "SlotIndex": 1,
+        "InitialRotation": 0,
+        "StartX": -14.25,
+        "StartY": -1.5
+      },
+      {
+        "Id": 1001,
+        "Tray": 0,
+        "SlotIndex": 2,
+        "InitialRotation": 0,
+        "StartX": -11.25,
+        "StartY": -8.25
+      }
+    ],
+    "SlotList": [
+      999,
+      1001,
+      1001,
+      1001,
+      1004,
+      1001,
+      1001,
+      1001,
+      999,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1002,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001
+    ],
+    "PlacementEffectPrefabPath": "LevelScene/Effect/PlacementCloud",
+    "RevealRules": []
+  },
+  {
+    "Id": 1028,
+    "Name": "第二十八关",
+    "X": 5,
+    "Y": 5,
+    "PuzzleCount": 5,
+    "PrefabPath": "Grid/Grid1001",
+    "PuzzleList": [
+      {
+        "Id": 1020,
+        "Tray": 0,
+        "SlotIndex": 0,
+        "InitialRotation": 0,
+        "StartX": -15.75,
+        "StartY": 6.75
+      },
+      {
+        "Id": 1021,
+        "Tray": 1,
+        "SlotIndex": 0,
+        "InitialRotation": 0,
+        "StartX": 15.75,
+        "StartY": 6.375
+      },
+      {
+        "Id": 1011,
+        "Tray": 1,
+        "SlotIndex": 1,
+        "InitialRotation": 0,
+        "StartX": 15.75,
+        "StartY": -6.375
+      },
+      {
+        "Id": 1017,
+        "Tray": 0,
+        "SlotIndex": 1,
+        "InitialRotation": 0,
+        "StartX": -15.75,
+        "StartY": -3
+      },
+      {
+        "Id": 1001,
+        "Tray": 0,
+        "SlotIndex": 2,
+        "InitialRotation": 0,
+        "StartX": -12.75,
+        "StartY": -9.75
+      }
+    ],
+    "SlotList": [
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1002,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1002
+    ],
+    "PlacementEffectPrefabPath": "LevelScene/Effect/PlacementCloud",
+    "RevealRules": []
+  },
+  {
+    "Id": 1029,
+    "Name": "第二十九关",
+    "X": 6,
+    "Y": 5,
+    "PuzzleCount": 6,
+    "PrefabPath": "Grid/Grid1001",
+    "PuzzleList": [
+      {
+        "Id": 1019,
+        "Tray": 0,
+        "SlotIndex": 0,
+        "InitialRotation": 0,
+        "StartX": -17.25,
+        "StartY": 8.25
+      },
+      {
+        "Id": 1012,
+        "Tray": 1,
+        "SlotIndex": 0,
+        "InitialRotation": 0,
+        "StartX": 17.25,
+        "StartY": 5.25
+      },
+      {
+        "Id": 1018,
+        "Tray": 0,
+        "SlotIndex": 1,
+        "InitialRotation": 0,
+        "StartX": -17.25,
+        "StartY": 1.5
+      },
+      {
+        "Id": 1004,
+        "Tray": 0,
+        "SlotIndex": 2,
+        "InitialRotation": 0,
+        "StartX": -17.25,
+        "StartY": -11.25
+      },
+      {
+        "Id": 1016,
+        "Tray": 1,
+        "SlotIndex": 1,
+        "InitialRotation": 0,
+        "StartX": 14.25,
+        "StartY": -4.5
+      },
+      {
+        "Id": 1001,
+        "Tray": 1,
+        "SlotIndex": 2,
+        "InitialRotation": 0,
+        "StartX": 14.25,
+        "StartY": -11.25
+      }
+    ],
+    "SlotList": [
+      1001,
+      1001,
+      1001,
+      1001,
+      999,
+      1006,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1002,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1002
+    ],
+    "PlacementEffectPrefabPath": "LevelScene/Effect/PlacementCloud",
+    "RevealRules": []
+  },
+  {
+    "Id": 1030,
+    "Name": "第三十关",
+    "X": 5,
+    "Y": 6,
+    "PuzzleCount": 5,
+    "PrefabPath": "Grid/Grid1001",
+    "PuzzleList": [
+      {
+        "Id": 1021,
+        "Tray": 1,
+        "SlotIndex": 0,
+        "InitialRotation": 0,
+        "StartX": 15.75,
+        "StartY": 6.375
+      },
+      {
+        "Id": 1009,
+        "Tray": 0,
+        "SlotIndex": 0,
+        "InitialRotation": 0,
+        "StartX": -15.75,
+        "StartY": 8.25
+      },
+      {
+        "Id": 1008,
+        "Tray": 1,
+        "SlotIndex": 1,
+        "InitialRotation": 0,
+        "StartX": 15.75,
+        "StartY": -6.375
+      },
+      {
+        "Id": 1017,
+        "Tray": 0,
+        "SlotIndex": 1,
+        "InitialRotation": 0,
+        "StartX": -15.75,
+        "StartY": -4.5
+      },
+      {
+        "Id": 1016,
+        "Tray": 0,
+        "SlotIndex": 2,
+        "InitialRotation": 0,
+        "StartX": -15.75,
+        "StartY": -11.25
+      }
+    ],
+    "SlotList": [
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      999,
+      1006,
+      1001,
+      1002
+    ],
+    "PlacementEffectPrefabPath": "LevelScene/Effect/PlacementCloud",
+    "RevealRules": []
+  },
+  {
+    "Id": 1031,
+    "Name": "第三十一关",
+    "X": 6,
+    "Y": 5,
+    "PuzzleCount": 6,
+    "PrefabPath": "Grid/Grid1001",
+    "PuzzleList": [
+      {
+        "Id": 1020,
+        "Tray": 0,
+        "SlotIndex": 0,
+        "InitialRotation": 0,
+        "StartX": -17.25,
+        "StartY": 9.75
+      },
+      {
+        "Id": 1019,
+        "Tray": 0,
+        "SlotIndex": 1,
+        "InitialRotation": 0,
+        "StartX": -17.25,
+        "StartY": 0
+      },
+      {
+        "Id": 1003,
+        "Tray": 1,
+        "SlotIndex": 0,
+        "InitialRotation": 0,
+        "StartX": 14.25,
+        "StartY": 9.75
+      },
+      {
+        "Id": 1017,
+        "Tray": 1,
+        "SlotIndex": 1,
+        "InitialRotation": 0,
+        "StartX": 17.25,
+        "StartY": -3
+      },
+      {
+        "Id": 1007,
+        "Tray": 0,
+        "SlotIndex": 2,
+        "InitialRotation": 0,
+        "StartX": -14.25,
+        "StartY": -9.75
+      },
+      {
+        "Id": 1004,
+        "Tray": 1,
+        "SlotIndex": 2,
+        "InitialRotation": 0,
+        "StartX": 17.25,
+        "StartY": -12.75
+      }
+    ],
+    "SlotList": [
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1005,
+      999,
+      1001,
+      1001,
+      1001,
+      1001,
+      999,
+      999,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001
+    ],
+    "PlacementEffectPrefabPath": "LevelScene/Effect/PlacementCloud",
+    "RevealRules": []
+  },
+  {
+    "Id": 1032,
+    "Name": "第三十二关",
+    "X": 5,
+    "Y": 5,
+    "PuzzleCount": 6,
+    "PrefabPath": "Grid/Grid1001",
+    "PuzzleList": [
+      {
+        "Id": 1018,
+        "Tray": 0,
+        "SlotIndex": 0,
+        "InitialRotation": 0,
+        "StartX": -15.75,
+        "StartY": 11.25
+      },
+      {
+        "Id": 1021,
+        "Tray": 0,
+        "SlotIndex": 1,
+        "InitialRotation": 0,
+        "StartX": -12.75,
+        "StartY": -1.5
+      },
+      {
+        "Id": 1006,
+        "Tray": 1,
+        "SlotIndex": 0,
+        "InitialRotation": 0,
+        "StartX": 15.75,
+        "StartY": 8.25
+      },
+      {
+        "Id": 1017,
+        "Tray": 1,
+        "SlotIndex": 1,
+        "InitialRotation": 0,
+        "StartX": 15.75,
+        "StartY": -1.5
+      },
+      {
+        "Id": 1016,
+        "Tray": 0,
+        "SlotIndex": 2,
+        "InitialRotation": 0,
+        "StartX": -15.75,
+        "StartY": -11.25
+      },
+      {
+        "Id": 1010,
+        "Tray": 1,
+        "SlotIndex": 2,
+        "InitialRotation": 0,
+        "StartX": 12.75,
+        "StartY": -8.25
+      }
+    ],
+    "SlotList": [
+      1002,
+      1001,
+      1001,
+      1001,
+      1002,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1002,
+      1001
+    ],
+    "PlacementEffectPrefabPath": "LevelScene/Effect/PlacementCloud",
+    "RevealRules": []
+  },
+  {
+    "Id": 1033,
+    "Name": "第三十三关",
+    "X": 6,
+    "Y": 6,
+    "PuzzleCount": 6,
+    "PrefabPath": "Grid/Grid1001",
+    "PuzzleList": [
+      {
+        "Id": 1020,
+        "Tray": 0,
+        "SlotIndex": 0,
+        "InitialRotation": 0,
+        "StartX": -17.25,
+        "StartY": 9.75
+      },
+      {
+        "Id": 1021,
+        "Tray": 1,
+        "SlotIndex": 0,
+        "InitialRotation": 0,
+        "StartX": 17.25,
+        "StartY": 9.75
+      },
+      {
+        "Id": 1011,
+        "Tray": 1,
+        "SlotIndex": 1,
+        "InitialRotation": 0,
+        "StartX": 17.25,
+        "StartY": -3
+      },
+      {
+        "Id": 1012,
+        "Tray": 0,
+        "SlotIndex": 1,
+        "InitialRotation": 0,
+        "StartX": -17.25,
+        "StartY": -3
+      },
+      {
+        "Id": 1002,
+        "Tray": 1,
+        "SlotIndex": 2,
+        "InitialRotation": 0,
+        "StartX": 17.25,
+        "StartY": -12.75
+      },
+      {
+        "Id": 1001,
+        "Tray": 0,
+        "SlotIndex": 2,
+        "InitialRotation": 0,
+        "StartX": -14.25,
+        "StartY": -12.75
+      }
+    ],
+    "SlotList": [
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      999,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1004,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      999,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001
+    ],
+    "PlacementEffectPrefabPath": "LevelScene/Effect/PlacementCloud",
+    "RevealRules": []
+  },
+  {
+    "Id": 1034,
+    "Name": "第三十四关",
+    "X": 5,
+    "Y": 6,
+    "PuzzleCount": 6,
+    "PrefabPath": "Grid/Grid1001",
+    "PuzzleList": [
+      {
+        "Id": 1018,
+        "Tray": 0,
+        "SlotIndex": 0,
+        "InitialRotation": 0,
+        "StartX": -15.75,
+        "StartY": 12.75
+      },
+      {
+        "Id": 1020,
+        "Tray": 1,
+        "SlotIndex": 0,
+        "InitialRotation": 0,
+        "StartX": 15.75,
+        "StartY": 8.25
+      },
+      {
+        "Id": 1009,
+        "Tray": 0,
+        "SlotIndex": 1,
+        "InitialRotation": 0,
+        "StartX": -15.75,
+        "StartY": 0
+      },
+      {
+        "Id": 1004,
+        "Tray": 1,
+        "SlotIndex": 1,
+        "InitialRotation": 0,
+        "StartX": 15.75,
+        "StartY": -1.5
+      },
+      {
+        "Id": 1006,
+        "Tray": 0,
+        "SlotIndex": 2,
+        "InitialRotation": 0,
+        "StartX": -12.75,
+        "StartY": -12.75
+      },
+      {
+        "Id": 1017,
+        "Tray": 1,
+        "SlotIndex": 2,
+        "InitialRotation": 0,
+        "StartX": 15.75,
+        "StartY": -11.25
+      }
+    ],
+    "SlotList": [
+      1001,
+      1001,
+      1001,
+      1001,
+      1002,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      999,
+      1006,
+      1001,
+      1001,
+      1001
+    ],
+    "PlacementEffectPrefabPath": "LevelScene/Effect/PlacementCloud",
+    "RevealRules": []
+  },
+  {
+    "Id": 1035,
+    "Name": "第三十五关",
+    "X": 6,
+    "Y": 5,
+    "PuzzleCount": 6,
+    "PrefabPath": "Grid/Grid1001",
+    "PuzzleList": [
+      {
+        "Id": 1021,
+        "Tray": 0,
+        "SlotIndex": 0,
+        "InitialRotation": 0,
+        "StartX": -14.25,
+        "StartY": 9.75
+      },
+      {
+        "Id": 1020,
+        "Tray": 0,
+        "SlotIndex": 1,
+        "InitialRotation": 0,
+        "StartX": -17.25,
+        "StartY": -3
+      },
+      {
+        "Id": 1018,
+        "Tray": 0,
+        "SlotIndex": 2,
+        "InitialRotation": 0,
+        "StartX": -17.25,
+        "StartY": -9.75
+      },
+      {
+        "Id": 1017,
+        "Tray": 1,
+        "SlotIndex": 0,
+        "InitialRotation": 0,
+        "StartX": 17.25,
+        "StartY": 9.75
+      },
+      {
+        "Id": 1003,
+        "Tray": 1,
+        "SlotIndex": 1,
+        "InitialRotation": 0,
+        "StartX": 14.25,
+        "StartY": 0
+      },
+      {
+        "Id": 1004,
+        "Tray": 1,
+        "SlotIndex": 2,
+        "InitialRotation": 0,
+        "StartX": 17.25,
+        "StartY": -12.75
+      }
+    ],
+    "SlotList": [
+      1001,
+      1001,
+      1002,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1002,
+      1001,
+      1001
+    ],
+    "PlacementEffectPrefabPath": "LevelScene/Effect/PlacementCloud",
+    "RevealRules": []
+  },
+  {
+    "Id": 1036,
+    "Name": "第三十六关",
+    "X": 5,
+    "Y": 5,
+    "PuzzleCount": 6,
+    "PrefabPath": "Grid/Grid1001",
+    "PuzzleList": [
+      {
+        "Id": 1016,
+        "Tray": 0,
+        "SlotIndex": 0,
+        "InitialRotation": 0,
+        "StartX": -15.75,
+        "StartY": 11.25
+      },
+      {
+        "Id": 1017,
+        "Tray": 1,
+        "SlotIndex": 0,
+        "InitialRotation": 0,
+        "StartX": 15.75,
+        "StartY": 8.25
+      },
+      {
+        "Id": 1018,
+        "Tray": 1,
+        "SlotIndex": 1,
+        "InitialRotation": 0,
+        "StartX": 15.75,
+        "StartY": 1.5
+      },
+      {
+        "Id": 1019,
+        "Tray": 1,
+        "SlotIndex": 2,
+        "InitialRotation": 0,
+        "StartX": 12.75,
+        "StartY": -11.25
+      },
+      {
+        "Id": 1020,
+        "Tray": 0,
+        "SlotIndex": 1,
+        "InitialRotation": 0,
+        "StartX": -15.75,
+        "StartY": 1.5
+      },
+      {
+        "Id": 1021,
+        "Tray": 0,
+        "SlotIndex": 2,
+        "InitialRotation": 0,
+        "StartX": -12.75,
+        "StartY": -8.25
+      }
+    ],
+    "SlotList": [
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1002,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001
+    ],
+    "PlacementEffectPrefabPath": "LevelScene/Effect/PlacementCloud",
+    "RevealRules": []
   }
 ]

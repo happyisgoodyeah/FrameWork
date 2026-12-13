@@ -77,11 +77,12 @@ namespace ET.Client
             dragComponent.RestoreInitialPosition();
         }
 
-        /// <summary>播放成功落位的轻拍声和特效，再检测关卡完成状态</summary>
+        /// <summary>正式落位后检查当前提示是否仍可用，播放轻拍声和特效，再检测关卡完成状态</summary>
         /// <param name="grid">本次操作的棋盘</param>
         /// <param name="puzzleView">本次成功落位的拼图表现</param>
         private void CommitLanding(Grid grid, PuzzleView puzzleView)
         {
+            grid.CheckPuzzleHint();
             AudioMgr.Inst.Play2DAudio(nameof(EAudioKeys.bg2), isConfig: true);
             puzzleView.PlayPlacementEffect();
 

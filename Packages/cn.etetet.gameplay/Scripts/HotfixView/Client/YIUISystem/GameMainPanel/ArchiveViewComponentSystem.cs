@@ -93,7 +93,7 @@ namespace ET.Client
             return sprite;
         }
 
-        /// <summary>填充图鉴列表、点亮已收集数量对应的标记，并显示选中条目。</summary>
+        /// <summary>填充图鉴列表，将收集标记均分到每行最多十二个的布局中，并显示选中条目。</summary>
         /// <param name="puzzles">图鉴中展示的全部拼图数据</param>
         /// <param name="unlockedCount">当前存档已解锁的图鉴条目数</param>
         private static void RefreshArchive(this ArchiveViewComponent self, IReadOnlyList<(PuzzleConfig Config, Sprite Sprite, bool IsUnlocked)> puzzles,
@@ -117,7 +117,10 @@ namespace ET.Client
                 }
             }
 
-            self.u_ComU_CollectionMarkers.SetMarkers(puzzles.Count, 0, unlockedCount, 12);
+            const int maxMarkersPerRow = 12;
+            int markerRows = Math.Max(1, (puzzles.Count + maxMarkersPerRow - 1) / maxMarkersPerRow);
+            int markerColumns = (puzzles.Count + markerRows - 1) / markerRows;
+            self.u_ComU_CollectionMarkers.SetMarkers(puzzles.Count, 0, unlockedCount, markerColumns);
             ArchiveItemContentComponent firstContent = rowCount > 0 ? self.Contents[0].Entity : null;
             self.SelectItem(firstContent?.Items[0].Entity);
             self.ScrollRect.StopMovement();

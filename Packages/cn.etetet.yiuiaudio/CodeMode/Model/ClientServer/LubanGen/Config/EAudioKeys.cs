@@ -121,6 +121,36 @@ namespace ET
         /// </summary>
 	    [LabelText("池塘背景音乐")]
         PondBgm = 20,
+        /// <summary>
+        /// 拼图1016点击
+        /// </summary>
+	    [LabelText("拼图1016点击")]
+        PuzzleClick_1016 = 21,
+        /// <summary>
+        /// 拼图1017点击
+        /// </summary>
+	    [LabelText("拼图1017点击")]
+        PuzzleClick_1017 = 22,
+        /// <summary>
+        /// 拼图1018点击
+        /// </summary>
+	    [LabelText("拼图1018点击")]
+        PuzzleClick_1018 = 23,
+        /// <summary>
+        /// 拼图1019点击
+        /// </summary>
+	    [LabelText("拼图1019点击")]
+        PuzzleClick_1019 = 24,
+        /// <summary>
+        /// 拼图1020点击
+        /// </summary>
+	    [LabelText("拼图1020点击")]
+        PuzzleClick_1020 = 25,
+        /// <summary>
+        /// 拼图1021点击
+        /// </summary>
+	    [LabelText("拼图1021点击")]
+        PuzzleClick_1021 = 26,
     }
 } 
 

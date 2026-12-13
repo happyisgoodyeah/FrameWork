@@ -1,0 +1,28 @@
+温室与池塘新增拼图美术说明
+
+总览图按从左至右、从上到下的顺序排列。格子表示默认朝向的占用范围。
+素材目录位于 Packages/cn.etetet.gameplay/Resources/Sprite/Puzzle，动画位于 Packages/cn.etetet.gameplay/Resources/Anim/Puzzle。
+
+拼图编号    动物            格数    首次登场    素材目录
+1016        柯基趴趴        2       第 21 关    keji_2x1
+1017        布偶猫摊爪      4       第 22 关    buoumao_3x2
+1018        缅因猫回望      4       第 23 关    mianyinmao_3x2
+1019        水豚团坐        4       第 25 关    shuitun_2x2
+1020        小龟探头        5       第 26 关    xiaogui_3x2
+1021        翠鸟展翅        5       第 27 关    cuiniao_2x3
+
+柯基、布偶猫、缅因猫和水豚沿用项目提交 9aae316 中 corgi、ragdoll、maine-coon 和 capybara 目录的四帧原图，按当前工程的命名方式接入。历史提示词见《宠物拼图提示词.txt》，其中旧编号仅供参考。
+
+小龟和翠鸟使用内置 ImageGen 绘制。两组均以 qingwa_2x2/qingwa_2x2_idle_00.png 为画风参考，启用透明背景。四帧原稿按左上、右上、左下、右下排列，依次对应待机、眨眼、刚拎起和拎起后安定。按帧拆分后，每种动物的四帧共用画布尺寸和枢轴。
+
+1020　小龟探头
+
+Use case: style-transfer. Redraw the supplied game sprite into a 2 by 2 animation sheet of ONE different animal for this very same Unity puzzle game. Use the reference for exact art direction, face, thick brush and palette. ONE true RGBA transparent PNG. FOUR drawings only, two columns two rows, all same animal identical scale and same exact side pose. Center each in its own equal quadrant, occupying about 86% of that quadrant, leaving generous clear transparent gutters. No canvas border. No labels, no text, no numbers, no grid, no boxes, no floor, no water, no shadow, no ground, no halos, no white sticker outline and no floating effects. Match the original rough quickly scribbled children's doodle. Dark warm brown almost black broad dry brush strokes, wonky and broken in a few places, very few lines, very simple silhouette, large opaque flat pastel blocks with one blunt white dab highlight. No shading, no gradients, no detailed patterns, no vector art. Elongated dark vertical seed-shaped eyes with no glints, tiny coral diagonal cheek dashes. Subtle keyframes with minimal movements: upper left normal open eye, upper right same but blink with closed arc eye, lower left lifted with surprised open eye and tiny O mouth, lower right settled with happy eyes. No change of orientation, size or position between frames. Animal: a sweet little pond turtle walking in profile to the RIGHT. Use a LANDSCAPE canvas about 3:2. Each drawing is 1.5x as wide as tall. A high softly domed big sage green shell with just two olive strokes on the LEFT two thirds of its width, filling the whole height. Very short mint legs tucked underneath. A cute small pale mint green round head extends LOW to the RIGHT, with its chin near the ground beside its feet and its top BELOW half the height of the shell. The top RIGHT third of each drawing must stay completely transparent above the turtle head. Tiny raised front paw for surprised and relaxed again for fourth pose. Super simple wholesome and chunky.
+
+1021　翠鸟展翅
+
+Use case: style-transfer. Redraw the supplied game sprite into a 2 by 2 animation sheet of ONE different animal for this very same Unity puzzle game. Use the reference for exact art direction, face, thick brush and palette. ONE true RGBA transparent PNG. FOUR drawings only, two columns two rows, all same animal identical scale and same exact side pose. Center each in its own equal quadrant, occupying about 86% of that quadrant, leaving generous clear transparent gutters. No canvas border. No labels, no text, no numbers, no grid, no boxes, no floor, no water, no shadow, no ground, no halos, no white sticker outline and no floating effects. Match the original rough quickly scribbled children's doodle. Dark warm brown almost black broad dry brush strokes, wonky and broken in a few places, very few lines, very simple silhouette, large opaque flat pastel blocks with one blunt white dab highlight. No shading, no gradients, no detailed patterns, no vector art. Elongated dark vertical seed-shaped eyes with no glints, tiny coral diagonal cheek dashes. Subtle keyframes with minimal movements: upper left normal open eye, upper right same but blink with closed arc eye, lower left lifted with surprised open eye and tiny O mouth, lower right settled with happy eyes. No change of orientation, size or position between frames. Animal: a charming round little blue kingfisher, standing upright facing LEFT, side profile. PORTRAIT sheet 2:3. Each bird fills a tall 2-wide by 3-high footprint, chubby round head with a small thick dark pointed bill extending left, little seed eye, a cream throat, dusty turquoise sky-blue crown and wing, light apricot belly. One or two broad white dabs only. Short little orange feet tucked under belly. Top TWO THIRDS filled by nearly circular bird. A big straight blue feather tail drops vertically down on RIGHT into the bottom third, ending near bottom of frame. Leave the bottom LEFT corner completely transparent under the feet. Tail is chunky, about one third of the bird's width. Tuck wing up slightly in third frame, lower wing again in fourth. No branch or props whatsoever.
+
+翠鸟修正提示词（以第一版翠鸟四帧原稿为输入）
+
+Use case: precise-object-edit. Correct the supplied transparent 2x2 kingfisher animation sprite sheet, preserve original true transparent background, the exact four drawings, colors, brush marks, the two-by-two layout, all eyes, scale and orientation. One anatomical correction in the LOWER LEFT bird only: erase the small black O-shaped ring from its cream throat, leaving clean pale solid cream there. A bird's beak is its mouth. Keep the original beak, single big eye, coral cheek and raised wing in this lower left frame. No marks on throat in any frame. Keep all other details intact. No new elements, lettering, ground or shadows. Same 2:3 portrait canvas with fully transparent gutters.

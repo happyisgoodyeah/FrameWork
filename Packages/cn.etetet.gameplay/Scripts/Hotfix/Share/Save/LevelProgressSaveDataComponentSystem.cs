@@ -23,15 +23,22 @@ namespace ET
         }
 
         /// <summary>
-        /// 兼容旧存档缺失首关解锁记录，结构缺失仍交由存档校验拒绝
+        /// 按当前选关顺序补齐首关和已通关关卡的下一关，让旧存档能继续追加的关卡。
+        /// 缺失进度列表的存档仍交由存档校验拒绝。
         /// </summary>
         /// <param name="self">已反序列化的关卡进度</param>
         [EntitySystem]
         private static void Deserialize(this LevelProgressSaveDataComponent self)
         {
-            if (self.UnlockedLevelIds != null)
+            if (self.UnlockedLevelIds == null || self.PassedLevelIds == null)
             {
-                self.UnlockFirstConfiguredLevel();
+                return;
+            }
+
+            self.UnlockFirstConfiguredLevel();
+            foreach (int passedId in self.PassedLevelIds)
+            {
+                self.UnlockLevel(GetLevelConfigIdAtOffset(passedId, 1));
             }
         }
 

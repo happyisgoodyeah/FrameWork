@@ -115,14 +115,14 @@ namespace ET.Client
         }
 
         /// <summary>
-        /// 按当前离散旋转状态计算局部坐标的旋转结果。
+        /// 按指定的离散朝向计算局部偏移，供实际落位和提示试排共用，不改变拼图朝向。
         /// </summary>
         /// <param name="x">原始 X 坐标。</param>
         /// <param name="y">原始 Y 坐标。</param>
         /// <param name="rotation">当前离散旋转状态。</param>
         /// <param name="offsetX">返回旋转后的 X 坐标。</param>
         /// <param name="offsetY">返回旋转后的 Y 坐标。</param>
-        private static void RotateOffset(int x, int y, PuzzleRotation rotation, out int offsetX, out int offsetY)
+        internal static void RotateOffset(int x, int y, PuzzleRotation rotation, out int offsetX, out int offsetY)
         {
             switch (rotation)
             {

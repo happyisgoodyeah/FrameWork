@@ -318,5 +318,101 @@
     "IntervalTimeMax": 0,
     "NextTimeMin": 0,
     "NextTimeMax": 0
+  },
+  {
+    "groupId": "PuzzleClick_1016",
+    "AudioNames": [
+      "Audio_PuzzleClick_1016"
+    ],
+    "Volume": 1,
+    "PlayNumMin": 1,
+    "PlayNumMax": 1,
+    "SpatialBlend": 0,
+    "DistanceMin": 0,
+    "DistanceMax": 0,
+    "IntervalTimeMin": 0,
+    "IntervalTimeMax": 0,
+    "NextTimeMin": 0,
+    "NextTimeMax": 1
+  },
+  {
+    "groupId": "PuzzleClick_1017",
+    "AudioNames": [
+      "Audio_PuzzleClick_1017"
+    ],
+    "Volume": 1,
+    "PlayNumMin": 1,
+    "PlayNumMax": 1,
+    "SpatialBlend": 0,
+    "DistanceMin": 0,
+    "DistanceMax": 0,
+    "IntervalTimeMin": 0,
+    "IntervalTimeMax": 0,
+    "NextTimeMin": 0,
+    "NextTimeMax": 1
+  },
+  {
+    "groupId": "PuzzleClick_1018",
+    "AudioNames": [
+      "Audio_PuzzleClick_1018"
+    ],
+    "Volume": 1,
+    "PlayNumMin": 1,
+    "PlayNumMax": 1,
+    "SpatialBlend": 0,
+    "DistanceMin": 0,
+    "DistanceMax": 0,
+    "IntervalTimeMin": 0,
+    "IntervalTimeMax": 0,
+    "NextTimeMin": 0,
+    "NextTimeMax": 1
+  },
+  {
+    "groupId": "PuzzleClick_1019",
+    "AudioNames": [
+      "Audio_PuzzleClick_1019"
+    ],
+    "Volume": 1,
+    "PlayNumMin": 1,
+    "PlayNumMax": 1,
+    "SpatialBlend": 0,
+    "DistanceMin": 0,
+    "DistanceMax": 0,
+    "IntervalTimeMin": 0,
+    "IntervalTimeMax": 0,
+    "NextTimeMin": 0,
+    "NextTimeMax": 1
+  },
+  {
+    "groupId": "PuzzleClick_1020",
+    "AudioNames": [
+      "Audio_PuzzleClick_1020"
+    ],
+    "Volume": 1,
+    "PlayNumMin": 1,
+    "PlayNumMax": 1,
+    "SpatialBlend": 0,
+    "DistanceMin": 0,
+    "DistanceMax": 0,
+    "IntervalTimeMin": 0,
+    "IntervalTimeMax": 0,
+    "NextTimeMin": 0,
+    "NextTimeMax": 1
+  },
+  {
+    "groupId": "PuzzleClick_1021",
+    "AudioNames": [
+      "Audio_PuzzleClick_1021"
+    ],
+    "Volume": 1,
+    "PlayNumMin": 1,
+    "PlayNumMax": 1,
+    "SpatialBlend": 0,
+    "DistanceMin": 0,
+    "DistanceMax": 0,
+    "IntervalTimeMin": 0,
+    "IntervalTimeMax": 0,
+    "NextTimeMin": 0,
+    "NextTimeMax": 1
   }
 ]

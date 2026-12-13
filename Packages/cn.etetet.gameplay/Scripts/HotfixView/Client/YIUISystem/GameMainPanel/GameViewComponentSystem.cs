@@ -12,12 +12,13 @@ namespace ET.Client
     public static partial class GameViewComponentSystem
     {
         /// <summary>
-        /// 绑定重开操作并创建不拦截输入的关卡主题挂点
+        /// 绑定提示和重开操作，并创建不拦截输入的关卡主题挂点
         /// </summary>
         /// <param name="self">关卡内视图</param>
         [EntitySystem]
         private static void YIUIInitialize(this GameViewComponent self)
         {
+            self.u_ComU_HintBtn.onClick.AddListener(self.ShowHint);
             GameMainPanelPanelComponentSystem.BindNavigationButton(self, self.u_ComU_RestartBtn, self.RestartCurrentLevel);
             GameObject themeRoot = new GameObject("ThemeUIRoot", typeof(RectTransform), typeof(CanvasGroup));
             themeRoot.layer = self.UIBase.OwnerGameObject.layer;
@@ -35,12 +36,13 @@ namespace ET.Client
         }
 
         /// <summary>
-        /// 释放当前视图承载的主题 UI 和动态挂点
+        /// 解除提示按钮监听，释放当前视图承载的主题 UI 和动态挂点
         /// </summary>
         /// <param name="self">关卡内视图</param>
         [EntitySystem]
         private static void Destroy(this GameViewComponent self)
         {
+            if (self.u_ComU_HintBtn != null) self.u_ComU_HintBtn.onClick.RemoveListener(self.ShowHint);
             LevelView levelView = self.ThemeLevelView;
             if (levelView != null) levelView.ReleaseUI();
             if (self.ThemeUIRoot != null) UnityEngine.Object.Destroy(self.ThemeUIRoot.gameObject);
@@ -74,6 +76,12 @@ namespace ET.Client
             LevelView levelView = grid.GetComponent<LevelView>();
             levelView.ShowUI(self.ThemeUIRoot);
             self.ThemeLevelView = levelView;
+        }
+
+        /// <summary>向当前棋盘请求落点虚影，需要调整摆法时由棋盘同步标记原拼图。</summary>
+        private static void ShowHint(this GameViewComponent self)
+        {
+            self.Root().CurrentScene()?.GetGrid()?.ShowPuzzleHint();
         }
 
         /// <summary>

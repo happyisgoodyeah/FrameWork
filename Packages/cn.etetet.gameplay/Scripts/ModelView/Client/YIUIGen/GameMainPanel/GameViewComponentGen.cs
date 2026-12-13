@@ -24,6 +24,7 @@ namespace ET.Client
         public YIUIViewComponent UIView => u_UIView;
         public UnityEngine.UI.Button u_ComU_BackBtn;
         public UnityEngine.UI.Button u_ComU_RestartBtn;
+        public UnityEngine.UI.Button u_ComU_HintBtn;
         public UITaskEventP0 u_EventBackBtnClick;
         public UITaskEventHandleP0 u_EventBackBtnClickHandle;
         public const string OnEventBackBtnClickInvoke = "GameViewComponent.OnEventBackBtnClickInvoke";
