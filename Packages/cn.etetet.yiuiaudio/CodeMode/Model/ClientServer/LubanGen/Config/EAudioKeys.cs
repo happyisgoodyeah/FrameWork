@@ -111,6 +111,16 @@ namespace ET
         /// </summary>
 	    [LabelText("关卡完成")]
         LevelComplete = 18,
+        /// <summary>
+        /// 温室背景音乐
+        /// </summary>
+	    [LabelText("温室背景音乐")]
+        GlasshouseBgm = 19,
+        /// <summary>
+        /// 池塘背景音乐
+        /// </summary>
+	    [LabelText("池塘背景音乐")]
+        PondBgm = 20,
     }
 } 
 

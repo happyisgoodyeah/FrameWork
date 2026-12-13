@@ -2,16 +2,19 @@
   {
     "Id": 1,
     "ThemeScenePrefabPath": "LevelScene/Environment1001",
-    "ThemeUIPrefabPath": ""
+    "ThemeUIPrefabPath": "",
+    "MusicKey": "bg1"
   },
   {
     "Id": 2,
     "ThemeScenePrefabPath": "LevelScene/Environment1002",
-    "ThemeUIPrefabPath": ""
+    "ThemeUIPrefabPath": "",
+    "MusicKey": "GlasshouseBgm"
   },
   {
     "Id": 3,
     "ThemeScenePrefabPath": "LevelScene/Environment1003",
-    "ThemeUIPrefabPath": ""
+    "ThemeUIPrefabPath": "",
+    "MusicKey": "PondBgm"
   }
 ]

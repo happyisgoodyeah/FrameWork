@@ -286,5 +286,37 @@
     "IntervalTimeMax": 0,
     "NextTimeMin": 0,
     "NextTimeMax": 0
+  },
+  {
+    "groupId": "GlasshouseBgm",
+    "AudioNames": [
+      "Audio_Glasshouse_BGM"
+    ],
+    "Volume": 0.65,
+    "PlayNumMin": 1,
+    "PlayNumMax": 1,
+    "SpatialBlend": 0,
+    "DistanceMin": 500,
+    "DistanceMax": 800,
+    "IntervalTimeMin": 0,
+    "IntervalTimeMax": 0,
+    "NextTimeMin": 0,
+    "NextTimeMax": 0
+  },
+  {
+    "groupId": "PondBgm",
+    "AudioNames": [
+      "Audio_Pond_BGM"
+    ],
+    "Volume": 0.65,
+    "PlayNumMin": 1,
+    "PlayNumMax": 1,
+    "SpatialBlend": 0,
+    "DistanceMin": 500,
+    "DistanceMax": 800,
+    "IntervalTimeMin": 0,
+    "IntervalTimeMax": 0,
+    "NextTimeMin": 0,
+    "NextTimeMax": 0
   }
 ]

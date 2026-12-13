@@ -10,11 +10,12 @@ namespace ET.Client
     {
         private const int LevelMusicPriority = 20;
 
-        /// <summary>初始化当前关卡的表现引用</summary>
+        /// <summary>初始化关卡表现引用，清除上次使用的音乐键。</summary>
         [EntitySystem]
         private static void Awake(this LevelView self)
         {
             self.IsInitialized = false;
+            self.MusicKey = null;
             self.SceneObject = null;
             self.UIPrefab = null;
             self.UIObject = null;
@@ -23,7 +24,7 @@ namespace ET.Client
             self.LastPlacementView = default;
         }
 
-        /// <summary>加载章节主题与落位特效，预载通关铃声并启动关卡音乐。</summary>
+        /// <summary>加载章节主题与落位特效，预载通关铃声，按当前场景主题播放音乐。</summary>
         /// <param name="self">当前关卡的表现组件</param>
         /// <param name="config">当前关卡配置</param>
         public static async ETTask LoadAsync(this LevelView self, GridConfig config)
@@ -92,7 +93,13 @@ namespace ET.Client
             await loader.LoadAssetAsync<AudioClip>(AudioConfigCategory.Instance.Get(nameof(EAudioKeys.LevelComplete)).AudioNames[0]);
             self = selfRef;
             if (self == null) return;
-            AudioMgr.Inst.PlayMusic(nameof(EAudioKeys.bg1), LevelMusicPriority, isConfig: true);
+            self.MusicKey = theme.MusicKey;
+            if (string.IsNullOrEmpty(self.MusicKey) || AudioConfigCategory.Instance.GetOrDefault(self.MusicKey) == null)
+            {
+                Log.Warning($"章节 {theme.Id} 的背景音乐配置无效，使用默认关卡音乐。配置键为 {self.MusicKey}");
+                self.MusicKey = nameof(EAudioKeys.bg1);
+            }
+            AudioMgr.Inst.PlayMusic(self.MusicKey, LevelMusicPriority, isConfig: true);
             self.IsInitialized = true;
         }
 
@@ -144,14 +151,15 @@ namespace ET.Client
             self.UIObject = null;
         }
 
-        /// <summary>结束关卡音乐并释放主题、背景和特效资源引用</summary>
+        /// <summary>停止本关实际播放的音乐，释放主题、背景和特效资源引用。</summary>
         [EntitySystem]
         private static void Destroy(this LevelView self)
         {
             if (self.IsInitialized)
             {
-                AudioMgr.Inst.StopMusic(nameof(EAudioKeys.bg1), LevelMusicPriority, isConfig: true);
+                AudioMgr.Inst.StopMusic(self.MusicKey, LevelMusicPriority, isConfig: true);
             }
+            self.MusicKey = null;
             self.IsInitialized = false;
             if (self.SceneObject != null)
             {

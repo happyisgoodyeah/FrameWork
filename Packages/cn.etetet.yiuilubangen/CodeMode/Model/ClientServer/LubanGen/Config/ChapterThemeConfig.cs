@@ -20,6 +20,7 @@ namespace ET
             Id = _buf.ReadInt();
             ThemeScenePrefabPath = _buf.ReadString();
             ThemeUIPrefabPath = _buf.ReadString();
+            MusicKey = _buf.ReadString();
 
             EndInit();
         }
@@ -41,6 +42,10 @@ namespace ET
         /// UI 主题预制体路径
         /// </summary>
         public readonly string ThemeUIPrefabPath;
+        /// <summary>
+        /// 背景音乐配置键
+        /// </summary>
+        public readonly string MusicKey;
     
         public const int __ID__ = 150654974;
         public override int GetTypeId() => __ID__;
@@ -56,6 +61,7 @@ namespace ET
             + "Id:" + Id + ","
             + "ThemeScenePrefabPath:" + ThemeScenePrefabPath + ","
             + "ThemeUIPrefabPath:" + ThemeUIPrefabPath + ","
+            + "MusicKey:" + MusicKey + ","
             + "}";
         }
 
